@@ -13,7 +13,7 @@ async function bootstrap() {
   app.useBodyParser('json', { limit: '50kb' });
   app.use(helmet());
   app.use(cookieParser());
-  // app.enableCors({ origin: env.corsOrigins, credentials: true });
+  app.enableCors({ origin: env.corsOrigins, credentials: true });
   app.setGlobalPrefix('api/v1');
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
   app.enableShutdownHooks();
