@@ -1,19 +1,37 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { decrypt, encrypt } from '../common/crypto.js';
 import { ConversationsService } from '../conversations/conversations.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { CreateConfessionDto } from './confessions.dto.js';
 
 @Injectable()
-export class ConfessionsService {
+export class ConfessionsService implements OnModuleInit, OnModuleDestroy {
+  private timer?: NodeJS.Timeout;
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly conversations: ConversationsService,
   ) {}
 
+  // Picks up cases left waiting after a decline, or when a consultant becomes available.
+  onModuleInit() {
+    this.timer = setInterval(() => void this.matchWaiting().catch(() => undefined), 60_000);
+  }
+  onModuleDestroy() {
+    clearInterval(this.timer);
+  }
+  async matchWaiting() {
+    const waiting = await this.prisma.confession.findMany({ where: { status: 'AWAITING_ASSIGNMENT' }, orderBy: { createdAt: 'asc' } });
+    for (const c of waiting) await this.autoMatch(c.userId, c.id);
+  }
+  async autoMatch(userId: string, id: string) {
+    // With nobody free, the case simply stays in the queue.
+    await this.assign(userId, id).catch(() => undefined);
+  }
+
   async create(userId: string, { categories, body }: CreateConfessionDto) {
     return this.prisma.confession.create({
-      data: { userId, categories, body: encrypt(body) },
+      data: { userId, categories, body: encrypt(body), status: 'AWAITING_PAYMENT' },
       select: { id: true, status: true },
     });
   }
@@ -47,7 +65,6 @@ export class ConfessionsService {
         userId: { not: userId },
         status: 'APPROVED',
         available: true,
-        expertise: consultantId ? undefined : { hasSome: confession.categories },
       },
       include: { _count: { select: { assignments: { where: { status: { in: ['OFFERED', 'ACTIVE'] } } } } } },
     });

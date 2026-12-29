@@ -8,7 +8,7 @@ import helmet from 'helmet';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true });
   app.set('trust proxy', env.trustProxy);
   app.useBodyParser('json', { limit: '50kb' });
   app.use(helmet());

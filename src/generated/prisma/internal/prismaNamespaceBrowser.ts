@@ -60,7 +60,9 @@ export const ModelName = {
   Plan: 'Plan',
   CheckIn: 'CheckIn',
   Report: 'Report',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  Price: 'Price',
+  Payment: 'Payment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -203,6 +205,27 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const PriceScalarFieldEnum = {
+  currency: 'currency',
+  amount: 'amount'
+} as const
+
+export type PriceScalarFieldEnum = (typeof PriceScalarFieldEnum)[keyof typeof PriceScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  confessionId: 'confessionId',
+  reference: 'reference',
+  currency: 'currency',
+  amount: 'amount',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const SortOrder = {

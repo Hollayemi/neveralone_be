@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common';
 import { CurrentUser, Roles, type AuthUser } from '../auth/decorators.js';
-import { AssignDto, CreateConfessionDto } from './confessions.dto.js';
+import { CreateConfessionDto } from './confessions.dto.js';
 import { ConfessionsService } from './confessions.service.js';
 
 const Id = () => Param('id', ParseUUIDPipe);
@@ -22,11 +22,6 @@ export class ConfessionsController {
   @Get('confessions/:id')
   get(@CurrentUser() u: AuthUser, @Id() id: string) {
     return this.confessions.get(u.id, id);
-  }
-
-  @Post('confessions/:id/assign')
-  assign(@CurrentUser() u: AuthUser, @Id() id: string, @Body() { consultantId }: AssignDto) {
-    return this.confessions.assign(u.id, id, consultantId);
   }
 
   @HttpCode(204)

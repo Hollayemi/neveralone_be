@@ -11,12 +11,14 @@ import { ConversationsController } from './conversations/conversations.controlle
 import { ConversationsGateway } from './conversations/conversations.gateway.js';
 import { ConversationsService } from './conversations/conversations.service.js';
 import { RestorationController } from './restoration/restoration.controller.js';
+import { PaymentsController } from './payments/payments.controller.js';
+import { PaymentsService } from './payments/payments.service.js';
 import { HealthController } from './health/health.controller.js';
 import { PrismaModule } from './prisma/prisma.service.js';
 
 @Module({
   imports: [ThrottlerModule.forRoot({ throttlers: [{ limit: 100, ttl: 60_000 }], skipIf: (ctx) => ctx.getType() !== 'http' }), PrismaModule, AuthModule],
-  controllers: [AdminCasesController, AdminConsultantsController, HealthController, ConsultantsController, ConfessionsController, ConversationsController, RestorationController],
-  providers: [ConfessionsService, ConversationsService, ConversationsGateway, { provide: APP_GUARD, useClass: ThrottlerGuard }],
+  controllers: [PaymentsController, AdminCasesController, AdminConsultantsController, HealthController, ConsultantsController, ConfessionsController, ConversationsController, RestorationController],
+  providers: [PaymentsService, ConfessionsService, ConversationsService, ConversationsGateway, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

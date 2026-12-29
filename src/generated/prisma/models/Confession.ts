@@ -189,6 +189,7 @@ export type ConfessionWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignments?: Prisma.AssignmentListRelationFilter
   plans?: Prisma.PlanListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
 }
 
 export type ConfessionOrderByWithRelationInput = {
@@ -201,6 +202,7 @@ export type ConfessionOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   assignments?: Prisma.AssignmentOrderByRelationAggregateInput
   plans?: Prisma.PlanOrderByRelationAggregateInput
+  payments?: Prisma.PaymentOrderByRelationAggregateInput
 }
 
 export type ConfessionWhereUniqueInput = Prisma.AtLeast<{
@@ -216,6 +218,7 @@ export type ConfessionWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignments?: Prisma.AssignmentListRelationFilter
   plans?: Prisma.PlanListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
 }, "id">
 
 export type ConfessionOrderByWithAggregationInput = {
@@ -251,6 +254,7 @@ export type ConfessionCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutConfessionsInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanCreateNestedManyWithoutConfessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutConfessionInput
 }
 
 export type ConfessionUncheckedCreateInput = {
@@ -262,6 +266,7 @@ export type ConfessionUncheckedCreateInput = {
   createdAt?: Date | string
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanUncheckedCreateNestedManyWithoutConfessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfessionInput
 }
 
 export type ConfessionUpdateInput = {
@@ -273,6 +278,7 @@ export type ConfessionUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutConfessionsNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUpdateManyWithoutConfessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutConfessionNestedInput
 }
 
 export type ConfessionUncheckedUpdateInput = {
@@ -284,6 +290,7 @@ export type ConfessionUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUncheckedUpdateManyWithoutConfessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutConfessionNestedInput
 }
 
 export type ConfessionCreateManyInput = {
@@ -435,6 +442,20 @@ export type ConfessionUpdateOneRequiredWithoutPlansNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConfessionUpdateToOneWithWhereWithoutPlansInput, Prisma.ConfessionUpdateWithoutPlansInput>, Prisma.ConfessionUncheckedUpdateWithoutPlansInput>
 }
 
+export type ConfessionCreateNestedOneWithoutPaymentsInput = {
+  create?: Prisma.XOR<Prisma.ConfessionCreateWithoutPaymentsInput, Prisma.ConfessionUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.ConfessionCreateOrConnectWithoutPaymentsInput
+  connect?: Prisma.ConfessionWhereUniqueInput
+}
+
+export type ConfessionUpdateOneRequiredWithoutPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConfessionCreateWithoutPaymentsInput, Prisma.ConfessionUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.ConfessionCreateOrConnectWithoutPaymentsInput
+  upsert?: Prisma.ConfessionUpsertWithoutPaymentsInput
+  connect?: Prisma.ConfessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConfessionUpdateToOneWithWhereWithoutPaymentsInput, Prisma.ConfessionUpdateWithoutPaymentsInput>, Prisma.ConfessionUncheckedUpdateWithoutPaymentsInput>
+}
+
 export type ConfessionCreateWithoutUserInput = {
   id?: string
   categories?: Prisma.ConfessionCreatecategoriesInput | string[]
@@ -443,6 +464,7 @@ export type ConfessionCreateWithoutUserInput = {
   createdAt?: Date | string
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanCreateNestedManyWithoutConfessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutConfessionInput
 }
 
 export type ConfessionUncheckedCreateWithoutUserInput = {
@@ -453,6 +475,7 @@ export type ConfessionUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanUncheckedCreateNestedManyWithoutConfessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfessionInput
 }
 
 export type ConfessionCreateOrConnectWithoutUserInput = {
@@ -501,6 +524,7 @@ export type ConfessionCreateWithoutAssignmentsInput = {
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutConfessionsInput
   plans?: Prisma.PlanCreateNestedManyWithoutConfessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutConfessionInput
 }
 
 export type ConfessionUncheckedCreateWithoutAssignmentsInput = {
@@ -511,6 +535,7 @@ export type ConfessionUncheckedCreateWithoutAssignmentsInput = {
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
   plans?: Prisma.PlanUncheckedCreateNestedManyWithoutConfessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfessionInput
 }
 
 export type ConfessionCreateOrConnectWithoutAssignmentsInput = {
@@ -537,6 +562,7 @@ export type ConfessionUpdateWithoutAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutConfessionsNestedInput
   plans?: Prisma.PlanUpdateManyWithoutConfessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutConfessionNestedInput
 }
 
 export type ConfessionUncheckedUpdateWithoutAssignmentsInput = {
@@ -547,6 +573,7 @@ export type ConfessionUncheckedUpdateWithoutAssignmentsInput = {
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   plans?: Prisma.PlanUncheckedUpdateManyWithoutConfessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutConfessionNestedInput
 }
 
 export type ConfessionCreateWithoutPlansInput = {
@@ -557,6 +584,7 @@ export type ConfessionCreateWithoutPlansInput = {
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutConfessionsInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConfessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutConfessionInput
 }
 
 export type ConfessionUncheckedCreateWithoutPlansInput = {
@@ -567,6 +595,7 @@ export type ConfessionUncheckedCreateWithoutPlansInput = {
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConfessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfessionInput
 }
 
 export type ConfessionCreateOrConnectWithoutPlansInput = {
@@ -593,6 +622,7 @@ export type ConfessionUpdateWithoutPlansInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutConfessionsNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutConfessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutConfessionNestedInput
 }
 
 export type ConfessionUncheckedUpdateWithoutPlansInput = {
@@ -603,6 +633,67 @@ export type ConfessionUncheckedUpdateWithoutPlansInput = {
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConfessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutConfessionNestedInput
+}
+
+export type ConfessionCreateWithoutPaymentsInput = {
+  id?: string
+  categories?: Prisma.ConfessionCreatecategoriesInput | string[]
+  body: string
+  status?: $Enums.ConfessionStatus
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutConfessionsInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutConfessionInput
+  plans?: Prisma.PlanCreateNestedManyWithoutConfessionInput
+}
+
+export type ConfessionUncheckedCreateWithoutPaymentsInput = {
+  id?: string
+  userId: string
+  categories?: Prisma.ConfessionCreatecategoriesInput | string[]
+  body: string
+  status?: $Enums.ConfessionStatus
+  createdAt?: Date | string
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConfessionInput
+  plans?: Prisma.PlanUncheckedCreateNestedManyWithoutConfessionInput
+}
+
+export type ConfessionCreateOrConnectWithoutPaymentsInput = {
+  where: Prisma.ConfessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConfessionCreateWithoutPaymentsInput, Prisma.ConfessionUncheckedCreateWithoutPaymentsInput>
+}
+
+export type ConfessionUpsertWithoutPaymentsInput = {
+  update: Prisma.XOR<Prisma.ConfessionUpdateWithoutPaymentsInput, Prisma.ConfessionUncheckedUpdateWithoutPaymentsInput>
+  create: Prisma.XOR<Prisma.ConfessionCreateWithoutPaymentsInput, Prisma.ConfessionUncheckedCreateWithoutPaymentsInput>
+  where?: Prisma.ConfessionWhereInput
+}
+
+export type ConfessionUpdateToOneWithWhereWithoutPaymentsInput = {
+  where?: Prisma.ConfessionWhereInput
+  data: Prisma.XOR<Prisma.ConfessionUpdateWithoutPaymentsInput, Prisma.ConfessionUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type ConfessionUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categories?: Prisma.ConfessionUpdatecategoriesInput | string[]
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutConfessionsNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutConfessionNestedInput
+  plans?: Prisma.PlanUpdateManyWithoutConfessionNestedInput
+}
+
+export type ConfessionUncheckedUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  categories?: Prisma.ConfessionUpdatecategoriesInput | string[]
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConfessionNestedInput
+  plans?: Prisma.PlanUncheckedUpdateManyWithoutConfessionNestedInput
 }
 
 export type ConfessionCreateManyUserInput = {
@@ -621,6 +712,7 @@ export type ConfessionUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.AssignmentUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUpdateManyWithoutConfessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutConfessionNestedInput
 }
 
 export type ConfessionUncheckedUpdateWithoutUserInput = {
@@ -631,6 +723,7 @@ export type ConfessionUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUncheckedUpdateManyWithoutConfessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutConfessionNestedInput
 }
 
 export type ConfessionUncheckedUpdateManyWithoutUserInput = {
@@ -649,11 +742,13 @@ export type ConfessionUncheckedUpdateManyWithoutUserInput = {
 export type ConfessionCountOutputType = {
   assignments: number
   plans: number
+  payments: number
 }
 
 export type ConfessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | ConfessionCountOutputTypeCountAssignmentsArgs
   plans?: boolean | ConfessionCountOutputTypeCountPlansArgs
+  payments?: boolean | ConfessionCountOutputTypeCountPaymentsArgs
 }
 
 /**
@@ -680,6 +775,13 @@ export type ConfessionCountOutputTypeCountPlansArgs<ExtArgs extends runtime.Type
   where?: Prisma.PlanWhereInput
 }
 
+/**
+ * ConfessionCountOutputType without action
+ */
+export type ConfessionCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
+}
+
 
 export type ConfessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -691,6 +793,7 @@ export type ConfessionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.Confession$assignmentsArgs<ExtArgs>
   plans?: boolean | Prisma.Confession$plansArgs<ExtArgs>
+  payments?: boolean | Prisma.Confession$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.ConfessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["confession"]>
 
@@ -728,6 +831,7 @@ export type ConfessionInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.Confession$assignmentsArgs<ExtArgs>
   plans?: boolean | Prisma.Confession$plansArgs<ExtArgs>
+  payments?: boolean | Prisma.Confession$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.ConfessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ConfessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -743,6 +847,7 @@ export type $ConfessionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     user: Prisma.$UserPayload<ExtArgs>
     assignments: Prisma.$AssignmentPayload<ExtArgs>[]
     plans: Prisma.$PlanPayload<ExtArgs>[]
+    payments: Prisma.$PaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1148,6 +1253,7 @@ export interface Prisma__ConfessionClient<T, Null = never, ExtArgs extends runti
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignments<T extends Prisma.Confession$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Confession$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   plans<T extends Prisma.Confession$plansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Confession$plansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payments<T extends Prisma.Confession$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Confession$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1629,6 +1735,30 @@ export type Confession$plansArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.PlanScalarFieldEnum | Prisma.PlanScalarFieldEnum[]
+}
+
+/**
+ * Confession.payments
+ */
+export type Confession$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
 }
 
 /**

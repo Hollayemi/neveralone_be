@@ -54,6 +54,7 @@ enum ConsultantStatus {
 }
 
 enum ConfessionStatus {
+  AWAITING_PAYMENT
   AWAITING_ASSIGNMENT
   OFFERED
   ASSIGNED
@@ -102,6 +103,7 @@ model Confession {
   user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   assignments Assignment[]
   plans       Plan[]
+  payments    Payment[]
 
   @@index([userId])
 }
@@ -168,4 +170,20 @@ model AuditLog {
   action    String
   targetId  String   @db.Uuid
   createdAt DateTime @default(now())
+}
+
+model Price {
+  currency String @id
+  amount   Int
+}
+
+model Payment {
+  id           String     @id @default(uuid()) @db.Uuid
+  confessionId String     @db.Uuid
+  reference    String     @unique
+  currency     String
+  amount       Int
+  paidAt       DateTime?
+  createdAt    DateTime   @default(now())
+  confession   Confession @relation(fields: [confessionId], references: [id], onDelete: Cascade)
 }

@@ -36,6 +36,7 @@ export type ConsultantStatus = (typeof ConsultantStatus)[keyof typeof Consultant
 
 
 export const ConfessionStatus = {
+  AWAITING_PAYMENT: 'AWAITING_PAYMENT',
   AWAITING_ASSIGNMENT: 'AWAITING_ASSIGNMENT',
   OFFERED: 'OFFERED',
   ASSIGNED: 'ASSIGNED',

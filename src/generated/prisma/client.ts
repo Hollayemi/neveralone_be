@@ -91,3 +91,13 @@ export type Report = Prisma.ReportModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Price
+ * 
+ */
+export type Price = Prisma.PriceModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
