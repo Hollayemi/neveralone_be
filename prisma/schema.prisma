@@ -1,0 +1,170 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  CONSULTANT
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+model User {
+  id           String        @id @default(uuid()) @db.Uuid
+  publicId     String        @unique
+  passwordHash String
+  recoveryHash String
+  role         Role          @default(USER)
+  status       AccountStatus @default(ACTIVE)
+  failedLogins Int           @default(0)
+  lockedUntil  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sessions     Session[]
+  consultant   Consultant?
+  confessions  Confession[]
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  tokenHash String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+enum ConsultantStatus {
+  PENDING
+  APPROVED
+  SUSPENDED
+}
+
+enum ConfessionStatus {
+  AWAITING_ASSIGNMENT
+  OFFERED
+  ASSIGNED
+  WITHDRAWN
+  CLOSED
+}
+
+enum AssignmentStatus {
+  OFFERED
+  ACTIVE
+  DECLINED
+  ENDED
+}
+
+enum CheckInResponse {
+  DOING_WELL
+  SOME_DIFFICULTY
+  TEMPTED
+  SETBACK
+  WANT_TO_TALK
+  PREFER_NOT_TO_ANSWER
+}
+
+model Consultant {
+  id          String           @id @default(uuid()) @db.Uuid
+  userId      String           @unique @db.Uuid
+  displayName String
+  bio         String
+  expertise   String[]
+  languages   String[]
+  status      ConsultantStatus @default(PENDING)
+  available   Boolean          @default(false)
+  maxCases    Int              @default(10)
+  createdAt   DateTime         @default(now())
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignments Assignment[]
+}
+
+model Confession {
+  id          String           @id @default(uuid()) @db.Uuid
+  userId      String           @db.Uuid
+  categories  String[]
+  body        String
+  status      ConfessionStatus @default(AWAITING_ASSIGNMENT)
+  createdAt   DateTime         @default(now())
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignments Assignment[]
+  plans       Plan[]
+
+  @@index([userId])
+}
+
+model Assignment {
+  id           String           @id @default(uuid()) @db.Uuid
+  confessionId String           @db.Uuid
+  consultantId String           @db.Uuid
+  status       AssignmentStatus @default(OFFERED)
+  createdAt    DateTime         @default(now())
+  confession   Confession       @relation(fields: [confessionId], references: [id], onDelete: Cascade)
+  consultant   Consultant       @relation(fields: [consultantId], references: [id], onDelete: Cascade)
+  messages     Message[]
+
+  @@index([consultantId, status])
+}
+
+model Message {
+  id           String     @id @default(uuid()) @db.Uuid
+  assignmentId String     @db.Uuid
+  senderId     String     @db.Uuid
+  body         String
+  clientId     String?    @db.Uuid
+  deliveredAt  DateTime?
+  readAt       DateTime?
+  createdAt    DateTime   @default(now())
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@unique([senderId, clientId])
+  @@index([assignmentId, createdAt])
+}
+
+model Plan {
+  id           String     @id @default(uuid()) @db.Uuid
+  confessionId String     @db.Uuid
+  goal         String
+  everyDays    Int
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  confession   Confession @relation(fields: [confessionId], references: [id], onDelete: Cascade)
+  checkIns     CheckIn[]
+}
+
+model CheckIn {
+  id        String          @id @default(uuid()) @db.Uuid
+  planId    String          @db.Uuid
+  response  CheckInResponse
+  note      String?
+  createdAt DateTime        @default(now())
+  plan      Plan            @relation(fields: [planId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id           String   @id @default(uuid()) @db.Uuid
+  reporterId   String   @db.Uuid
+  assignmentId String   @db.Uuid
+  reason       String
+  createdAt    DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String   @db.Uuid
+  action    String
+  targetId  String   @db.Uuid
+  createdAt DateTime @default(now())
+}

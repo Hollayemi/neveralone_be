@@ -1,0 +1,25 @@
+CREATE TYPE "ConsultantStatus" AS ENUM ('PENDING', 'APPROVED', 'SUSPENDED');
+CREATE TYPE "ConfessionStatus" AS ENUM ('AWAITING_ASSIGNMENT', 'OFFERED', 'ASSIGNED', 'WITHDRAWN', 'CLOSED');
+CREATE TYPE "AssignmentStatus" AS ENUM ('OFFERED', 'ACTIVE', 'DECLINED', 'ENDED');
+CREATE TYPE "CheckInResponse" AS ENUM ('DOING_WELL', 'SOME_DIFFICULTY', 'TEMPTED', 'SETBACK', 'WANT_TO_TALK', 'PREFER_NOT_TO_ANSWER');
+CREATE TABLE "Consultant" ("id" UUID NOT NULL PRIMARY KEY, "userId" UUID NOT NULL, "displayName" TEXT NOT NULL, "bio" TEXT NOT NULL, "expertise" TEXT[], "languages" TEXT[], "status" "ConsultantStatus" NOT NULL DEFAULT 'PENDING', "available" BOOLEAN NOT NULL DEFAULT false, "maxCases" INTEGER NOT NULL DEFAULT 10, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "Confession" ("id" UUID NOT NULL PRIMARY KEY, "userId" UUID NOT NULL, "categories" TEXT[], "body" TEXT NOT NULL, "status" "ConfessionStatus" NOT NULL DEFAULT 'AWAITING_ASSIGNMENT', "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "Assignment" ("id" UUID NOT NULL PRIMARY KEY, "confessionId" UUID NOT NULL, "consultantId" UUID NOT NULL, "status" "AssignmentStatus" NOT NULL DEFAULT 'OFFERED', "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "Message" ("id" UUID NOT NULL PRIMARY KEY, "assignmentId" UUID NOT NULL, "senderId" UUID NOT NULL, "body" TEXT NOT NULL, "readAt" TIMESTAMP(3), "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "Plan" ("id" UUID NOT NULL PRIMARY KEY, "confessionId" UUID NOT NULL, "goal" TEXT NOT NULL, "everyDays" INTEGER NOT NULL, "active" BOOLEAN NOT NULL DEFAULT true, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "CheckIn" ("id" UUID NOT NULL PRIMARY KEY, "planId" UUID NOT NULL, "response" "CheckInResponse" NOT NULL, "note" TEXT, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "Report" ("id" UUID NOT NULL PRIMARY KEY, "reporterId" UUID NOT NULL, "assignmentId" UUID NOT NULL, "reason" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "AuditLog" ("id" UUID NOT NULL PRIMARY KEY, "actorId" UUID NOT NULL, "action" TEXT NOT NULL, "targetId" UUID NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+ALTER TABLE "Consultant" ADD CONSTRAINT "Consultant_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Confession" ADD CONSTRAINT "Confession_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Assignment" ADD CONSTRAINT "Assignment_confessionId_fkey" FOREIGN KEY ("confessionId") REFERENCES "Confession"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Assignment" ADD CONSTRAINT "Assignment_consultantId_fkey" FOREIGN KEY ("consultantId") REFERENCES "Consultant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Message" ADD CONSTRAINT "Message_assignmentId_fkey" FOREIGN KEY ("assignmentId") REFERENCES "Assignment"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Plan" ADD CONSTRAINT "Plan_confessionId_fkey" FOREIGN KEY ("confessionId") REFERENCES "Confession"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "CheckIn" ADD CONSTRAINT "CheckIn_planId_fkey" FOREIGN KEY ("planId") REFERENCES "Plan"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+CREATE UNIQUE INDEX "Consultant_userId_key" ON "Consultant"("userId");
+CREATE INDEX "Confession_userId_idx" ON "Confession"("userId");
+CREATE INDEX "Assignment_consultantId_status_idx" ON "Assignment"("consultantId", "status");
+CREATE INDEX "Message_assignmentId_createdAt_idx" ON "Message"("assignmentId", "createdAt");
+-- A case can have only one open offer or active consultant.
+CREATE UNIQUE INDEX "Assignment_one_live" ON "Assignment"("confessionId") WHERE "status" IN ('OFFERED', 'ACTIVE');
