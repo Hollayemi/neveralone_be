@@ -431,10 +431,6 @@ export type MessageUncheckedUpdateManyWithoutAssignmentNestedInput = {
   deleteMany?: Prisma.MessageScalarWhereInput | Prisma.MessageScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type MessageCreateWithoutAssignmentInput = {
   id?: string
   senderId: string

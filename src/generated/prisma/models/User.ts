@@ -37,6 +37,7 @@ export type UserSumAggregateOutputType = {
 export type UserMinAggregateOutputType = {
   id: string | null
   publicId: string | null
+  loginName: string | null
   passwordHash: string | null
   recoveryHash: string | null
   role: $Enums.Role | null
@@ -50,6 +51,7 @@ export type UserMinAggregateOutputType = {
 export type UserMaxAggregateOutputType = {
   id: string | null
   publicId: string | null
+  loginName: string | null
   passwordHash: string | null
   recoveryHash: string | null
   role: $Enums.Role | null
@@ -63,6 +65,7 @@ export type UserMaxAggregateOutputType = {
 export type UserCountAggregateOutputType = {
   id: number
   publicId: number
+  loginName: number
   passwordHash: number
   recoveryHash: number
   role: number
@@ -86,6 +89,7 @@ export type UserSumAggregateInputType = {
 export type UserMinAggregateInputType = {
   id?: true
   publicId?: true
+  loginName?: true
   passwordHash?: true
   recoveryHash?: true
   role?: true
@@ -99,6 +103,7 @@ export type UserMinAggregateInputType = {
 export type UserMaxAggregateInputType = {
   id?: true
   publicId?: true
+  loginName?: true
   passwordHash?: true
   recoveryHash?: true
   role?: true
@@ -112,6 +117,7 @@ export type UserMaxAggregateInputType = {
 export type UserCountAggregateInputType = {
   id?: true
   publicId?: true
+  loginName?: true
   passwordHash?: true
   recoveryHash?: true
   role?: true
@@ -212,6 +218,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type UserGroupByOutputType = {
   id: string
   publicId: string
+  loginName: string | null
   passwordHash: string
   recoveryHash: string
   role: $Enums.Role
@@ -248,6 +255,7 @@ export type UserWhereInput = {
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.UuidFilter<"User"> | string
   publicId?: Prisma.StringFilter<"User"> | string
+  loginName?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   recoveryHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
@@ -264,6 +272,7 @@ export type UserWhereInput = {
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   publicId?: Prisma.SortOrder
+  loginName?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   recoveryHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -280,11 +289,12 @@ export type UserOrderByWithRelationInput = {
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   publicId?: string
+  loginName?: string
+  recoveryHash?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   passwordHash?: Prisma.StringFilter<"User"> | string
-  recoveryHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   status?: Prisma.EnumAccountStatusFilter<"User"> | $Enums.AccountStatus
   failedLogins?: Prisma.IntFilter<"User"> | number
@@ -294,11 +304,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   sessions?: Prisma.SessionListRelationFilter
   consultant?: Prisma.XOR<Prisma.ConsultantNullableScalarRelationFilter, Prisma.ConsultantWhereInput> | null
   confessions?: Prisma.ConfessionListRelationFilter
-}, "id" | "publicId">
+}, "id" | "publicId" | "loginName" | "recoveryHash">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   publicId?: Prisma.SortOrder
+  loginName?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   recoveryHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -320,6 +331,7 @@ export type UserScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"User"> | string
   publicId?: Prisma.StringWithAggregatesFilter<"User"> | string
+  loginName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   recoveryHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
@@ -333,6 +345,7 @@ export type UserScalarWhereWithAggregatesInput = {
 export type UserCreateInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -349,6 +362,7 @@ export type UserCreateInput = {
 export type UserUncheckedCreateInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -365,6 +379,7 @@ export type UserUncheckedCreateInput = {
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -381,6 +396,7 @@ export type UserUpdateInput = {
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -397,6 +413,7 @@ export type UserUncheckedUpdateInput = {
 export type UserCreateManyInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -410,6 +427,7 @@ export type UserCreateManyInput = {
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -423,6 +441,7 @@ export type UserUpdateManyMutationInput = {
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -436,6 +455,7 @@ export type UserUncheckedUpdateManyInput = {
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   publicId?: Prisma.SortOrder
+  loginName?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   recoveryHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -453,6 +473,7 @@ export type UserAvgOrderByAggregateInput = {
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   publicId?: Prisma.SortOrder
+  loginName?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   recoveryHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -466,6 +487,7 @@ export type UserMaxOrderByAggregateInput = {
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   publicId?: Prisma.SortOrder
+  loginName?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   recoveryHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -487,6 +509,10 @@ export type UserScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type EnumRoleFieldUpdateOperationsInput = {
@@ -558,6 +584,7 @@ export type UserUpdateOneRequiredWithoutConfessionsNestedInput = {
 export type UserCreateWithoutSessionsInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -573,6 +600,7 @@ export type UserCreateWithoutSessionsInput = {
 export type UserUncheckedCreateWithoutSessionsInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -604,6 +632,7 @@ export type UserUpdateToOneWithWhereWithoutSessionsInput = {
 export type UserUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -619,6 +648,7 @@ export type UserUpdateWithoutSessionsInput = {
 export type UserUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -634,6 +664,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
 export type UserCreateWithoutConsultantInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -649,6 +680,7 @@ export type UserCreateWithoutConsultantInput = {
 export type UserUncheckedCreateWithoutConsultantInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -680,6 +712,7 @@ export type UserUpdateToOneWithWhereWithoutConsultantInput = {
 export type UserUpdateWithoutConsultantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -695,6 +728,7 @@ export type UserUpdateWithoutConsultantInput = {
 export type UserUncheckedUpdateWithoutConsultantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -710,6 +744,7 @@ export type UserUncheckedUpdateWithoutConsultantInput = {
 export type UserCreateWithoutConfessionsInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -725,6 +760,7 @@ export type UserCreateWithoutConfessionsInput = {
 export type UserUncheckedCreateWithoutConfessionsInput = {
   id?: string
   publicId: string
+  loginName?: string | null
   passwordHash: string
   recoveryHash: string
   role?: $Enums.Role
@@ -756,6 +792,7 @@ export type UserUpdateToOneWithWhereWithoutConfessionsInput = {
 export type UserUpdateWithoutConfessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -771,6 +808,7 @@ export type UserUpdateWithoutConfessionsInput = {
 export type UserUncheckedUpdateWithoutConfessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -826,6 +864,7 @@ export type UserCountOutputTypeCountConfessionsArgs<ExtArgs extends runtime.Type
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   publicId?: boolean
+  loginName?: boolean
   passwordHash?: boolean
   recoveryHash?: boolean
   role?: boolean
@@ -843,6 +882,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   publicId?: boolean
+  loginName?: boolean
   passwordHash?: boolean
   recoveryHash?: boolean
   role?: boolean
@@ -856,6 +896,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   publicId?: boolean
+  loginName?: boolean
   passwordHash?: boolean
   recoveryHash?: boolean
   role?: boolean
@@ -869,6 +910,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type UserSelectScalar = {
   id?: boolean
   publicId?: boolean
+  loginName?: boolean
   passwordHash?: boolean
   recoveryHash?: boolean
   role?: boolean
@@ -879,7 +921,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicId" | "passwordHash" | "recoveryHash" | "role" | "status" | "failedLogins" | "lockedUntil" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicId" | "loginName" | "passwordHash" | "recoveryHash" | "role" | "status" | "failedLogins" | "lockedUntil" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   consultant?: boolean | Prisma.User$consultantArgs<ExtArgs>
@@ -899,6 +941,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     publicId: string
+    loginName: string | null
     passwordHash: string
     recoveryHash: string
     role: $Enums.Role
@@ -1335,6 +1378,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly publicId: Prisma.FieldRef<"User", 'String'>
+  readonly loginName: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly recoveryHash: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'Role'>

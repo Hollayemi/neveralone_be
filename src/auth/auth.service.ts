@@ -1,4 +1,4 @@
-import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import argon2 from 'argon2';
 import { createHash, randomBytes, randomInt } from 'node:crypto';
@@ -30,31 +30,38 @@ export class AuthService {
     private readonly jwt: JwtService,
   ) {}
 
-  async register({ password }: RegisterDto) {
-    const { user, recoveryCode } = await this.createAccount(password);
+  async register({ password, loginName }: RegisterDto) {
+    const { user, recoveryCode } = await this.createAccount(password, 'USER', loginName);
     return { ...(await this.createSession(user)), recoveryCode };
   }
 
   // Also used by admins to create consultant accounts, without signing them in.
-  async createAccount(password: string, role: Role = 'USER') {
+  async createAccount(password: string, role: Role = 'USER', loginName?: string) {
     const passwordHash = await argon2.hash(password);
     const recovery = newRecoveryCode();
 
     for (let attempt = 0; attempt < 5; attempt++) {
+      if (loginName && (await this.prisma.user.findUnique({ where: { loginName } }))) {
+        throw new ConflictException('That sign-in name is taken. Pick another.');
+      }
       try {
         const publicId = `Hope-${randomInt(100_000, 1_000_000)}`;
-        const user = await this.prisma.user.create({ data: { publicId, passwordHash, recoveryHash: recovery.hash, role } });
+        const user = await this.prisma.user.create({ data: { publicId, loginName, passwordHash, recoveryHash: recovery.hash, role } });
         return { user, recoveryCode: recovery.code };
       } catch (error) {
         const duplicate = error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
         if (!duplicate) throw error;
       }
     }
-    throw new Error('Could not allocate a public ID');
+    throw new Error('Could not create the account');
   }
 
-  async login({ publicId, password }: LoginDto) {
-    const user = await this.prisma.user.findUnique({ where: { publicId } });
+  async login({ loginName, password }: LoginDto) {
+    // Only accounts without a chosen name sign in with the anonymous ID, which consultants can see.
+    const digits = /^hope-(\d{6})$/.exec(loginName)?.[1];
+    const user = digits
+      ? await this.prisma.user.findFirst({ where: { publicId: `Hope-${digits}`, loginName: null } })
+      : await this.prisma.user.findUnique({ where: { loginName } });
     const matches = await argon2.verify(user?.passwordHash ?? (await this.dummyHash), password);
 
     if (!user || isLocked(user)) throw invalid();
@@ -96,20 +103,21 @@ export class AuthService {
     await this.prisma.session.deleteMany({ where: { userId } });
   }
 
-  async recover({ publicId, recoveryCode, password }: RecoverDto) {
+  async recover({ recoveryCode, password }: RecoverDto) {
     const passwordHash = await argon2.hash(password);
     const recovery = newRecoveryCode();
 
-    await this.prisma.$transaction(async (tx) => {
+    const signInName = await this.prisma.$transaction(async (tx) => {
       // Matching on the old code makes it single use, even with concurrent requests.
       const [user] = await tx.user.updateManyAndReturn({
-        where: { publicId, recoveryHash: hashRecovery(recoveryCode) },
+        where: { recoveryHash: hashRecovery(recoveryCode) },
         data: { passwordHash, recoveryHash: recovery.hash, failedLogins: 0, lockedUntil: null },
       });
       if (!user) throw invalid();
       await tx.session.deleteMany({ where: { userId: user.id } });
+      return user.loginName ?? user.publicId;
     });
-    return { recoveryCode: recovery.code };
+    return { recoveryCode: recovery.code, signInName };
   }
 
   async changePassword(userId: string, { currentPassword, password }: ChangePasswordDto) {

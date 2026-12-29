@@ -22,8 +22,9 @@ enum AccountStatus {
 model User {
   id           String        @id @default(uuid()) @db.Uuid
   publicId     String        @unique
+  loginName    String?       @unique
   passwordHash String
-  recoveryHash String
+  recoveryHash String        @unique
   role         Role          @default(USER)
   status       AccountStatus @default(ACTIVE)
   failedLogins Int           @default(0)
@@ -129,8 +130,8 @@ model Message {
   createdAt    DateTime   @default(now())
   assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
 
-  @@unique([senderId, clientId])
   @@index([assignmentId, createdAt])
+  @@unique([senderId, clientId])
 }
 
 model Plan {
