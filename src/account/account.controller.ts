@@ -101,6 +101,7 @@ export class AccountController {
         await tx.reflection.deleteMany(owned);
         await tx.testimony.deleteMany(owned);
         await tx.celebration.deleteMany(owned);
+        await tx.celebrationComment.deleteMany(owned);
         await tx.helpRequest.deleteMany(owned);
         await tx.groupMember.deleteMany(owned);
         await tx.groupMessage.deleteMany({ where: { senderId: u.id } });

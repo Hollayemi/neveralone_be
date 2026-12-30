@@ -70,6 +70,7 @@ export const ModelName = {
   Reflection: 'Reflection',
   Celebration: 'Celebration',
   Cheer: 'Cheer',
+  CelebrationComment: 'CelebrationComment',
   Testimony: 'Testimony',
   Amen: 'Amen',
   Group: 'Group',
@@ -230,6 +231,7 @@ export const ReportScalarFieldEnum = {
   assignmentId: 'assignmentId',
   groupMessageId: 'groupMessageId',
   helpId: 'helpId',
+  commentId: 'commentId',
   reason: 'reason',
   resolvedAt: 'resolvedAt',
   resolvedById: 'resolvedById',
@@ -348,6 +350,17 @@ export const CheerScalarFieldEnum = {
 export type CheerScalarFieldEnum = (typeof CheerScalarFieldEnum)[keyof typeof CheerScalarFieldEnum]
 
 
+export const CelebrationCommentScalarFieldEnum = {
+  id: 'id',
+  celebrationId: 'celebrationId',
+  userId: 'userId',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type CelebrationCommentScalarFieldEnum = (typeof CelebrationCommentScalarFieldEnum)[keyof typeof CelebrationCommentScalarFieldEnum]
+
+
 export const TestimonyScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -428,6 +441,9 @@ export const HelpMessageScalarFieldEnum = {
   helpId: 'helpId',
   senderId: 'senderId',
   body: 'body',
+  audio: 'audio',
+  audioType: 'audioType',
+  audioSeconds: 'audioSeconds',
   createdAt: 'createdAt'
 } as const
 

@@ -195,7 +195,7 @@ export class ConfessionsService {
       const start = accept && !offer.confession.coveredUntil;
       await tx.confession.update({
         where: { id: offer.confessionId },
-        data: { status: accept ? 'ASSIGNED' : 'AWAITING_ASSIGNMENT', ...(start && { coveredUntil: addMonths(new Date(), months) }) },
+        data: { status: accept ? 'ASSIGNED' : 'AWAITING_ASSIGNMENT', ...(start && { coveredUntil: addMonths(new Date(), months * Math.max(1, await tx.payment.count({ where: { confessionId: offer.confessionId, paidAt: { not: null } } }))) }) },
       });
       await tx.auditLog.create({ data: { actorId: userId, action: accept ? 'case.accepted' : 'case.declined', targetId: assignmentId } });
       // The submission opens the conversation. It is already encrypted.

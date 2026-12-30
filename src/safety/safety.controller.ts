@@ -1,7 +1,9 @@
-import { BadRequestException, Body, Controller, ForbiddenException, Get, HttpCode, NotFoundException, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, ForbiddenException, Get, HttpCode, NotFoundException, Param, ParseUUIDPipe, Post, Res } from '@nestjs/common';
 import { IsIn, IsString, Length } from 'class-validator';
+import type { Response } from 'express';
 import { CurrentUser, type AuthUser } from '../auth/decorators.js';
 import { decrypt, encrypt } from '../common/crypto.js';
+import { openVoice } from '../common/voice.js';
 import { ConfessionsService } from '../confessions/confessions.service.js';
 import { endConsultantWork } from '../consultants/end-work.js';
 import type { Report } from '../generated/prisma/client.js';
@@ -35,7 +37,7 @@ export class SafetyController {
         const { reporter, reported } = await this.parties(r);
         return {
           id: r.id,
-          kind: r.assignmentId ? 'conversation' : r.groupMessageId ? 'group' : 'help',
+          kind: r.assignmentId ? 'conversation' : r.groupMessageId ? 'group' : r.commentId ? 'comment' : 'help',
           reason: decrypt(r.reason),
           reporter,
           reported: reported && { publicId: reported.publicId, consultant: reported.consultant?.displayName ?? null },
@@ -54,25 +56,47 @@ export class SafetyController {
     const report = await this.find(id);
     const { reported } = await this.parties(report);
     await this.prisma.auditLog.create({ data: { actorId: u.id, action: 'safety.read', targetId: id } });
-    let rows: { senderId: string; body: string | null; createdAt: Date }[] = [];
+    let rows: { id: string; senderId: string; body: string | null; createdAt: Date; audioSeconds?: number | null }[] = [];
     if (report.assignmentId) {
       rows = await this.prisma.message.findMany({ where: { assignmentId: report.assignmentId }, orderBy: { createdAt: 'desc' }, take: 100 });
     } else if (report.helpId) {
-      rows = await this.prisma.helpMessage.findMany({ where: { helpId: report.helpId }, orderBy: { createdAt: 'desc' }, take: 100 });
+      rows = await this.prisma.helpMessage.findMany({ where: { helpId: report.helpId }, orderBy: { createdAt: 'desc' }, take: 100, omit: { audio: true } });
     } else if (report.groupMessageId) {
       const about = await this.prisma.groupMessage.findUnique({ where: { id: report.groupMessageId } });
       if (about) {
         rows = await this.prisma.groupMessage.findMany({
           where: { groupId: about.groupId, createdAt: { lte: about.createdAt } }, orderBy: { createdAt: 'desc' }, take: 20,
-          select: { senderId: true, body: true, createdAt: true },
+          select: { id: true, senderId: true, body: true, createdAt: true, audioSeconds: true },
         });
       }
+    } else if (report.commentId) {
+      const comment = await this.prisma.celebrationComment.findUnique({ where: { id: report.commentId } });
+      if (comment) rows = [{ ...comment, senderId: comment.userId }];
     }
     return rows.reverse().map((m) => ({
       reported: m.senderId === reported?.id,
       body: m.body ? decrypt(m.body) : '(voice note)',
+      // Set when there is a recording to listen to.
+      voice: m.audioSeconds ? { id: m.id, seconds: m.audioSeconds } : null,
       createdAt: m.createdAt,
     }));
+  }
+
+  // A recording from the reported exchange. The same rule applies as for reading it.
+  @Get(':id/audio/:messageId')
+  async audio(@CurrentUser() u: AuthUser, @Id() id: string, @Param('messageId', ParseUUIDPipe) messageId: string, @Res() res: Response) {
+    if (!u.safeguarding) throw new ForbiddenException('Only a safeguarding officer may hear reported conversations');
+    const report = await this.find(id);
+    let found: { audio: Uint8Array | null; audioType: string | null } | null = null;
+    if (report.helpId) {
+      found = await this.prisma.helpMessage.findFirst({ where: { id: messageId, helpId: report.helpId } });
+    } else if (report.groupMessageId) {
+      const about = await this.prisma.groupMessage.findUnique({ where: { id: report.groupMessageId } });
+      if (about) found = await this.prisma.groupMessage.findFirst({ where: { id: messageId, groupId: about.groupId, createdAt: { lte: about.createdAt } } });
+    }
+    if (!found?.audio || !found.audioType) throw new NotFoundException();
+    await this.prisma.auditLog.create({ data: { actorId: u.id, action: 'safety.listen', targetId: id } });
+    res.set({ 'content-type': found.audioType, 'cache-control': 'private, no-store' }).send(openVoice(found.audio));
   }
 
   @HttpCode(204)
@@ -97,6 +121,8 @@ export class SafetyController {
         await tx.groupMessage.update({ where: { id: about.id }, data: { deletedAt: new Date() } });
         await tx.groupMember.updateMany({ where: { groupId: about.groupId, userId: about.senderId }, data: { removedAt: new Date() } });
       }
+      // A reported comment comes down whenever any action is taken.
+      if (action !== 'NONE' && report.commentId) await tx.celebrationComment.deleteMany({ where: { id: report.commentId } });
       await tx.report.update({ where: { id }, data: { resolvedAt: new Date(), resolvedById: u.id, resolution: encrypt(`${action}: ${resolution}`) } });
       await tx.auditLog.create({ data: { actorId: u.id, action: `safety.${action.toLowerCase()}`, targetId: id } });
     });
@@ -120,6 +146,8 @@ export class SafetyController {
       if (h) other = h.userId === r.reporterId ? h.consultant?.userId : h.userId;
     } else if (r.groupMessageId) {
       other = (await this.prisma.groupMessage.findUnique({ where: { id: r.groupMessageId }, select: { senderId: true } }))?.senderId;
+    } else if (r.commentId) {
+      other = (await this.prisma.celebrationComment.findUnique({ where: { id: r.commentId }, select: { userId: true } }))?.userId;
     }
     const select = { id: true, publicId: true, role: true, consultant: { select: { id: true, displayName: true } } };
     const [reporter, reported] = await Promise.all([

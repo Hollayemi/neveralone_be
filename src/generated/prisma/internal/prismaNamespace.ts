@@ -416,6 +416,7 @@ export const ModelName = {
   Reflection: 'Reflection',
   Celebration: 'Celebration',
   Cheer: 'Cheer',
+  CelebrationComment: 'CelebrationComment',
   Testimony: 'Testimony',
   Amen: 'Amen',
   Group: 'Group',
@@ -440,7 +441,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "consultant" | "confession" | "assignment" | "message" | "plan" | "checkIn" | "report" | "auditLog" | "price" | "payment" | "donation" | "siteSetting" | "journey" | "journeyDay" | "reflection" | "celebration" | "cheer" | "testimony" | "amen" | "group" | "groupMember" | "groupMessage" | "helpRequest" | "helpMessage" | "pushSubscription" | "notification"
+    modelProps: "user" | "session" | "consultant" | "confession" | "assignment" | "message" | "plan" | "checkIn" | "report" | "auditLog" | "price" | "payment" | "donation" | "siteSetting" | "journey" | "journeyDay" | "reflection" | "celebration" | "cheer" | "celebrationComment" | "testimony" | "amen" | "group" | "groupMember" | "groupMessage" | "helpRequest" | "helpMessage" | "pushSubscription" | "notification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1850,6 +1851,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CelebrationComment: {
+      payload: Prisma.$CelebrationCommentPayload<ExtArgs>
+      fields: Prisma.CelebrationCommentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CelebrationCommentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CelebrationCommentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>
+        }
+        findFirst: {
+          args: Prisma.CelebrationCommentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CelebrationCommentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>
+        }
+        findMany: {
+          args: Prisma.CelebrationCommentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>[]
+        }
+        create: {
+          args: Prisma.CelebrationCommentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>
+        }
+        createMany: {
+          args: Prisma.CelebrationCommentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CelebrationCommentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>[]
+        }
+        delete: {
+          args: Prisma.CelebrationCommentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>
+        }
+        update: {
+          args: Prisma.CelebrationCommentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>
+        }
+        deleteMany: {
+          args: Prisma.CelebrationCommentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CelebrationCommentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CelebrationCommentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>[]
+        }
+        upsert: {
+          args: Prisma.CelebrationCommentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CelebrationCommentPayload>
+        }
+        aggregate: {
+          args: Prisma.CelebrationCommentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCelebrationComment>
+        }
+        groupBy: {
+          args: Prisma.CelebrationCommentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CelebrationCommentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CelebrationCommentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CelebrationCommentCountAggregateOutputType> | number
+        }
+      }
+    }
     Testimony: {
       payload: Prisma.$TestimonyPayload<ExtArgs>
       fields: Prisma.TestimonyFieldRefs
@@ -2688,6 +2763,7 @@ export const ReportScalarFieldEnum = {
   assignmentId: 'assignmentId',
   groupMessageId: 'groupMessageId',
   helpId: 'helpId',
+  commentId: 'commentId',
   reason: 'reason',
   resolvedAt: 'resolvedAt',
   resolvedById: 'resolvedById',
@@ -2806,6 +2882,17 @@ export const CheerScalarFieldEnum = {
 export type CheerScalarFieldEnum = (typeof CheerScalarFieldEnum)[keyof typeof CheerScalarFieldEnum]
 
 
+export const CelebrationCommentScalarFieldEnum = {
+  id: 'id',
+  celebrationId: 'celebrationId',
+  userId: 'userId',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type CelebrationCommentScalarFieldEnum = (typeof CelebrationCommentScalarFieldEnum)[keyof typeof CelebrationCommentScalarFieldEnum]
+
+
 export const TestimonyScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -2886,6 +2973,9 @@ export const HelpMessageScalarFieldEnum = {
   helpId: 'helpId',
   senderId: 'senderId',
   body: 'body',
+  audio: 'audio',
+  audioType: 'audioType',
+  audioSeconds: 'audioSeconds',
   createdAt: 'createdAt'
 } as const
 
@@ -3359,6 +3449,7 @@ export type GlobalOmitConfig = {
   reflection?: Prisma.ReflectionOmit
   celebration?: Prisma.CelebrationOmit
   cheer?: Prisma.CheerOmit
+  celebrationComment?: Prisma.CelebrationCommentOmit
   testimony?: Prisma.TestimonyOmit
   amen?: Prisma.AmenOmit
   group?: Prisma.GroupOmit

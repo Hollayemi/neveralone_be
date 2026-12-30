@@ -3,7 +3,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { env } from './config/env.js';
-import { MAX_VOICE_BYTES } from './groups/groups.service.js';
+import { MAX_VOICE_BYTES } from './common/voice.js';
 
 // Shared by the server and the tests, so tests run the real pipeline.
 export function configure(app: NestExpressApplication) {

@@ -1,5 +1,7 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { ensureAlias } from '../community/alias.js';
+import { CONTACT } from '../common/contact.js';
+import { openVoice, sealVoice } from '../common/voice.js';
 import { decrypt, encrypt } from '../common/crypto.js';
 import { RealtimeService } from '../common/realtime.service.js';
 import { Prisma, type GroupKind } from '../generated/prisma/client.js';
@@ -7,20 +9,7 @@ import { NotifyService } from '../notify/notify.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { AuthUser } from '../auth/decorators.js';
 
-export const MAX_VOICE_BYTES = 1_000_000;
-export const MAX_VOICE_SECONDS = 90;
 const PER_MINUTE = 20;
-
-// Keeps people from being moved to private contact, which the safety rules forbid.
-const CONTACT = /(https?:\/\/|www\.|\b[\w.+-]+@[\w-]+\.\w{2,}|(?:\+?\d[\s().-]?){8,}\d|\b(wa\.me|t\.me)\b)/i;
-
-// The first bytes of the formats browsers record. The declared type is not trusted.
-function audioType(data: Buffer) {
-  if (data.subarray(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3]))) return 'audio/webm';
-  if (data.subarray(0, 4).toString('latin1') === 'OggS') return 'audio/ogg';
-  if (data.subarray(4, 8).toString('latin1') === 'ftyp') return 'audio/mp4';
-  return undefined;
-}
 
 const withSender = { sender: { select: { alias: true, consultant: { select: { displayName: true, status: true } } } } };
 type Row = Prisma.GroupMessageGetPayload<{ include: typeof withSender; omit: { audio: true } }>;
@@ -100,18 +89,14 @@ export class GroupsService {
   }
 
   async voice(user: AuthUser, groupId: string, data: Buffer, seconds: number) {
-    if (!Buffer.isBuffer(data) || !data.length) throw new BadRequestException('No recording received');
-    const type = audioType(data);
-    if (!type || data.length > MAX_VOICE_BYTES) throw new BadRequestException('That recording cannot be used');
-    const sealed = Buffer.from(encrypt(data.toString('base64')), 'base64');
-    return this.post(user, groupId, { audio: sealed, audioType: type, audioSeconds: Math.min(Math.max(Math.round(seconds) || 1, 1), MAX_VOICE_SECONDS) });
+    return this.post(user, groupId, sealVoice(data, seconds));
   }
 
   async audio(user: AuthUser, groupId: string, messageId: string) {
     await this.member(user, groupId);
     const found = await this.prisma.groupMessage.findFirst({ where: { id: messageId, groupId, deletedAt: null } });
     if (!found?.audio || !found.audioType) throw new NotFoundException();
-    return { type: found.audioType, data: Buffer.from(decrypt(Buffer.from(found.audio).toString('base64')), 'base64') };
+    return { type: found.audioType, data: openVoice(found.audio) };
   }
 
   async remove(user: AuthUser, groupId: string, messageId: string) {

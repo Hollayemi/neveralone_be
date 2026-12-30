@@ -20,8 +20,18 @@ export type HelpMessageModel = runtime.Types.Result.DefaultSelection<Prisma.$Hel
 
 export type AggregateHelpMessage = {
   _count: HelpMessageCountAggregateOutputType | null
+  _avg: HelpMessageAvgAggregateOutputType | null
+  _sum: HelpMessageSumAggregateOutputType | null
   _min: HelpMessageMinAggregateOutputType | null
   _max: HelpMessageMaxAggregateOutputType | null
+}
+
+export type HelpMessageAvgAggregateOutputType = {
+  audioSeconds: number | null
+}
+
+export type HelpMessageSumAggregateOutputType = {
+  audioSeconds: number | null
 }
 
 export type HelpMessageMinAggregateOutputType = {
@@ -29,6 +39,9 @@ export type HelpMessageMinAggregateOutputType = {
   helpId: string | null
   senderId: string | null
   body: string | null
+  audio: runtime.Bytes | null
+  audioType: string | null
+  audioSeconds: number | null
   createdAt: Date | null
 }
 
@@ -37,6 +50,9 @@ export type HelpMessageMaxAggregateOutputType = {
   helpId: string | null
   senderId: string | null
   body: string | null
+  audio: runtime.Bytes | null
+  audioType: string | null
+  audioSeconds: number | null
   createdAt: Date | null
 }
 
@@ -45,16 +61,30 @@ export type HelpMessageCountAggregateOutputType = {
   helpId: number
   senderId: number
   body: number
+  audio: number
+  audioType: number
+  audioSeconds: number
   createdAt: number
   _all: number
 }
 
+
+export type HelpMessageAvgAggregateInputType = {
+  audioSeconds?: true
+}
+
+export type HelpMessageSumAggregateInputType = {
+  audioSeconds?: true
+}
 
 export type HelpMessageMinAggregateInputType = {
   id?: true
   helpId?: true
   senderId?: true
   body?: true
+  audio?: true
+  audioType?: true
+  audioSeconds?: true
   createdAt?: true
 }
 
@@ -63,6 +93,9 @@ export type HelpMessageMaxAggregateInputType = {
   helpId?: true
   senderId?: true
   body?: true
+  audio?: true
+  audioType?: true
+  audioSeconds?: true
   createdAt?: true
 }
 
@@ -71,6 +104,9 @@ export type HelpMessageCountAggregateInputType = {
   helpId?: true
   senderId?: true
   body?: true
+  audio?: true
+  audioType?: true
+  audioSeconds?: true
   createdAt?: true
   _all?: true
 }
@@ -113,6 +149,18 @@ export type HelpMessageAggregateArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: HelpMessageAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: HelpMessageSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: HelpMessageMinAggregateInputType
@@ -143,6 +191,8 @@ export type HelpMessageGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   _count?: HelpMessageCountAggregateInputType | true
+  _avg?: HelpMessageAvgAggregateInputType
+  _sum?: HelpMessageSumAggregateInputType
   _min?: HelpMessageMinAggregateInputType
   _max?: HelpMessageMaxAggregateInputType
 }
@@ -151,9 +201,14 @@ export type HelpMessageGroupByOutputType = {
   id: string
   helpId: string
   senderId: string
-  body: string
+  body: string | null
+  audio: runtime.Bytes | null
+  audioType: string | null
+  audioSeconds: number | null
   createdAt: Date
   _count: HelpMessageCountAggregateOutputType | null
+  _avg: HelpMessageAvgAggregateOutputType | null
+  _sum: HelpMessageSumAggregateOutputType | null
   _min: HelpMessageMinAggregateOutputType | null
   _max: HelpMessageMaxAggregateOutputType | null
 }
@@ -180,7 +235,10 @@ export type HelpMessageWhereInput = {
   id?: Prisma.UuidFilter<"HelpMessage"> | string
   helpId?: Prisma.UuidFilter<"HelpMessage"> | string
   senderId?: Prisma.UuidFilter<"HelpMessage"> | string
-  body?: Prisma.StringFilter<"HelpMessage"> | string
+  body?: Prisma.StringNullableFilter<"HelpMessage"> | string | null
+  audio?: Prisma.BytesNullableFilter<"HelpMessage"> | runtime.Bytes | null
+  audioType?: Prisma.StringNullableFilter<"HelpMessage"> | string | null
+  audioSeconds?: Prisma.IntNullableFilter<"HelpMessage"> | number | null
   createdAt?: Prisma.DateTimeFilter<"HelpMessage"> | Date | string
   help?: Prisma.XOR<Prisma.HelpRequestScalarRelationFilter, Prisma.HelpRequestWhereInput>
 }
@@ -189,7 +247,10 @@ export type HelpMessageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   helpId?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
-  body?: Prisma.SortOrder
+  body?: Prisma.SortOrderInput | Prisma.SortOrder
+  audio?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioType?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   help?: Prisma.HelpRequestOrderByWithRelationInput
 }
@@ -201,7 +262,10 @@ export type HelpMessageWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.HelpMessageWhereInput | Prisma.HelpMessageWhereInput[]
   helpId?: Prisma.UuidFilter<"HelpMessage"> | string
   senderId?: Prisma.UuidFilter<"HelpMessage"> | string
-  body?: Prisma.StringFilter<"HelpMessage"> | string
+  body?: Prisma.StringNullableFilter<"HelpMessage"> | string | null
+  audio?: Prisma.BytesNullableFilter<"HelpMessage"> | runtime.Bytes | null
+  audioType?: Prisma.StringNullableFilter<"HelpMessage"> | string | null
+  audioSeconds?: Prisma.IntNullableFilter<"HelpMessage"> | number | null
   createdAt?: Prisma.DateTimeFilter<"HelpMessage"> | Date | string
   help?: Prisma.XOR<Prisma.HelpRequestScalarRelationFilter, Prisma.HelpRequestWhereInput>
 }, "id">
@@ -210,11 +274,16 @@ export type HelpMessageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   helpId?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
-  body?: Prisma.SortOrder
+  body?: Prisma.SortOrderInput | Prisma.SortOrder
+  audio?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioType?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.HelpMessageCountOrderByAggregateInput
+  _avg?: Prisma.HelpMessageAvgOrderByAggregateInput
   _max?: Prisma.HelpMessageMaxOrderByAggregateInput
   _min?: Prisma.HelpMessageMinOrderByAggregateInput
+  _sum?: Prisma.HelpMessageSumOrderByAggregateInput
 }
 
 export type HelpMessageScalarWhereWithAggregatesInput = {
@@ -224,14 +293,20 @@ export type HelpMessageScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"HelpMessage"> | string
   helpId?: Prisma.UuidWithAggregatesFilter<"HelpMessage"> | string
   senderId?: Prisma.UuidWithAggregatesFilter<"HelpMessage"> | string
-  body?: Prisma.StringWithAggregatesFilter<"HelpMessage"> | string
+  body?: Prisma.StringNullableWithAggregatesFilter<"HelpMessage"> | string | null
+  audio?: Prisma.BytesNullableWithAggregatesFilter<"HelpMessage"> | runtime.Bytes | null
+  audioType?: Prisma.StringNullableWithAggregatesFilter<"HelpMessage"> | string | null
+  audioSeconds?: Prisma.IntNullableWithAggregatesFilter<"HelpMessage"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"HelpMessage"> | Date | string
 }
 
 export type HelpMessageCreateInput = {
   id?: string
   senderId: string
-  body: string
+  body?: string | null
+  audio?: runtime.Bytes | null
+  audioType?: string | null
+  audioSeconds?: number | null
   createdAt?: Date | string
   help: Prisma.HelpRequestCreateNestedOneWithoutMessagesInput
 }
@@ -240,14 +315,20 @@ export type HelpMessageUncheckedCreateInput = {
   id?: string
   helpId: string
   senderId: string
-  body: string
+  body?: string | null
+  audio?: runtime.Bytes | null
+  audioType?: string | null
+  audioSeconds?: number | null
   createdAt?: Date | string
 }
 
 export type HelpMessageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audio?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  audioType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   help?: Prisma.HelpRequestUpdateOneRequiredWithoutMessagesNestedInput
 }
@@ -256,7 +337,10 @@ export type HelpMessageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   helpId?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audio?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  audioType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -264,14 +348,20 @@ export type HelpMessageCreateManyInput = {
   id?: string
   helpId: string
   senderId: string
-  body: string
+  body?: string | null
+  audio?: runtime.Bytes | null
+  audioType?: string | null
+  audioSeconds?: number | null
   createdAt?: Date | string
 }
 
 export type HelpMessageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audio?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  audioType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -279,7 +369,10 @@ export type HelpMessageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   helpId?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audio?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  audioType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -298,7 +391,14 @@ export type HelpMessageCountOrderByAggregateInput = {
   helpId?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
   body?: Prisma.SortOrder
+  audio?: Prisma.SortOrder
+  audioType?: Prisma.SortOrder
+  audioSeconds?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type HelpMessageAvgOrderByAggregateInput = {
+  audioSeconds?: Prisma.SortOrder
 }
 
 export type HelpMessageMaxOrderByAggregateInput = {
@@ -306,6 +406,9 @@ export type HelpMessageMaxOrderByAggregateInput = {
   helpId?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
   body?: Prisma.SortOrder
+  audio?: Prisma.SortOrder
+  audioType?: Prisma.SortOrder
+  audioSeconds?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -314,7 +417,14 @@ export type HelpMessageMinOrderByAggregateInput = {
   helpId?: Prisma.SortOrder
   senderId?: Prisma.SortOrder
   body?: Prisma.SortOrder
+  audio?: Prisma.SortOrder
+  audioType?: Prisma.SortOrder
+  audioSeconds?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type HelpMessageSumOrderByAggregateInput = {
+  audioSeconds?: Prisma.SortOrder
 }
 
 export type HelpMessageCreateNestedManyWithoutHelpInput = {
@@ -362,14 +472,20 @@ export type HelpMessageUncheckedUpdateManyWithoutHelpNestedInput = {
 export type HelpMessageCreateWithoutHelpInput = {
   id?: string
   senderId: string
-  body: string
+  body?: string | null
+  audio?: runtime.Bytes | null
+  audioType?: string | null
+  audioSeconds?: number | null
   createdAt?: Date | string
 }
 
 export type HelpMessageUncheckedCreateWithoutHelpInput = {
   id?: string
   senderId: string
-  body: string
+  body?: string | null
+  audio?: runtime.Bytes | null
+  audioType?: string | null
+  audioSeconds?: number | null
   createdAt?: Date | string
 }
 
@@ -406,35 +522,50 @@ export type HelpMessageScalarWhereInput = {
   id?: Prisma.UuidFilter<"HelpMessage"> | string
   helpId?: Prisma.UuidFilter<"HelpMessage"> | string
   senderId?: Prisma.UuidFilter<"HelpMessage"> | string
-  body?: Prisma.StringFilter<"HelpMessage"> | string
+  body?: Prisma.StringNullableFilter<"HelpMessage"> | string | null
+  audio?: Prisma.BytesNullableFilter<"HelpMessage"> | runtime.Bytes | null
+  audioType?: Prisma.StringNullableFilter<"HelpMessage"> | string | null
+  audioSeconds?: Prisma.IntNullableFilter<"HelpMessage"> | number | null
   createdAt?: Prisma.DateTimeFilter<"HelpMessage"> | Date | string
 }
 
 export type HelpMessageCreateManyHelpInput = {
   id?: string
   senderId: string
-  body: string
+  body?: string | null
+  audio?: runtime.Bytes | null
+  audioType?: string | null
+  audioSeconds?: number | null
   createdAt?: Date | string
 }
 
 export type HelpMessageUpdateWithoutHelpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audio?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  audioType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type HelpMessageUncheckedUpdateWithoutHelpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audio?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  audioType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type HelpMessageUncheckedUpdateManyWithoutHelpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audio?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  audioType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -445,6 +576,9 @@ export type HelpMessageSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   helpId?: boolean
   senderId?: boolean
   body?: boolean
+  audio?: boolean
+  audioType?: boolean
+  audioSeconds?: boolean
   createdAt?: boolean
   help?: boolean | Prisma.HelpRequestDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["helpMessage"]>
@@ -454,6 +588,9 @@ export type HelpMessageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   helpId?: boolean
   senderId?: boolean
   body?: boolean
+  audio?: boolean
+  audioType?: boolean
+  audioSeconds?: boolean
   createdAt?: boolean
   help?: boolean | Prisma.HelpRequestDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["helpMessage"]>
@@ -463,6 +600,9 @@ export type HelpMessageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   helpId?: boolean
   senderId?: boolean
   body?: boolean
+  audio?: boolean
+  audioType?: boolean
+  audioSeconds?: boolean
   createdAt?: boolean
   help?: boolean | Prisma.HelpRequestDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["helpMessage"]>
@@ -472,10 +612,13 @@ export type HelpMessageSelectScalar = {
   helpId?: boolean
   senderId?: boolean
   body?: boolean
+  audio?: boolean
+  audioType?: boolean
+  audioSeconds?: boolean
   createdAt?: boolean
 }
 
-export type HelpMessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "helpId" | "senderId" | "body" | "createdAt", ExtArgs["result"]["helpMessage"]>
+export type HelpMessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "helpId" | "senderId" | "body" | "audio" | "audioType" | "audioSeconds" | "createdAt", ExtArgs["result"]["helpMessage"]>
 export type HelpMessageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   help?: boolean | Prisma.HelpRequestDefaultArgs<ExtArgs>
 }
@@ -495,7 +638,10 @@ export type $HelpMessagePayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: string
     helpId: string
     senderId: string
-    body: string
+    body: string | null
+    audio: runtime.Bytes | null
+    audioType: string | null
+    audioSeconds: number | null
     createdAt: Date
   }, ExtArgs["result"]["helpMessage"]>
   composites: {}
@@ -925,6 +1071,9 @@ export interface HelpMessageFieldRefs {
   readonly helpId: Prisma.FieldRef<"HelpMessage", 'String'>
   readonly senderId: Prisma.FieldRef<"HelpMessage", 'String'>
   readonly body: Prisma.FieldRef<"HelpMessage", 'String'>
+  readonly audio: Prisma.FieldRef<"HelpMessage", 'Bytes'>
+  readonly audioType: Prisma.FieldRef<"HelpMessage", 'String'>
+  readonly audioSeconds: Prisma.FieldRef<"HelpMessage", 'Int'>
   readonly createdAt: Prisma.FieldRef<"HelpMessage", 'DateTime'>
 }
     
