@@ -22,3 +22,4 @@ import { PrismaModule } from './prisma/prisma.service.js';
   providers: [PaymentsService, ConfessionsService, ConversationsService, ConversationsGateway, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}
+
