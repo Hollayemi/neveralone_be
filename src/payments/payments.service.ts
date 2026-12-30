@@ -1,71 +1,133 @@
-import { Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { env } from '../config/env.js';
+import { addMonths, DAY_MS } from '../common/time.js';
 import { ConfessionsService } from '../confessions/confessions.service.js';
+import type { Confession } from '../generated/prisma/client.js';
+import { NotifyService } from '../notify/notify.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { SiteService } from '../site/site.service.js';
+import { PaystackService } from './paystack.service.js';
 
-const simulated = () => !env.paystackKey && !env.isProduction;
+// How long before the end someone may pay for the next period.
+export const RENEW_WINDOW_MS = 14 * DAY_MS;
+
+export const renewable = (c: Pick<Confession, 'status' | 'coveredUntil'>) =>
+  ['AWAITING_ASSIGNMENT', 'OFFERED', 'ASSIGNED'].includes(c.status) &&
+  !!c.coveredUntil && c.coveredUntil.getTime() < Date.now() + RENEW_WINDOW_MS;
 
 @Injectable()
 export class PaymentsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly confessions: ConfessionsService,
+    private readonly paystack: PaystackService,
+    private readonly notify: NotifyService,
+    private readonly site: SiteService,
   ) {}
+  
 
   prices() {
     return this.prisma.price.findMany({ orderBy: { currency: 'asc' } });
   }
 
   async start(userId: string, confessionId: string, currency: string) {
-    const confession = await this.prisma.confession.findFirst({ where: { id: confessionId, userId, status: 'AWAITING_PAYMENT' } });
+    const confession = await this.prisma.confession.findFirst({ where: { id: confessionId, userId } });
     const price = await this.prisma.price.findUnique({ where: { currency } });
     if (!confession || !price) throw new NotFoundException();
+    if (confession.status !== 'AWAITING_PAYMENT' && !renewable(confession)) throw new ConflictException('There is nothing to pay for on this case yet');
 
     const reference = randomUUID();
     await this.prisma.payment.create({ data: { confessionId, reference, currency, amount: price.amount } });
-    const returnUrl = `${env.corsOrigins[0]}/me/pay?reference=${reference}`;
-    if (simulated()) return { url: returnUrl };
-
-    const data = await this.paystack('/transaction/initialize', {
+    const url = await this.paystack.initialize({
       email: `${reference}@${env.paymentEmailDomain}`,
       amount: price.amount,
       currency,
       reference,
-      callback_url: returnUrl,
+      callback_url: `${env.corsOrigins[0]}/me/pay?reference=${reference}`,
     });
-    return { url: data.authorization_url as string };
+    return { url };
   }
 
-  // Trusts only the provider's own answer, never the browser or the webhook body.
+  // Safe to call any number of times: the browser and the webhook both do.
   async confirm(reference: string) {
-    const payment = await this.prisma.payment.findUnique({ where: { reference }, include: { confession: true } });
+    let payment = await this.prisma.payment.findUnique({ where: { reference } });
     if (!payment) throw new NotFoundException();
     if (!payment.paidAt) {
-      if (!simulated()) {
-        const data = await this.paystack(`/transaction/verify/${encodeURIComponent(reference)}`);
-        if (data.status !== 'success' || data.currency !== payment.currency || Number(data.amount) < payment.amount) {
-          return { paid: false };
-        }
-      }
-      await this.prisma.$transaction([
-        this.prisma.payment.update({ where: { reference }, data: { paidAt: new Date() } }),
-        this.prisma.confession.updateMany({ where: { id: payment.confessionId, status: 'AWAITING_PAYMENT' }, data: { status: 'AWAITING_ASSIGNMENT' } }),
-      ]);
+      if (!(await this.paystack.succeeded(payment))) return { paid: false, refunding: false };
+      await this.apply(reference);
+      payment = await this.prisma.payment.findUniqueOrThrow({ where: { reference } });
     }
-    await this.confessions.autoMatch(payment.confession.userId, payment.confessionId);
-    return { paid: true };
+    if (payment.refundStatus !== 'NONE') return { paid: true, refunding: true };
+    const confession = payment.confessionId ? await this.prisma.confession.findUnique({ where: { id: payment.confessionId } }) : null;
+    // Does nothing unless the case is still waiting for someone.
+    if (confession?.status === 'AWAITING_ASSIGNMENT') await this.confessions.autoMatch(confession.userId, confession.id);
+    return { paid: true, refunding: false };
   }
 
-  private async paystack(path: string, body?: object) {
-    if (!env.paystackKey) throw new ServiceUnavailableException('Payments are not set up yet');
-    const res = await fetch(`https://api.paystack.co${path}`, {
-      method: body ? 'POST' : 'GET',
-      headers: { authorization: `Bearer ${env.paystackKey}`, 'content-type': 'application/json' },
-      body: body ? JSON.stringify(body) : undefined,
-      signal: AbortSignal.timeout(15_000),
+  // Records the money once and gives it effect, or marks it to be returned.
+  private async apply(reference: string) {
+    const months = await this.site.number('coverMonths');
+    const refund = await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.payment.updateMany({ where: { reference, paidAt: null }, data: { paidAt: new Date() } });
+      if (!count) return null;
+      const { confessionId } = await tx.payment.findUniqueOrThrow({ where: { reference } });
+      const found = confessionId ? await tx.confession.findUnique({ where: { id: confessionId } }) : null;
+      if (found && found.status === 'AWAITING_PAYMENT') {
+        const claimed = await tx.confession.updateMany({ where: { id: found.id, status: 'AWAITING_PAYMENT' }, data: { status: 'AWAITING_ASSIGNMENT' } });
+        if (claimed.count) return null;
+      } else if (found && renewable(found)) {
+        const from = new Date(Math.max(Date.now(), found.coveredUntil!.getTime()));
+        const claimed = await tx.confession.updateMany({
+          where: { id: found.id, status: found.status, coveredUntil: found.coveredUntil },
+          data: { coveredUntil: addMonths(from, months) },
+        });
+        if (claimed.count) return null;
+      }
+      const reason = !found || ['WITHDRAWN', 'CLOSED'].includes(found.status) ? 'Case was already closed' : 'Already paid';
+      await tx.payment.update({ where: { reference }, data: { refundStatus: 'NEEDED', refundReason: reason } });
+      return reason;
     });
-    if (!res.ok) throw new ServiceUnavailableException('The payment provider did not respond');
-    return ((await res.json()) as { data: Record<string, unknown> }).data;
+    if (refund) await this.refund(reference);
+  }
+
+  async refund(reference: string) {
+    // Claimed first, so two requests cannot send the money back twice.
+    const { count } = await this.prisma.payment.updateMany({
+      where: { reference, paidAt: { not: null }, refundStatus: { in: ['NONE', 'NEEDED', 'FAILED'] } },
+      data: { refundStatus: 'REQUESTED' },
+    });
+    if (!count) throw new BadRequestException('This payment cannot be refunded');
+    try {
+      await this.paystack.refund(reference);
+      if (this.paystack.simulated) await this.settle(reference, true);
+    } catch {
+      await this.settle(reference, false);
+      await this.notify.admins({ category: 'urgent', title: 'A refund needs your attention', url: '/admin' });
+    }
+  }
+
+  async settle(reference: string, done: boolean) {
+    await this.prisma.payment.updateMany({
+      where: { reference, refundStatus: { in: ['REQUESTED', 'FAILED'] } },
+      data: done ? { refundStatus: 'REFUNDED', refundedAt: new Date() } : { refundStatus: 'FAILED' },
+    });
+  }
+
+  async manualRefund(reference: string, reason: string) {
+    await this.prisma.payment.updateMany({ where: { reference, refundStatus: 'NONE' }, data: { refundReason: reason } });
+    await this.refund(reference);
+  }
+
+  list() {
+    return this.prisma.payment.findMany({
+      where: { paidAt: { not: null } },
+      orderBy: { createdAt: 'desc' },
+      take: 100,
+      select: {
+        reference: true, currency: true, amount: true, paidAt: true, refundStatus: true, refundReason: true,
+        confession: { select: { status: true, coveredUntil: true, user: { select: { publicId: true } } } },
+      },
+    });
   }
 }

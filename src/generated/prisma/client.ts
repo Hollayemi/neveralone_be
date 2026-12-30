@@ -101,3 +101,83 @@ export type Price = Prisma.PriceModel
  * 
  */
 export type Payment = Prisma.PaymentModel
+/**
+ * Model Donation
+ * 
+ */
+export type Donation = Prisma.DonationModel
+/**
+ * Model SiteSetting
+ * 
+ */
+export type SiteSetting = Prisma.SiteSettingModel
+/**
+ * Model Journey
+ * 
+ */
+export type Journey = Prisma.JourneyModel
+/**
+ * Model JourneyDay
+ * 
+ */
+export type JourneyDay = Prisma.JourneyDayModel
+/**
+ * Model Reflection
+ * 
+ */
+export type Reflection = Prisma.ReflectionModel
+/**
+ * Model Celebration
+ * 
+ */
+export type Celebration = Prisma.CelebrationModel
+/**
+ * Model Cheer
+ * 
+ */
+export type Cheer = Prisma.CheerModel
+/**
+ * Model Testimony
+ * 
+ */
+export type Testimony = Prisma.TestimonyModel
+/**
+ * Model Amen
+ * 
+ */
+export type Amen = Prisma.AmenModel
+/**
+ * Model Group
+ * 
+ */
+export type Group = Prisma.GroupModel
+/**
+ * Model GroupMember
+ * 
+ */
+export type GroupMember = Prisma.GroupMemberModel
+/**
+ * Model GroupMessage
+ * 
+ */
+export type GroupMessage = Prisma.GroupMessageModel
+/**
+ * Model HelpRequest
+ * 
+ */
+export type HelpRequest = Prisma.HelpRequestModel
+/**
+ * Model HelpMessage
+ * 
+ */
+export type HelpMessage = Prisma.HelpMessageModel
+/**
+ * Model PushSubscription
+ * 
+ */
+export type PushSubscription = Prisma.PushSubscriptionModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel

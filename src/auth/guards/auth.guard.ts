@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, ForbiddenException, Injectable, Unauthor
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../../prisma/prisma.service.js';
-import { IS_PUBLIC, ROLES } from '../decorators.js';
+import { ALLOW_UNCONFIRMED, IS_PUBLIC, ROLES } from '../decorators.js';
 
 // Every route requires a signed-in, active user unless marked @Public().
 @Injectable()
@@ -31,8 +31,13 @@ export class AuthGuard implements CanActivate {
     if (!session || session.expiresAt < new Date() || session.user.status !== 'ACTIVE') {
       throw new UnauthorizedException();
     }
-    const { id, publicId, role } = session.user;
-    request.user = { id, publicId, role, sessionId: session.id };
+    const { id, publicId, role, isSafeguarding, adultConfirmedAt } = session.user;
+    const confirmed = !!adultConfirmedAt;
+    request.user = { id, publicId, role, sessionId: session.id, safeguarding: isSafeguarding, confirmed };
+    // Nobody may use the service before confirming they are an adult and consenting.
+    if (!confirmed && !this.reflector.getAllAndOverride<boolean>(ALLOW_UNCONFIRMED, targets)) {
+      throw new ForbiddenException('Please confirm your age and consent first');
+    }
 
     const roles = this.reflector.getAllAndOverride<string[]>(ROLES, targets);
     if (roles && !roles.includes(role)) throw new ForbiddenException();

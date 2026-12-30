@@ -28,10 +28,12 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   failedLogins: number | null
+  reminderHour: number | null
 }
 
 export type UserSumAggregateOutputType = {
   failedLogins: number | null
+  reminderHour: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -46,6 +48,17 @@ export type UserMinAggregateOutputType = {
   lockedUntil: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  adultConfirmedAt: Date | null
+  consentAt: Date | null
+  consentVersion: string | null
+  alias: string | null
+  isSafeguarding: boolean | null
+  timezone: string | null
+  reminderHour: number | null
+  lastRemindedOn: string | null
+  notifyMessages: boolean | null
+  notifyReminders: boolean | null
+  notifyCommunity: boolean | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -60,6 +73,17 @@ export type UserMaxAggregateOutputType = {
   lockedUntil: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  adultConfirmedAt: Date | null
+  consentAt: Date | null
+  consentVersion: string | null
+  alias: string | null
+  isSafeguarding: boolean | null
+  timezone: string | null
+  reminderHour: number | null
+  lastRemindedOn: string | null
+  notifyMessages: boolean | null
+  notifyReminders: boolean | null
+  notifyCommunity: boolean | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -74,16 +98,29 @@ export type UserCountAggregateOutputType = {
   lockedUntil: number
   createdAt: number
   updatedAt: number
+  adultConfirmedAt: number
+  consentAt: number
+  consentVersion: number
+  alias: number
+  isSafeguarding: number
+  timezone: number
+  reminderHour: number
+  lastRemindedOn: number
+  notifyMessages: number
+  notifyReminders: number
+  notifyCommunity: number
   _all: number
 }
 
 
 export type UserAvgAggregateInputType = {
   failedLogins?: true
+  reminderHour?: true
 }
 
 export type UserSumAggregateInputType = {
   failedLogins?: true
+  reminderHour?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -98,6 +135,17 @@ export type UserMinAggregateInputType = {
   lockedUntil?: true
   createdAt?: true
   updatedAt?: true
+  adultConfirmedAt?: true
+  consentAt?: true
+  consentVersion?: true
+  alias?: true
+  isSafeguarding?: true
+  timezone?: true
+  reminderHour?: true
+  lastRemindedOn?: true
+  notifyMessages?: true
+  notifyReminders?: true
+  notifyCommunity?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -112,6 +160,17 @@ export type UserMaxAggregateInputType = {
   lockedUntil?: true
   createdAt?: true
   updatedAt?: true
+  adultConfirmedAt?: true
+  consentAt?: true
+  consentVersion?: true
+  alias?: true
+  isSafeguarding?: true
+  timezone?: true
+  reminderHour?: true
+  lastRemindedOn?: true
+  notifyMessages?: true
+  notifyReminders?: true
+  notifyCommunity?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -126,6 +185,17 @@ export type UserCountAggregateInputType = {
   lockedUntil?: true
   createdAt?: true
   updatedAt?: true
+  adultConfirmedAt?: true
+  consentAt?: true
+  consentVersion?: true
+  alias?: true
+  isSafeguarding?: true
+  timezone?: true
+  reminderHour?: true
+  lastRemindedOn?: true
+  notifyMessages?: true
+  notifyReminders?: true
+  notifyCommunity?: true
   _all?: true
 }
 
@@ -227,6 +297,17 @@ export type UserGroupByOutputType = {
   lockedUntil: Date | null
   createdAt: Date
   updatedAt: Date
+  adultConfirmedAt: Date | null
+  consentAt: Date | null
+  consentVersion: string | null
+  alias: string | null
+  isSafeguarding: boolean
+  timezone: string
+  reminderHour: number | null
+  lastRemindedOn: string | null
+  notifyMessages: boolean
+  notifyReminders: boolean
+  notifyCommunity: boolean
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -264,9 +345,31 @@ export type UserWhereInput = {
   lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  adultConfirmedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  consentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  consentVersion?: Prisma.StringNullableFilter<"User"> | string | null
+  alias?: Prisma.StringNullableFilter<"User"> | string | null
+  isSafeguarding?: Prisma.BoolFilter<"User"> | boolean
+  timezone?: Prisma.StringFilter<"User"> | string
+  reminderHour?: Prisma.IntNullableFilter<"User"> | number | null
+  lastRemindedOn?: Prisma.StringNullableFilter<"User"> | string | null
+  notifyMessages?: Prisma.BoolFilter<"User"> | boolean
+  notifyReminders?: Prisma.BoolFilter<"User"> | boolean
+  notifyCommunity?: Prisma.BoolFilter<"User"> | boolean
   sessions?: Prisma.SessionListRelationFilter
   consultant?: Prisma.XOR<Prisma.ConsultantNullableScalarRelationFilter, Prisma.ConsultantWhereInput> | null
   confessions?: Prisma.ConfessionListRelationFilter
+  journeys?: Prisma.JourneyListRelationFilter
+  reflections?: Prisma.ReflectionListRelationFilter
+  celebrations?: Prisma.CelebrationListRelationFilter
+  cheers?: Prisma.CheerListRelationFilter
+  testimonies?: Prisma.TestimonyListRelationFilter
+  amens?: Prisma.AmenListRelationFilter
+  memberships?: Prisma.GroupMemberListRelationFilter
+  groupMessages?: Prisma.GroupMessageListRelationFilter
+  helpRequests?: Prisma.HelpRequestListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -281,9 +384,31 @@ export type UserOrderByWithRelationInput = {
   lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  adultConfirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  alias?: Prisma.SortOrderInput | Prisma.SortOrder
+  isSafeguarding?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastRemindedOn?: Prisma.SortOrderInput | Prisma.SortOrder
+  notifyMessages?: Prisma.SortOrder
+  notifyReminders?: Prisma.SortOrder
+  notifyCommunity?: Prisma.SortOrder
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   consultant?: Prisma.ConsultantOrderByWithRelationInput
   confessions?: Prisma.ConfessionOrderByRelationAggregateInput
+  journeys?: Prisma.JourneyOrderByRelationAggregateInput
+  reflections?: Prisma.ReflectionOrderByRelationAggregateInput
+  celebrations?: Prisma.CelebrationOrderByRelationAggregateInput
+  cheers?: Prisma.CheerOrderByRelationAggregateInput
+  testimonies?: Prisma.TestimonyOrderByRelationAggregateInput
+  amens?: Prisma.AmenOrderByRelationAggregateInput
+  memberships?: Prisma.GroupMemberOrderByRelationAggregateInput
+  groupMessages?: Prisma.GroupMessageOrderByRelationAggregateInput
+  helpRequests?: Prisma.HelpRequestOrderByRelationAggregateInput
+  pushSubscriptions?: Prisma.PushSubscriptionOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -291,6 +416,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   publicId?: string
   loginName?: string
   recoveryHash?: string
+  alias?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -301,10 +427,31 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  adultConfirmedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  consentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  consentVersion?: Prisma.StringNullableFilter<"User"> | string | null
+  isSafeguarding?: Prisma.BoolFilter<"User"> | boolean
+  timezone?: Prisma.StringFilter<"User"> | string
+  reminderHour?: Prisma.IntNullableFilter<"User"> | number | null
+  lastRemindedOn?: Prisma.StringNullableFilter<"User"> | string | null
+  notifyMessages?: Prisma.BoolFilter<"User"> | boolean
+  notifyReminders?: Prisma.BoolFilter<"User"> | boolean
+  notifyCommunity?: Prisma.BoolFilter<"User"> | boolean
   sessions?: Prisma.SessionListRelationFilter
   consultant?: Prisma.XOR<Prisma.ConsultantNullableScalarRelationFilter, Prisma.ConsultantWhereInput> | null
   confessions?: Prisma.ConfessionListRelationFilter
-}, "id" | "publicId" | "loginName" | "recoveryHash">
+  journeys?: Prisma.JourneyListRelationFilter
+  reflections?: Prisma.ReflectionListRelationFilter
+  celebrations?: Prisma.CelebrationListRelationFilter
+  cheers?: Prisma.CheerListRelationFilter
+  testimonies?: Prisma.TestimonyListRelationFilter
+  amens?: Prisma.AmenListRelationFilter
+  memberships?: Prisma.GroupMemberListRelationFilter
+  groupMessages?: Prisma.GroupMessageListRelationFilter
+  helpRequests?: Prisma.HelpRequestListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+}, "id" | "publicId" | "loginName" | "recoveryHash" | "alias">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -318,6 +465,17 @@ export type UserOrderByWithAggregationInput = {
   lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  adultConfirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  alias?: Prisma.SortOrderInput | Prisma.SortOrder
+  isSafeguarding?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastRemindedOn?: Prisma.SortOrderInput | Prisma.SortOrder
+  notifyMessages?: Prisma.SortOrder
+  notifyReminders?: Prisma.SortOrder
+  notifyCommunity?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -340,6 +498,17 @@ export type UserScalarWhereWithAggregatesInput = {
   lockedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  adultConfirmedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  consentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  consentVersion?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  alias?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  isSafeguarding?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  timezone?: Prisma.StringWithAggregatesFilter<"User"> | string
+  reminderHour?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  lastRemindedOn?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  notifyMessages?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  notifyReminders?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  notifyCommunity?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
 }
 
 export type UserCreateInput = {
@@ -354,9 +523,31 @@ export type UserCreateInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
   confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -371,9 +562,31 @@ export type UserUncheckedCreateInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
   confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -388,9 +601,31 @@ export type UserUpdateInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
   confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -405,9 +640,31 @@ export type UserUncheckedUpdateInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
   confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -422,6 +679,17 @@ export type UserCreateManyInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
 }
 
 export type UserUpdateManyMutationInput = {
@@ -436,6 +704,17 @@ export type UserUpdateManyMutationInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -450,6 +729,17 @@ export type UserUncheckedUpdateManyInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -464,10 +754,22 @@ export type UserCountOrderByAggregateInput = {
   lockedUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  adultConfirmedAt?: Prisma.SortOrder
+  consentAt?: Prisma.SortOrder
+  consentVersion?: Prisma.SortOrder
+  alias?: Prisma.SortOrder
+  isSafeguarding?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
+  lastRemindedOn?: Prisma.SortOrder
+  notifyMessages?: Prisma.SortOrder
+  notifyReminders?: Prisma.SortOrder
+  notifyCommunity?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
   failedLogins?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -482,6 +784,17 @@ export type UserMaxOrderByAggregateInput = {
   lockedUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  adultConfirmedAt?: Prisma.SortOrder
+  consentAt?: Prisma.SortOrder
+  consentVersion?: Prisma.SortOrder
+  alias?: Prisma.SortOrder
+  isSafeguarding?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
+  lastRemindedOn?: Prisma.SortOrder
+  notifyMessages?: Prisma.SortOrder
+  notifyReminders?: Prisma.SortOrder
+  notifyCommunity?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -496,10 +809,22 @@ export type UserMinOrderByAggregateInput = {
   lockedUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  adultConfirmedAt?: Prisma.SortOrder
+  consentAt?: Prisma.SortOrder
+  consentVersion?: Prisma.SortOrder
+  alias?: Prisma.SortOrder
+  isSafeguarding?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
+  lastRemindedOn?: Prisma.SortOrder
+  notifyMessages?: Prisma.SortOrder
+  notifyReminders?: Prisma.SortOrder
+  notifyCommunity?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
   failedLogins?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -537,6 +862,18 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type UserCreateNestedOneWithoutSessionsInput = {
@@ -581,6 +918,160 @@ export type UserUpdateOneRequiredWithoutConfessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConfessionsInput, Prisma.UserUpdateWithoutConfessionsInput>, Prisma.UserUncheckedUpdateWithoutConfessionsInput>
 }
 
+export type UserCreateNestedOneWithoutJourneysInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJourneysInput, Prisma.UserUncheckedCreateWithoutJourneysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJourneysInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutJourneysNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJourneysInput, Prisma.UserUncheckedCreateWithoutJourneysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJourneysInput
+  upsert?: Prisma.UserUpsertWithoutJourneysInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutJourneysInput, Prisma.UserUpdateWithoutJourneysInput>, Prisma.UserUncheckedUpdateWithoutJourneysInput>
+}
+
+export type UserCreateNestedOneWithoutReflectionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReflectionsInput, Prisma.UserUncheckedCreateWithoutReflectionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReflectionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReflectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReflectionsInput, Prisma.UserUncheckedCreateWithoutReflectionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReflectionsInput
+  upsert?: Prisma.UserUpsertWithoutReflectionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReflectionsInput, Prisma.UserUpdateWithoutReflectionsInput>, Prisma.UserUncheckedUpdateWithoutReflectionsInput>
+}
+
+export type UserCreateNestedOneWithoutCelebrationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCelebrationsInput, Prisma.UserUncheckedCreateWithoutCelebrationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCelebrationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCelebrationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCelebrationsInput, Prisma.UserUncheckedCreateWithoutCelebrationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCelebrationsInput
+  upsert?: Prisma.UserUpsertWithoutCelebrationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCelebrationsInput, Prisma.UserUpdateWithoutCelebrationsInput>, Prisma.UserUncheckedUpdateWithoutCelebrationsInput>
+}
+
+export type UserCreateNestedOneWithoutCheersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCheersInput, Prisma.UserUncheckedCreateWithoutCheersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCheersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCheersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCheersInput, Prisma.UserUncheckedCreateWithoutCheersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCheersInput
+  upsert?: Prisma.UserUpsertWithoutCheersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCheersInput, Prisma.UserUpdateWithoutCheersInput>, Prisma.UserUncheckedUpdateWithoutCheersInput>
+}
+
+export type UserCreateNestedOneWithoutTestimoniesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTestimoniesInput, Prisma.UserUncheckedCreateWithoutTestimoniesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTestimoniesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTestimoniesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTestimoniesInput, Prisma.UserUncheckedCreateWithoutTestimoniesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTestimoniesInput
+  upsert?: Prisma.UserUpsertWithoutTestimoniesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTestimoniesInput, Prisma.UserUpdateWithoutTestimoniesInput>, Prisma.UserUncheckedUpdateWithoutTestimoniesInput>
+}
+
+export type UserCreateNestedOneWithoutAmensInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAmensInput, Prisma.UserUncheckedCreateWithoutAmensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAmensInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAmensNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAmensInput, Prisma.UserUncheckedCreateWithoutAmensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAmensInput
+  upsert?: Prisma.UserUpsertWithoutAmensInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAmensInput, Prisma.UserUpdateWithoutAmensInput>, Prisma.UserUncheckedUpdateWithoutAmensInput>
+}
+
+export type UserCreateNestedOneWithoutMembershipsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMembershipsInput, Prisma.UserUncheckedCreateWithoutMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMembershipsInput, Prisma.UserUncheckedCreateWithoutMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMembershipsInput
+  upsert?: Prisma.UserUpsertWithoutMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMembershipsInput, Prisma.UserUpdateWithoutMembershipsInput>, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
+}
+
+export type UserCreateNestedOneWithoutGroupMessagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGroupMessagesInput, Prisma.UserUncheckedCreateWithoutGroupMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGroupMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutGroupMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGroupMessagesInput, Prisma.UserUncheckedCreateWithoutGroupMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGroupMessagesInput
+  upsert?: Prisma.UserUpsertWithoutGroupMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGroupMessagesInput, Prisma.UserUpdateWithoutGroupMessagesInput>, Prisma.UserUncheckedUpdateWithoutGroupMessagesInput>
+}
+
+export type UserCreateNestedOneWithoutHelpRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHelpRequestsInput, Prisma.UserUncheckedCreateWithoutHelpRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHelpRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutHelpRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHelpRequestsInput, Prisma.UserUncheckedCreateWithoutHelpRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHelpRequestsInput
+  upsert?: Prisma.UserUpsertWithoutHelpRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutHelpRequestsInput, Prisma.UserUpdateWithoutHelpRequestsInput>, Prisma.UserUncheckedUpdateWithoutHelpRequestsInput>
+}
+
+export type UserCreateNestedOneWithoutPushSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPushSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  upsert?: Prisma.UserUpsertWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPushSubscriptionsInput, Prisma.UserUpdateWithoutPushSubscriptionsInput>, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type UserCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   publicId: string
@@ -593,8 +1084,30 @@ export type UserCreateWithoutSessionsInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
   confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -609,8 +1122,30 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
   confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -641,8 +1176,30 @@ export type UserUpdateWithoutSessionsInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
   confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -657,8 +1214,30 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
   confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConsultantInput = {
@@ -673,8 +1252,30 @@ export type UserCreateWithoutConsultantInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConsultantInput = {
@@ -689,8 +1290,30 @@ export type UserUncheckedCreateWithoutConsultantInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConsultantInput = {
@@ -721,8 +1344,30 @@ export type UserUpdateWithoutConsultantInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConsultantInput = {
@@ -737,8 +1382,30 @@ export type UserUncheckedUpdateWithoutConsultantInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConfessionsInput = {
@@ -753,8 +1420,30 @@ export type UserCreateWithoutConfessionsInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConfessionsInput = {
@@ -769,8 +1458,30 @@ export type UserUncheckedCreateWithoutConfessionsInput = {
   lockedUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConfessionsInput = {
@@ -801,8 +1512,30 @@ export type UserUpdateWithoutConfessionsInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConfessionsInput = {
@@ -817,8 +1550,1878 @@ export type UserUncheckedUpdateWithoutConfessionsInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutJourneysInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutJourneysInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutJourneysInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutJourneysInput, Prisma.UserUncheckedCreateWithoutJourneysInput>
+}
+
+export type UserUpsertWithoutJourneysInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutJourneysInput, Prisma.UserUncheckedUpdateWithoutJourneysInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutJourneysInput, Prisma.UserUncheckedCreateWithoutJourneysInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutJourneysInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutJourneysInput, Prisma.UserUncheckedUpdateWithoutJourneysInput>
+}
+
+export type UserUpdateWithoutJourneysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutJourneysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReflectionsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReflectionsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReflectionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReflectionsInput, Prisma.UserUncheckedCreateWithoutReflectionsInput>
+}
+
+export type UserUpsertWithoutReflectionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReflectionsInput, Prisma.UserUncheckedUpdateWithoutReflectionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReflectionsInput, Prisma.UserUncheckedCreateWithoutReflectionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReflectionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReflectionsInput, Prisma.UserUncheckedUpdateWithoutReflectionsInput>
+}
+
+export type UserUpdateWithoutReflectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReflectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCelebrationsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCelebrationsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCelebrationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCelebrationsInput, Prisma.UserUncheckedCreateWithoutCelebrationsInput>
+}
+
+export type UserUpsertWithoutCelebrationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCelebrationsInput, Prisma.UserUncheckedUpdateWithoutCelebrationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCelebrationsInput, Prisma.UserUncheckedCreateWithoutCelebrationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCelebrationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCelebrationsInput, Prisma.UserUncheckedUpdateWithoutCelebrationsInput>
+}
+
+export type UserUpdateWithoutCelebrationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCelebrationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCheersInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCheersInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCheersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCheersInput, Prisma.UserUncheckedCreateWithoutCheersInput>
+}
+
+export type UserUpsertWithoutCheersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCheersInput, Prisma.UserUncheckedUpdateWithoutCheersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCheersInput, Prisma.UserUncheckedCreateWithoutCheersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCheersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCheersInput, Prisma.UserUncheckedUpdateWithoutCheersInput>
+}
+
+export type UserUpdateWithoutCheersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCheersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTestimoniesInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTestimoniesInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTestimoniesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTestimoniesInput, Prisma.UserUncheckedCreateWithoutTestimoniesInput>
+}
+
+export type UserUpsertWithoutTestimoniesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTestimoniesInput, Prisma.UserUncheckedUpdateWithoutTestimoniesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTestimoniesInput, Prisma.UserUncheckedCreateWithoutTestimoniesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTestimoniesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTestimoniesInput, Prisma.UserUncheckedUpdateWithoutTestimoniesInput>
+}
+
+export type UserUpdateWithoutTestimoniesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTestimoniesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAmensInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAmensInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAmensInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAmensInput, Prisma.UserUncheckedCreateWithoutAmensInput>
+}
+
+export type UserUpsertWithoutAmensInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAmensInput, Prisma.UserUncheckedUpdateWithoutAmensInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAmensInput, Prisma.UserUncheckedCreateWithoutAmensInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAmensInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAmensInput, Prisma.UserUncheckedUpdateWithoutAmensInput>
+}
+
+export type UserUpdateWithoutAmensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAmensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutMembershipsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutMembershipsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutMembershipsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMembershipsInput, Prisma.UserUncheckedCreateWithoutMembershipsInput>
+}
+
+export type UserUpsertWithoutMembershipsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMembershipsInput, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMembershipsInput, Prisma.UserUncheckedCreateWithoutMembershipsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMembershipsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMembershipsInput, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
+}
+
+export type UserUpdateWithoutMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutGroupMessagesInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutGroupMessagesInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutGroupMessagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGroupMessagesInput, Prisma.UserUncheckedCreateWithoutGroupMessagesInput>
+}
+
+export type UserUpsertWithoutGroupMessagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGroupMessagesInput, Prisma.UserUncheckedUpdateWithoutGroupMessagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGroupMessagesInput, Prisma.UserUncheckedCreateWithoutGroupMessagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGroupMessagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGroupMessagesInput, Prisma.UserUncheckedUpdateWithoutGroupMessagesInput>
+}
+
+export type UserUpdateWithoutGroupMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGroupMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutHelpRequestsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutHelpRequestsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutHelpRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutHelpRequestsInput, Prisma.UserUncheckedCreateWithoutHelpRequestsInput>
+}
+
+export type UserUpsertWithoutHelpRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutHelpRequestsInput, Prisma.UserUncheckedUpdateWithoutHelpRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutHelpRequestsInput, Prisma.UserUncheckedCreateWithoutHelpRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutHelpRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutHelpRequestsInput, Prisma.UserUncheckedUpdateWithoutHelpRequestsInput>
+}
+
+export type UserUpdateWithoutHelpRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutHelpRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpsertWithoutPushSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPushSubscriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutNotificationsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+}
+
+export type UserUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -829,11 +3432,33 @@ export type UserUncheckedUpdateWithoutConfessionsInput = {
 export type UserCountOutputType = {
   sessions: number
   confessions: number
+  journeys: number
+  reflections: number
+  celebrations: number
+  cheers: number
+  testimonies: number
+  amens: number
+  memberships: number
+  groupMessages: number
+  helpRequests: number
+  pushSubscriptions: number
+  notifications: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   confessions?: boolean | UserCountOutputTypeCountConfessionsArgs
+  journeys?: boolean | UserCountOutputTypeCountJourneysArgs
+  reflections?: boolean | UserCountOutputTypeCountReflectionsArgs
+  celebrations?: boolean | UserCountOutputTypeCountCelebrationsArgs
+  cheers?: boolean | UserCountOutputTypeCountCheersArgs
+  testimonies?: boolean | UserCountOutputTypeCountTestimoniesArgs
+  amens?: boolean | UserCountOutputTypeCountAmensArgs
+  memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
+  groupMessages?: boolean | UserCountOutputTypeCountGroupMessagesArgs
+  helpRequests?: boolean | UserCountOutputTypeCountHelpRequestsArgs
+  pushSubscriptions?: boolean | UserCountOutputTypeCountPushSubscriptionsArgs
+  notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -860,6 +3485,83 @@ export type UserCountOutputTypeCountConfessionsArgs<ExtArgs extends runtime.Type
   where?: Prisma.ConfessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountJourneysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JourneyWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReflectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReflectionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCelebrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CelebrationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCheersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CheerWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTestimoniesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TestimonyWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAmensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AmenWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountGroupMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupMessageWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountHelpRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HelpRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PushSubscriptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -873,9 +3575,31 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   lockedUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  adultConfirmedAt?: boolean
+  consentAt?: boolean
+  consentVersion?: boolean
+  alias?: boolean
+  isSafeguarding?: boolean
+  timezone?: boolean
+  reminderHour?: boolean
+  lastRemindedOn?: boolean
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   consultant?: boolean | Prisma.User$consultantArgs<ExtArgs>
   confessions?: boolean | Prisma.User$confessionsArgs<ExtArgs>
+  journeys?: boolean | Prisma.User$journeysArgs<ExtArgs>
+  reflections?: boolean | Prisma.User$reflectionsArgs<ExtArgs>
+  celebrations?: boolean | Prisma.User$celebrationsArgs<ExtArgs>
+  cheers?: boolean | Prisma.User$cheersArgs<ExtArgs>
+  testimonies?: boolean | Prisma.User$testimoniesArgs<ExtArgs>
+  amens?: boolean | Prisma.User$amensArgs<ExtArgs>
+  memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
+  groupMessages?: boolean | Prisma.User$groupMessagesArgs<ExtArgs>
+  helpRequests?: boolean | Prisma.User$helpRequestsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -891,6 +3615,17 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lockedUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  adultConfirmedAt?: boolean
+  consentAt?: boolean
+  consentVersion?: boolean
+  alias?: boolean
+  isSafeguarding?: boolean
+  timezone?: boolean
+  reminderHour?: boolean
+  lastRemindedOn?: boolean
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -905,6 +3640,17 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lockedUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  adultConfirmedAt?: boolean
+  consentAt?: boolean
+  consentVersion?: boolean
+  alias?: boolean
+  isSafeguarding?: boolean
+  timezone?: boolean
+  reminderHour?: boolean
+  lastRemindedOn?: boolean
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -919,13 +3665,35 @@ export type UserSelectScalar = {
   lockedUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  adultConfirmedAt?: boolean
+  consentAt?: boolean
+  consentVersion?: boolean
+  alias?: boolean
+  isSafeguarding?: boolean
+  timezone?: boolean
+  reminderHour?: boolean
+  lastRemindedOn?: boolean
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicId" | "loginName" | "passwordHash" | "recoveryHash" | "role" | "status" | "failedLogins" | "lockedUntil" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicId" | "loginName" | "passwordHash" | "recoveryHash" | "role" | "status" | "failedLogins" | "lockedUntil" | "createdAt" | "updatedAt" | "adultConfirmedAt" | "consentAt" | "consentVersion" | "alias" | "isSafeguarding" | "timezone" | "reminderHour" | "lastRemindedOn" | "notifyMessages" | "notifyReminders" | "notifyCommunity", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   consultant?: boolean | Prisma.User$consultantArgs<ExtArgs>
   confessions?: boolean | Prisma.User$confessionsArgs<ExtArgs>
+  journeys?: boolean | Prisma.User$journeysArgs<ExtArgs>
+  reflections?: boolean | Prisma.User$reflectionsArgs<ExtArgs>
+  celebrations?: boolean | Prisma.User$celebrationsArgs<ExtArgs>
+  cheers?: boolean | Prisma.User$cheersArgs<ExtArgs>
+  testimonies?: boolean | Prisma.User$testimoniesArgs<ExtArgs>
+  amens?: boolean | Prisma.User$amensArgs<ExtArgs>
+  memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
+  groupMessages?: boolean | Prisma.User$groupMessagesArgs<ExtArgs>
+  helpRequests?: boolean | Prisma.User$helpRequestsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -937,6 +3705,17 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sessions: Prisma.$SessionPayload<ExtArgs>[]
     consultant: Prisma.$ConsultantPayload<ExtArgs> | null
     confessions: Prisma.$ConfessionPayload<ExtArgs>[]
+    journeys: Prisma.$JourneyPayload<ExtArgs>[]
+    reflections: Prisma.$ReflectionPayload<ExtArgs>[]
+    celebrations: Prisma.$CelebrationPayload<ExtArgs>[]
+    cheers: Prisma.$CheerPayload<ExtArgs>[]
+    testimonies: Prisma.$TestimonyPayload<ExtArgs>[]
+    amens: Prisma.$AmenPayload<ExtArgs>[]
+    memberships: Prisma.$GroupMemberPayload<ExtArgs>[]
+    groupMessages: Prisma.$GroupMessagePayload<ExtArgs>[]
+    helpRequests: Prisma.$HelpRequestPayload<ExtArgs>[]
+    pushSubscriptions: Prisma.$PushSubscriptionPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -950,6 +3729,17 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     lockedUntil: Date | null
     createdAt: Date
     updatedAt: Date
+    adultConfirmedAt: Date | null
+    consentAt: Date | null
+    consentVersion: string | null
+    alias: string | null
+    isSafeguarding: boolean
+    timezone: string
+    reminderHour: number | null
+    lastRemindedOn: string | null
+    notifyMessages: boolean
+    notifyReminders: boolean
+    notifyCommunity: boolean
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1347,6 +4137,17 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   consultant<T extends Prisma.User$consultantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$consultantArgs<ExtArgs>>): Prisma.Prisma__ConsultantClient<runtime.Types.Result.GetResult<Prisma.$ConsultantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   confessions<T extends Prisma.User$confessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$confessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConfessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  journeys<T extends Prisma.User$journeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$journeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JourneyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reflections<T extends Prisma.User$reflectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reflectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReflectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  celebrations<T extends Prisma.User$celebrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$celebrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CelebrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cheers<T extends Prisma.User$cheersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cheersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  testimonies<T extends Prisma.User$testimoniesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$testimoniesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TestimonyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  amens<T extends Prisma.User$amensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$amensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AmenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  groupMessages<T extends Prisma.User$groupMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  helpRequests<T extends Prisma.User$helpRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$helpRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HelpRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pushSubscriptions<T extends Prisma.User$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1387,6 +4188,17 @@ export interface UserFieldRefs {
   readonly lockedUntil: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly adultConfirmedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly consentAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly consentVersion: Prisma.FieldRef<"User", 'String'>
+  readonly alias: Prisma.FieldRef<"User", 'String'>
+  readonly isSafeguarding: Prisma.FieldRef<"User", 'Boolean'>
+  readonly timezone: Prisma.FieldRef<"User", 'String'>
+  readonly reminderHour: Prisma.FieldRef<"User", 'Int'>
+  readonly lastRemindedOn: Prisma.FieldRef<"User", 'String'>
+  readonly notifyMessages: Prisma.FieldRef<"User", 'Boolean'>
+  readonly notifyReminders: Prisma.FieldRef<"User", 'Boolean'>
+  readonly notifyCommunity: Prisma.FieldRef<"User", 'Boolean'>
 }
     
 
@@ -1844,6 +4656,270 @@ export type User$confessionsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ConfessionScalarFieldEnum | Prisma.ConfessionScalarFieldEnum[]
+}
+
+/**
+ * User.journeys
+ */
+export type User$journeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Journey
+   */
+  select?: Prisma.JourneySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Journey
+   */
+  omit?: Prisma.JourneyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JourneyInclude<ExtArgs> | null
+  where?: Prisma.JourneyWhereInput
+  orderBy?: Prisma.JourneyOrderByWithRelationInput | Prisma.JourneyOrderByWithRelationInput[]
+  cursor?: Prisma.JourneyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JourneyScalarFieldEnum | Prisma.JourneyScalarFieldEnum[]
+}
+
+/**
+ * User.reflections
+ */
+export type User$reflectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Reflection
+   */
+  select?: Prisma.ReflectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Reflection
+   */
+  omit?: Prisma.ReflectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReflectionInclude<ExtArgs> | null
+  where?: Prisma.ReflectionWhereInput
+  orderBy?: Prisma.ReflectionOrderByWithRelationInput | Prisma.ReflectionOrderByWithRelationInput[]
+  cursor?: Prisma.ReflectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReflectionScalarFieldEnum | Prisma.ReflectionScalarFieldEnum[]
+}
+
+/**
+ * User.celebrations
+ */
+export type User$celebrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Celebration
+   */
+  select?: Prisma.CelebrationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Celebration
+   */
+  omit?: Prisma.CelebrationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CelebrationInclude<ExtArgs> | null
+  where?: Prisma.CelebrationWhereInput
+  orderBy?: Prisma.CelebrationOrderByWithRelationInput | Prisma.CelebrationOrderByWithRelationInput[]
+  cursor?: Prisma.CelebrationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CelebrationScalarFieldEnum | Prisma.CelebrationScalarFieldEnum[]
+}
+
+/**
+ * User.cheers
+ */
+export type User$cheersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Cheer
+   */
+  select?: Prisma.CheerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Cheer
+   */
+  omit?: Prisma.CheerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CheerInclude<ExtArgs> | null
+  where?: Prisma.CheerWhereInput
+  orderBy?: Prisma.CheerOrderByWithRelationInput | Prisma.CheerOrderByWithRelationInput[]
+  cursor?: Prisma.CheerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CheerScalarFieldEnum | Prisma.CheerScalarFieldEnum[]
+}
+
+/**
+ * User.testimonies
+ */
+export type User$testimoniesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Testimony
+   */
+  select?: Prisma.TestimonySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Testimony
+   */
+  omit?: Prisma.TestimonyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TestimonyInclude<ExtArgs> | null
+  where?: Prisma.TestimonyWhereInput
+  orderBy?: Prisma.TestimonyOrderByWithRelationInput | Prisma.TestimonyOrderByWithRelationInput[]
+  cursor?: Prisma.TestimonyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TestimonyScalarFieldEnum | Prisma.TestimonyScalarFieldEnum[]
+}
+
+/**
+ * User.amens
+ */
+export type User$amensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Amen
+   */
+  select?: Prisma.AmenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Amen
+   */
+  omit?: Prisma.AmenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AmenInclude<ExtArgs> | null
+  where?: Prisma.AmenWhereInput
+  orderBy?: Prisma.AmenOrderByWithRelationInput | Prisma.AmenOrderByWithRelationInput[]
+  cursor?: Prisma.AmenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AmenScalarFieldEnum | Prisma.AmenScalarFieldEnum[]
+}
+
+/**
+ * User.memberships
+ */
+export type User$membershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupMember
+   */
+  select?: Prisma.GroupMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupMember
+   */
+  omit?: Prisma.GroupMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupMemberInclude<ExtArgs> | null
+  where?: Prisma.GroupMemberWhereInput
+  orderBy?: Prisma.GroupMemberOrderByWithRelationInput | Prisma.GroupMemberOrderByWithRelationInput[]
+  cursor?: Prisma.GroupMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupMemberScalarFieldEnum | Prisma.GroupMemberScalarFieldEnum[]
+}
+
+/**
+ * User.groupMessages
+ */
+export type User$groupMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupMessage
+   */
+  select?: Prisma.GroupMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupMessage
+   */
+  omit?: Prisma.GroupMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupMessageInclude<ExtArgs> | null
+  where?: Prisma.GroupMessageWhereInput
+  orderBy?: Prisma.GroupMessageOrderByWithRelationInput | Prisma.GroupMessageOrderByWithRelationInput[]
+  cursor?: Prisma.GroupMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupMessageScalarFieldEnum | Prisma.GroupMessageScalarFieldEnum[]
+}
+
+/**
+ * User.helpRequests
+ */
+export type User$helpRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HelpRequest
+   */
+  select?: Prisma.HelpRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HelpRequest
+   */
+  omit?: Prisma.HelpRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HelpRequestInclude<ExtArgs> | null
+  where?: Prisma.HelpRequestWhereInput
+  orderBy?: Prisma.HelpRequestOrderByWithRelationInput | Prisma.HelpRequestOrderByWithRelationInput[]
+  cursor?: Prisma.HelpRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HelpRequestScalarFieldEnum | Prisma.HelpRequestScalarFieldEnum[]
+}
+
+/**
+ * User.pushSubscriptions
+ */
+export type User$pushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PushSubscription
+   */
+  select?: Prisma.PushSubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PushSubscription
+   */
+  omit?: Prisma.PushSubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PushSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.PushSubscriptionWhereInput
+  orderBy?: Prisma.PushSubscriptionOrderByWithRelationInput | Prisma.PushSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PushSubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PushSubscriptionScalarFieldEnum | Prisma.PushSubscriptionScalarFieldEnum[]
+}
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**

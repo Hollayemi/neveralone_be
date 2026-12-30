@@ -30,6 +30,9 @@ export type ConfessionMinAggregateOutputType = {
   body: string | null
   status: $Enums.ConfessionStatus | null
   createdAt: Date | null
+  coveredUntil: Date | null
+  expiryNoticeAt: Date | null
+  stuckNoticeAt: Date | null
 }
 
 export type ConfessionMaxAggregateOutputType = {
@@ -38,6 +41,9 @@ export type ConfessionMaxAggregateOutputType = {
   body: string | null
   status: $Enums.ConfessionStatus | null
   createdAt: Date | null
+  coveredUntil: Date | null
+  expiryNoticeAt: Date | null
+  stuckNoticeAt: Date | null
 }
 
 export type ConfessionCountAggregateOutputType = {
@@ -47,6 +53,9 @@ export type ConfessionCountAggregateOutputType = {
   body: number
   status: number
   createdAt: number
+  coveredUntil: number
+  expiryNoticeAt: number
+  stuckNoticeAt: number
   _all: number
 }
 
@@ -57,6 +66,9 @@ export type ConfessionMinAggregateInputType = {
   body?: true
   status?: true
   createdAt?: true
+  coveredUntil?: true
+  expiryNoticeAt?: true
+  stuckNoticeAt?: true
 }
 
 export type ConfessionMaxAggregateInputType = {
@@ -65,6 +77,9 @@ export type ConfessionMaxAggregateInputType = {
   body?: true
   status?: true
   createdAt?: true
+  coveredUntil?: true
+  expiryNoticeAt?: true
+  stuckNoticeAt?: true
 }
 
 export type ConfessionCountAggregateInputType = {
@@ -74,6 +89,9 @@ export type ConfessionCountAggregateInputType = {
   body?: true
   status?: true
   createdAt?: true
+  coveredUntil?: true
+  expiryNoticeAt?: true
+  stuckNoticeAt?: true
   _all?: true
 }
 
@@ -156,6 +174,9 @@ export type ConfessionGroupByOutputType = {
   body: string
   status: $Enums.ConfessionStatus
   createdAt: Date
+  coveredUntil: Date | null
+  expiryNoticeAt: Date | null
+  stuckNoticeAt: Date | null
   _count: ConfessionCountAggregateOutputType | null
   _min: ConfessionMinAggregateOutputType | null
   _max: ConfessionMaxAggregateOutputType | null
@@ -186,6 +207,9 @@ export type ConfessionWhereInput = {
   body?: Prisma.StringFilter<"Confession"> | string
   status?: Prisma.EnumConfessionStatusFilter<"Confession"> | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFilter<"Confession"> | Date | string
+  coveredUntil?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
+  expiryNoticeAt?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
+  stuckNoticeAt?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignments?: Prisma.AssignmentListRelationFilter
   plans?: Prisma.PlanListRelationFilter
@@ -199,6 +223,9 @@ export type ConfessionOrderByWithRelationInput = {
   body?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  coveredUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiryNoticeAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stuckNoticeAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   assignments?: Prisma.AssignmentOrderByRelationAggregateInput
   plans?: Prisma.PlanOrderByRelationAggregateInput
@@ -215,6 +242,9 @@ export type ConfessionWhereUniqueInput = Prisma.AtLeast<{
   body?: Prisma.StringFilter<"Confession"> | string
   status?: Prisma.EnumConfessionStatusFilter<"Confession"> | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFilter<"Confession"> | Date | string
+  coveredUntil?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
+  expiryNoticeAt?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
+  stuckNoticeAt?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignments?: Prisma.AssignmentListRelationFilter
   plans?: Prisma.PlanListRelationFilter
@@ -228,6 +258,9 @@ export type ConfessionOrderByWithAggregationInput = {
   body?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  coveredUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiryNoticeAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stuckNoticeAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ConfessionCountOrderByAggregateInput
   _max?: Prisma.ConfessionMaxOrderByAggregateInput
   _min?: Prisma.ConfessionMinOrderByAggregateInput
@@ -243,6 +276,9 @@ export type ConfessionScalarWhereWithAggregatesInput = {
   body?: Prisma.StringWithAggregatesFilter<"Confession"> | string
   status?: Prisma.EnumConfessionStatusWithAggregatesFilter<"Confession"> | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Confession"> | Date | string
+  coveredUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Confession"> | Date | string | null
+  expiryNoticeAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Confession"> | Date | string | null
+  stuckNoticeAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Confession"> | Date | string | null
 }
 
 export type ConfessionCreateInput = {
@@ -251,6 +287,9 @@ export type ConfessionCreateInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutConfessionsInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanCreateNestedManyWithoutConfessionInput
@@ -264,6 +303,9 @@ export type ConfessionUncheckedCreateInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanUncheckedCreateNestedManyWithoutConfessionInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfessionInput
@@ -275,6 +317,9 @@ export type ConfessionUpdateInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutConfessionsNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUpdateManyWithoutConfessionNestedInput
@@ -288,6 +333,9 @@ export type ConfessionUncheckedUpdateInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUncheckedUpdateManyWithoutConfessionNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutConfessionNestedInput
@@ -300,6 +348,9 @@ export type ConfessionCreateManyInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
 }
 
 export type ConfessionUpdateManyMutationInput = {
@@ -308,6 +359,9 @@ export type ConfessionUpdateManyMutationInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ConfessionUncheckedUpdateManyInput = {
@@ -317,6 +371,9 @@ export type ConfessionUncheckedUpdateManyInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ConfessionListRelationFilter = {
@@ -336,6 +393,9 @@ export type ConfessionCountOrderByAggregateInput = {
   body?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  coveredUntil?: Prisma.SortOrder
+  expiryNoticeAt?: Prisma.SortOrder
+  stuckNoticeAt?: Prisma.SortOrder
 }
 
 export type ConfessionMaxOrderByAggregateInput = {
@@ -344,6 +404,9 @@ export type ConfessionMaxOrderByAggregateInput = {
   body?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  coveredUntil?: Prisma.SortOrder
+  expiryNoticeAt?: Prisma.SortOrder
+  stuckNoticeAt?: Prisma.SortOrder
 }
 
 export type ConfessionMinOrderByAggregateInput = {
@@ -352,11 +415,19 @@ export type ConfessionMinOrderByAggregateInput = {
   body?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  coveredUntil?: Prisma.SortOrder
+  expiryNoticeAt?: Prisma.SortOrder
+  stuckNoticeAt?: Prisma.SortOrder
 }
 
 export type ConfessionScalarRelationFilter = {
   is?: Prisma.ConfessionWhereInput
   isNot?: Prisma.ConfessionWhereInput
+}
+
+export type ConfessionNullableScalarRelationFilter = {
+  is?: Prisma.ConfessionWhereInput | null
+  isNot?: Prisma.ConfessionWhereInput | null
 }
 
 export type ConfessionCreateNestedManyWithoutUserInput = {
@@ -448,10 +519,12 @@ export type ConfessionCreateNestedOneWithoutPaymentsInput = {
   connect?: Prisma.ConfessionWhereUniqueInput
 }
 
-export type ConfessionUpdateOneRequiredWithoutPaymentsNestedInput = {
+export type ConfessionUpdateOneWithoutPaymentsNestedInput = {
   create?: Prisma.XOR<Prisma.ConfessionCreateWithoutPaymentsInput, Prisma.ConfessionUncheckedCreateWithoutPaymentsInput>
   connectOrCreate?: Prisma.ConfessionCreateOrConnectWithoutPaymentsInput
   upsert?: Prisma.ConfessionUpsertWithoutPaymentsInput
+  disconnect?: Prisma.ConfessionWhereInput | boolean
+  delete?: Prisma.ConfessionWhereInput | boolean
   connect?: Prisma.ConfessionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConfessionUpdateToOneWithWhereWithoutPaymentsInput, Prisma.ConfessionUpdateWithoutPaymentsInput>, Prisma.ConfessionUncheckedUpdateWithoutPaymentsInput>
 }
@@ -462,6 +535,9 @@ export type ConfessionCreateWithoutUserInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanCreateNestedManyWithoutConfessionInput
   payments?: Prisma.PaymentCreateNestedManyWithoutConfessionInput
@@ -473,6 +549,9 @@ export type ConfessionUncheckedCreateWithoutUserInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanUncheckedCreateNestedManyWithoutConfessionInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfessionInput
@@ -514,6 +593,9 @@ export type ConfessionScalarWhereInput = {
   body?: Prisma.StringFilter<"Confession"> | string
   status?: Prisma.EnumConfessionStatusFilter<"Confession"> | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFilter<"Confession"> | Date | string
+  coveredUntil?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
+  expiryNoticeAt?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
+  stuckNoticeAt?: Prisma.DateTimeNullableFilter<"Confession"> | Date | string | null
 }
 
 export type ConfessionCreateWithoutAssignmentsInput = {
@@ -522,6 +604,9 @@ export type ConfessionCreateWithoutAssignmentsInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutConfessionsInput
   plans?: Prisma.PlanCreateNestedManyWithoutConfessionInput
   payments?: Prisma.PaymentCreateNestedManyWithoutConfessionInput
@@ -534,6 +619,9 @@ export type ConfessionUncheckedCreateWithoutAssignmentsInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   plans?: Prisma.PlanUncheckedCreateNestedManyWithoutConfessionInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfessionInput
 }
@@ -560,6 +648,9 @@ export type ConfessionUpdateWithoutAssignmentsInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutConfessionsNestedInput
   plans?: Prisma.PlanUpdateManyWithoutConfessionNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutConfessionNestedInput
@@ -572,6 +663,9 @@ export type ConfessionUncheckedUpdateWithoutAssignmentsInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   plans?: Prisma.PlanUncheckedUpdateManyWithoutConfessionNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutConfessionNestedInput
 }
@@ -582,6 +676,9 @@ export type ConfessionCreateWithoutPlansInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutConfessionsInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConfessionInput
   payments?: Prisma.PaymentCreateNestedManyWithoutConfessionInput
@@ -594,6 +691,9 @@ export type ConfessionUncheckedCreateWithoutPlansInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConfessionInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfessionInput
 }
@@ -620,6 +720,9 @@ export type ConfessionUpdateWithoutPlansInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutConfessionsNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutConfessionNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutConfessionNestedInput
@@ -632,6 +735,9 @@ export type ConfessionUncheckedUpdateWithoutPlansInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConfessionNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutConfessionNestedInput
 }
@@ -642,6 +748,9 @@ export type ConfessionCreateWithoutPaymentsInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutConfessionsInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanCreateNestedManyWithoutConfessionInput
@@ -654,6 +763,9 @@ export type ConfessionUncheckedCreateWithoutPaymentsInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConfessionInput
   plans?: Prisma.PlanUncheckedCreateNestedManyWithoutConfessionInput
 }
@@ -680,6 +792,9 @@ export type ConfessionUpdateWithoutPaymentsInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutConfessionsNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUpdateManyWithoutConfessionNestedInput
@@ -692,6 +807,9 @@ export type ConfessionUncheckedUpdateWithoutPaymentsInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUncheckedUpdateManyWithoutConfessionNestedInput
 }
@@ -702,6 +820,9 @@ export type ConfessionCreateManyUserInput = {
   body: string
   status?: $Enums.ConfessionStatus
   createdAt?: Date | string
+  coveredUntil?: Date | string | null
+  expiryNoticeAt?: Date | string | null
+  stuckNoticeAt?: Date | string | null
 }
 
 export type ConfessionUpdateWithoutUserInput = {
@@ -710,6 +831,9 @@ export type ConfessionUpdateWithoutUserInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.AssignmentUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUpdateManyWithoutConfessionNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutConfessionNestedInput
@@ -721,6 +845,9 @@ export type ConfessionUncheckedUpdateWithoutUserInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConfessionNestedInput
   plans?: Prisma.PlanUncheckedUpdateManyWithoutConfessionNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutConfessionNestedInput
@@ -732,6 +859,9 @@ export type ConfessionUncheckedUpdateManyWithoutUserInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumConfessionStatusFieldUpdateOperationsInput | $Enums.ConfessionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coveredUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stuckNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -790,6 +920,9 @@ export type ConfessionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   body?: boolean
   status?: boolean
   createdAt?: boolean
+  coveredUntil?: boolean
+  expiryNoticeAt?: boolean
+  stuckNoticeAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.Confession$assignmentsArgs<ExtArgs>
   plans?: boolean | Prisma.Confession$plansArgs<ExtArgs>
@@ -804,6 +937,9 @@ export type ConfessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   body?: boolean
   status?: boolean
   createdAt?: boolean
+  coveredUntil?: boolean
+  expiryNoticeAt?: boolean
+  stuckNoticeAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["confession"]>
 
@@ -814,6 +950,9 @@ export type ConfessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   body?: boolean
   status?: boolean
   createdAt?: boolean
+  coveredUntil?: boolean
+  expiryNoticeAt?: boolean
+  stuckNoticeAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["confession"]>
 
@@ -824,9 +963,12 @@ export type ConfessionSelectScalar = {
   body?: boolean
   status?: boolean
   createdAt?: boolean
+  coveredUntil?: boolean
+  expiryNoticeAt?: boolean
+  stuckNoticeAt?: boolean
 }
 
-export type ConfessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "categories" | "body" | "status" | "createdAt", ExtArgs["result"]["confession"]>
+export type ConfessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "categories" | "body" | "status" | "createdAt" | "coveredUntil" | "expiryNoticeAt" | "stuckNoticeAt", ExtArgs["result"]["confession"]>
 export type ConfessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.Confession$assignmentsArgs<ExtArgs>
@@ -856,6 +998,9 @@ export type $ConfessionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     body: string
     status: $Enums.ConfessionStatus
     createdAt: Date
+    coveredUntil: Date | null
+    expiryNoticeAt: Date | null
+    stuckNoticeAt: Date | null
   }, ExtArgs["result"]["confession"]>
   composites: {}
 }
@@ -1289,6 +1434,9 @@ export interface ConfessionFieldRefs {
   readonly body: Prisma.FieldRef<"Confession", 'String'>
   readonly status: Prisma.FieldRef<"Confession", 'ConfessionStatus'>
   readonly createdAt: Prisma.FieldRef<"Confession", 'DateTime'>
+  readonly coveredUntil: Prisma.FieldRef<"Confession", 'DateTime'>
+  readonly expiryNoticeAt: Prisma.FieldRef<"Confession", 'DateTime'>
+  readonly stuckNoticeAt: Prisma.FieldRef<"Confession", 'DateTime'>
 }
     
 
