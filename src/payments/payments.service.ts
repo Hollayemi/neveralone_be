@@ -25,6 +25,7 @@ export class PaymentsService {
     private readonly notify: NotifyService,
     private readonly site: SiteService,
   ) {}
+  
 
   prices() {
     return this.prisma.price.findMany({ orderBy: { currency: 'asc' } });
