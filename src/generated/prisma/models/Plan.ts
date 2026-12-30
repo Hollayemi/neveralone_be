@@ -41,6 +41,7 @@ export type PlanMinAggregateOutputType = {
   everyDays: number | null
   active: boolean | null
   createdAt: Date | null
+  remindedAt: Date | null
 }
 
 export type PlanMaxAggregateOutputType = {
@@ -50,6 +51,7 @@ export type PlanMaxAggregateOutputType = {
   everyDays: number | null
   active: boolean | null
   createdAt: Date | null
+  remindedAt: Date | null
 }
 
 export type PlanCountAggregateOutputType = {
@@ -59,6 +61,7 @@ export type PlanCountAggregateOutputType = {
   everyDays: number
   active: number
   createdAt: number
+  remindedAt: number
   _all: number
 }
 
@@ -78,6 +81,7 @@ export type PlanMinAggregateInputType = {
   everyDays?: true
   active?: true
   createdAt?: true
+  remindedAt?: true
 }
 
 export type PlanMaxAggregateInputType = {
@@ -87,6 +91,7 @@ export type PlanMaxAggregateInputType = {
   everyDays?: true
   active?: true
   createdAt?: true
+  remindedAt?: true
 }
 
 export type PlanCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type PlanCountAggregateInputType = {
   everyDays?: true
   active?: true
   createdAt?: true
+  remindedAt?: true
   _all?: true
 }
 
@@ -192,6 +198,7 @@ export type PlanGroupByOutputType = {
   everyDays: number
   active: boolean
   createdAt: Date
+  remindedAt: Date | null
   _count: PlanCountAggregateOutputType | null
   _avg: PlanAvgAggregateOutputType | null
   _sum: PlanSumAggregateOutputType | null
@@ -224,6 +231,7 @@ export type PlanWhereInput = {
   everyDays?: Prisma.IntFilter<"Plan"> | number
   active?: Prisma.BoolFilter<"Plan"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
+  remindedAt?: Prisma.DateTimeNullableFilter<"Plan"> | Date | string | null
   confession?: Prisma.XOR<Prisma.ConfessionScalarRelationFilter, Prisma.ConfessionWhereInput>
   checkIns?: Prisma.CheckInListRelationFilter
 }
@@ -235,6 +243,7 @@ export type PlanOrderByWithRelationInput = {
   everyDays?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  remindedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   confession?: Prisma.ConfessionOrderByWithRelationInput
   checkIns?: Prisma.CheckInOrderByRelationAggregateInput
 }
@@ -249,6 +258,7 @@ export type PlanWhereUniqueInput = Prisma.AtLeast<{
   everyDays?: Prisma.IntFilter<"Plan"> | number
   active?: Prisma.BoolFilter<"Plan"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
+  remindedAt?: Prisma.DateTimeNullableFilter<"Plan"> | Date | string | null
   confession?: Prisma.XOR<Prisma.ConfessionScalarRelationFilter, Prisma.ConfessionWhereInput>
   checkIns?: Prisma.CheckInListRelationFilter
 }, "id">
@@ -260,6 +270,7 @@ export type PlanOrderByWithAggregationInput = {
   everyDays?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  remindedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PlanCountOrderByAggregateInput
   _avg?: Prisma.PlanAvgOrderByAggregateInput
   _max?: Prisma.PlanMaxOrderByAggregateInput
@@ -277,6 +288,7 @@ export type PlanScalarWhereWithAggregatesInput = {
   everyDays?: Prisma.IntWithAggregatesFilter<"Plan"> | number
   active?: Prisma.BoolWithAggregatesFilter<"Plan"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Plan"> | Date | string
+  remindedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Plan"> | Date | string | null
 }
 
 export type PlanCreateInput = {
@@ -285,6 +297,7 @@ export type PlanCreateInput = {
   everyDays: number
   active?: boolean
   createdAt?: Date | string
+  remindedAt?: Date | string | null
   confession: Prisma.ConfessionCreateNestedOneWithoutPlansInput
   checkIns?: Prisma.CheckInCreateNestedManyWithoutPlanInput
 }
@@ -296,6 +309,7 @@ export type PlanUncheckedCreateInput = {
   everyDays: number
   active?: boolean
   createdAt?: Date | string
+  remindedAt?: Date | string | null
   checkIns?: Prisma.CheckInUncheckedCreateNestedManyWithoutPlanInput
 }
 
@@ -305,6 +319,7 @@ export type PlanUpdateInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   confession?: Prisma.ConfessionUpdateOneRequiredWithoutPlansNestedInput
   checkIns?: Prisma.CheckInUpdateManyWithoutPlanNestedInput
 }
@@ -316,6 +331,7 @@ export type PlanUncheckedUpdateInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIns?: Prisma.CheckInUncheckedUpdateManyWithoutPlanNestedInput
 }
 
@@ -326,6 +342,7 @@ export type PlanCreateManyInput = {
   everyDays: number
   active?: boolean
   createdAt?: Date | string
+  remindedAt?: Date | string | null
 }
 
 export type PlanUpdateManyMutationInput = {
@@ -334,6 +351,7 @@ export type PlanUpdateManyMutationInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PlanUncheckedUpdateManyInput = {
@@ -343,6 +361,7 @@ export type PlanUncheckedUpdateManyInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PlanListRelationFilter = {
@@ -362,6 +381,7 @@ export type PlanCountOrderByAggregateInput = {
   everyDays?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  remindedAt?: Prisma.SortOrder
 }
 
 export type PlanAvgOrderByAggregateInput = {
@@ -375,6 +395,7 @@ export type PlanMaxOrderByAggregateInput = {
   everyDays?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  remindedAt?: Prisma.SortOrder
 }
 
 export type PlanMinOrderByAggregateInput = {
@@ -384,6 +405,7 @@ export type PlanMinOrderByAggregateInput = {
   everyDays?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  remindedAt?: Prisma.SortOrder
 }
 
 export type PlanSumOrderByAggregateInput = {
@@ -457,6 +479,7 @@ export type PlanCreateWithoutConfessionInput = {
   everyDays: number
   active?: boolean
   createdAt?: Date | string
+  remindedAt?: Date | string | null
   checkIns?: Prisma.CheckInCreateNestedManyWithoutPlanInput
 }
 
@@ -466,6 +489,7 @@ export type PlanUncheckedCreateWithoutConfessionInput = {
   everyDays: number
   active?: boolean
   createdAt?: Date | string
+  remindedAt?: Date | string | null
   checkIns?: Prisma.CheckInUncheckedCreateNestedManyWithoutPlanInput
 }
 
@@ -505,6 +529,7 @@ export type PlanScalarWhereInput = {
   everyDays?: Prisma.IntFilter<"Plan"> | number
   active?: Prisma.BoolFilter<"Plan"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
+  remindedAt?: Prisma.DateTimeNullableFilter<"Plan"> | Date | string | null
 }
 
 export type PlanCreateWithoutCheckInsInput = {
@@ -513,6 +538,7 @@ export type PlanCreateWithoutCheckInsInput = {
   everyDays: number
   active?: boolean
   createdAt?: Date | string
+  remindedAt?: Date | string | null
   confession: Prisma.ConfessionCreateNestedOneWithoutPlansInput
 }
 
@@ -523,6 +549,7 @@ export type PlanUncheckedCreateWithoutCheckInsInput = {
   everyDays: number
   active?: boolean
   createdAt?: Date | string
+  remindedAt?: Date | string | null
 }
 
 export type PlanCreateOrConnectWithoutCheckInsInput = {
@@ -547,6 +574,7 @@ export type PlanUpdateWithoutCheckInsInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   confession?: Prisma.ConfessionUpdateOneRequiredWithoutPlansNestedInput
 }
 
@@ -557,6 +585,7 @@ export type PlanUncheckedUpdateWithoutCheckInsInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PlanCreateManyConfessionInput = {
@@ -565,6 +594,7 @@ export type PlanCreateManyConfessionInput = {
   everyDays: number
   active?: boolean
   createdAt?: Date | string
+  remindedAt?: Date | string | null
 }
 
 export type PlanUpdateWithoutConfessionInput = {
@@ -573,6 +603,7 @@ export type PlanUpdateWithoutConfessionInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIns?: Prisma.CheckInUpdateManyWithoutPlanNestedInput
 }
 
@@ -582,6 +613,7 @@ export type PlanUncheckedUpdateWithoutConfessionInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIns?: Prisma.CheckInUncheckedUpdateManyWithoutPlanNestedInput
 }
 
@@ -591,6 +623,7 @@ export type PlanUncheckedUpdateManyWithoutConfessionInput = {
   everyDays?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  remindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -631,6 +664,7 @@ export type PlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   everyDays?: boolean
   active?: boolean
   createdAt?: boolean
+  remindedAt?: boolean
   confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
   checkIns?: boolean | Prisma.Plan$checkInsArgs<ExtArgs>
   _count?: boolean | Prisma.PlanCountOutputTypeDefaultArgs<ExtArgs>
@@ -643,6 +677,7 @@ export type PlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   everyDays?: boolean
   active?: boolean
   createdAt?: boolean
+  remindedAt?: boolean
   confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plan"]>
 
@@ -653,6 +688,7 @@ export type PlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   everyDays?: boolean
   active?: boolean
   createdAt?: boolean
+  remindedAt?: boolean
   confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plan"]>
 
@@ -663,9 +699,10 @@ export type PlanSelectScalar = {
   everyDays?: boolean
   active?: boolean
   createdAt?: boolean
+  remindedAt?: boolean
 }
 
-export type PlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "confessionId" | "goal" | "everyDays" | "active" | "createdAt", ExtArgs["result"]["plan"]>
+export type PlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "confessionId" | "goal" | "everyDays" | "active" | "createdAt" | "remindedAt", ExtArgs["result"]["plan"]>
 export type PlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
   checkIns?: boolean | Prisma.Plan$checkInsArgs<ExtArgs>
@@ -691,6 +728,7 @@ export type $PlanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     everyDays: number
     active: boolean
     createdAt: Date
+    remindedAt: Date | null
   }, ExtArgs["result"]["plan"]>
   composites: {}
 }
@@ -1122,6 +1160,7 @@ export interface PlanFieldRefs {
   readonly everyDays: Prisma.FieldRef<"Plan", 'Int'>
   readonly active: Prisma.FieldRef<"Plan", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Plan", 'DateTime'>
+  readonly remindedAt: Prisma.FieldRef<"Plan", 'DateTime'>
 }
     
 

@@ -5,10 +5,11 @@ import {
   WebSocketGateway, WebSocketServer, WsException,
 } from '@nestjs/websockets';
 import type { Server, Socket } from 'socket.io';
+import { RealtimeService, type LiveEvent } from '../common/realtime.service.js';
 import { env } from '../config/env.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ConversationDto, SocketMessageDto } from './conversations.dto.js';
-import { ConversationsService, type LiveEvent } from './conversations.service.js';
+import { ConversationsService } from './conversations.service.js';
 
 const EVENTS_PER_MINUTE = 60;
 
@@ -39,6 +40,7 @@ export class ConversationsGateway implements OnGatewayInit {
     private readonly conversations: ConversationsService,
     private readonly jwt: JwtService,
     private readonly prisma: PrismaService,
+    private readonly realtime: RealtimeService,
   ) {}
 
   afterInit(server: Server) {
@@ -49,7 +51,7 @@ export class ConversationsGateway implements OnGatewayInit {
         if (!userId) throw new Error();
         socket.data = { userId, sid };
         // Rooms are chosen by the server. Clients cannot join any.
-        await socket.join(`user:${userId}`);
+        await socket.join([`user:${userId}`, 'everyone']);
         // The client reconnects with a fresh access token.
         const expiry = setTimeout(() => socket.disconnect(true), exp * 1000 - Date.now());
         socket.on('disconnect', () => clearTimeout(expiry));
@@ -58,7 +60,7 @@ export class ConversationsGateway implements OnGatewayInit {
         next(new Error('Unauthorized'));
       }
     });
-    this.conversations.events.on('live', (event) => {
+    this.realtime.events.on('live', (event) => {
       this.deliver(event).catch(() => new Logger('Socket').error('Live delivery failed'));
     });
   }
@@ -83,7 +85,7 @@ export class ConversationsGateway implements OnGatewayInit {
 
   private async activeUser(sid: string) {
     const session = await this.prisma.session.findUnique({ where: { id: sid }, include: { user: true } });
-    return session && session.expiresAt > new Date() && session.user.status === 'ACTIVE' ? session.userId : null;
+    return session && session.expiresAt > new Date() && session.user.status === 'ACTIVE' && session.user.adultConfirmedAt ? session.userId : null;
   }
 
   // Checked on every event, so logout and suspension apply to open sockets.
@@ -101,8 +103,8 @@ export class ConversationsGateway implements OnGatewayInit {
   }
 
   private async deliver({ to, name, data }: LiveEvent) {
-    if (!to.length) return;
-    for (const socket of await this.server.in(to.map((id) => `user:${id}`)).fetchSockets()) {
+    if (to && !to.length) return;
+    for (const socket of await this.server.in(to ? to.map((id) => `user:${id}`) : 'everyone').fetchSockets()) {
       if (await this.activeUser(socket.data.sid)) socket.emit(name, data);
       else socket.disconnect(true);
     }

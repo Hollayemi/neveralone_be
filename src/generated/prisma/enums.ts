@@ -51,7 +51,8 @@ export const AssignmentStatus = {
   OFFERED: 'OFFERED',
   ACTIVE: 'ACTIVE',
   DECLINED: 'DECLINED',
-  ENDED: 'ENDED'
+  ENDED: 'ENDED',
+  EXPIRED: 'EXPIRED'
 } as const
 
 export type AssignmentStatus = (typeof AssignmentStatus)[keyof typeof AssignmentStatus]
@@ -67,3 +68,58 @@ export const CheckInResponse = {
 } as const
 
 export type CheckInResponse = (typeof CheckInResponse)[keyof typeof CheckInResponse]
+
+
+export const RefundStatus = {
+  NONE: 'NONE',
+  NEEDED: 'NEEDED',
+  REQUESTED: 'REQUESTED',
+  REFUNDED: 'REFUNDED',
+  FAILED: 'FAILED'
+} as const
+
+export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
+export const DayStatus = {
+  CLEAN: 'CLEAN',
+  TEMPTED: 'TEMPTED',
+  RELAPSED: 'RELAPSED'
+} as const
+
+export type DayStatus = (typeof DayStatus)[keyof typeof DayStatus]
+
+
+export const ReviewStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ReviewStatus = (typeof ReviewStatus)[keyof typeof ReviewStatus]
+
+
+export const GroupKind = {
+  PRAYER: 'PRAYER',
+  DEVOTION: 'DEVOTION',
+  DISCUSSION: 'DISCUSSION'
+} as const
+
+export type GroupKind = (typeof GroupKind)[keyof typeof GroupKind]
+
+
+export const HelpKind = {
+  TALK: 'TALK',
+  PRAY: 'PRAY'
+} as const
+
+export type HelpKind = (typeof HelpKind)[keyof typeof HelpKind]
+
+
+export const HelpStatus = {
+  WAITING: 'WAITING',
+  ACTIVE: 'ACTIVE',
+  CLOSED: 'CLOSED'
+} as const
+
+export type HelpStatus = (typeof HelpStatus)[keyof typeof HelpStatus]

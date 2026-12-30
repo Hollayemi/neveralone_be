@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { IsString, Length, Matches } from 'class-validator';
+import { Equals, IsDateString, IsString, Length, Matches } from 'class-validator';
 
 const lower = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim().toLowerCase() : value);
 
@@ -12,7 +12,22 @@ class NewPasswordDto {
   password: string;
 }
 
+export class ConfirmDto {
+  // Used to check the age, then discarded.
+  @Matches(/^\d{4}-\d{2}-\d{2}$/) @IsDateString({ strict: true })
+  birthDate: string;
+
+  @Equals(true, { message: 'Please read and accept the terms and privacy policy' })
+  consent: boolean;
+}
+
 export class RegisterDto extends NewPasswordDto {
+  @Matches(/^\d{4}-\d{2}-\d{2}$/) @IsDateString({ strict: true })
+  birthDate: string;
+
+  @Equals(true, { message: 'Please read and accept the terms and privacy policy' })
+  consent: boolean;
+
   @Transform(lower)
   @Matches(SIGN_IN_NAME, { message: 'Use 4 to 24 letters, numbers or hyphens, starting with a letter' })
   loginName: string;

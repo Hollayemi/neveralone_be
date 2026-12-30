@@ -32,6 +32,12 @@ export class ConversationsController {
   }
 
   @HttpCode(204)
+  @Post(':id/close')
+  close(@CurrentUser() u: AuthUser, @Id() id: string) {
+    return this.conversations.close(u.id, id);
+  }
+
+  @HttpCode(204)
   @Post(':id/report')
   report(@CurrentUser() u: AuthUser, @Id() id: string, @Body() { reason }: ReportDto) {
     return this.conversations.report(u.id, id, reason);

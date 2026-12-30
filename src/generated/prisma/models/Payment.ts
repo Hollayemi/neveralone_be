@@ -41,6 +41,9 @@ export type PaymentMinAggregateOutputType = {
   currency: string | null
   amount: number | null
   paidAt: Date | null
+  refundStatus: $Enums.RefundStatus | null
+  refundReason: string | null
+  refundedAt: Date | null
   createdAt: Date | null
 }
 
@@ -51,6 +54,9 @@ export type PaymentMaxAggregateOutputType = {
   currency: string | null
   amount: number | null
   paidAt: Date | null
+  refundStatus: $Enums.RefundStatus | null
+  refundReason: string | null
+  refundedAt: Date | null
   createdAt: Date | null
 }
 
@@ -61,6 +67,9 @@ export type PaymentCountAggregateOutputType = {
   currency: number
   amount: number
   paidAt: number
+  refundStatus: number
+  refundReason: number
+  refundedAt: number
   createdAt: number
   _all: number
 }
@@ -81,6 +90,9 @@ export type PaymentMinAggregateInputType = {
   currency?: true
   amount?: true
   paidAt?: true
+  refundStatus?: true
+  refundReason?: true
+  refundedAt?: true
   createdAt?: true
 }
 
@@ -91,6 +103,9 @@ export type PaymentMaxAggregateInputType = {
   currency?: true
   amount?: true
   paidAt?: true
+  refundStatus?: true
+  refundReason?: true
+  refundedAt?: true
   createdAt?: true
 }
 
@@ -101,6 +116,9 @@ export type PaymentCountAggregateInputType = {
   currency?: true
   amount?: true
   paidAt?: true
+  refundStatus?: true
+  refundReason?: true
+  refundedAt?: true
   createdAt?: true
   _all?: true
 }
@@ -193,11 +211,14 @@ export type PaymentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type PaymentGroupByOutputType = {
   id: string
-  confessionId: string
+  confessionId: string | null
   reference: string
   currency: string
   amount: number
   paidAt: Date | null
+  refundStatus: $Enums.RefundStatus
+  refundReason: string | null
+  refundedAt: Date | null
   createdAt: Date
   _count: PaymentCountAggregateOutputType | null
   _avg: PaymentAvgAggregateOutputType | null
@@ -226,22 +247,28 @@ export type PaymentWhereInput = {
   OR?: Prisma.PaymentWhereInput[]
   NOT?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   id?: Prisma.UuidFilter<"Payment"> | string
-  confessionId?: Prisma.UuidFilter<"Payment"> | string
+  confessionId?: Prisma.UuidNullableFilter<"Payment"> | string | null
   reference?: Prisma.StringFilter<"Payment"> | string
   currency?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.IntFilter<"Payment"> | number
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFilter<"Payment"> | $Enums.RefundStatus
+  refundReason?: Prisma.StringNullableFilter<"Payment"> | string | null
+  refundedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
-  confession?: Prisma.XOR<Prisma.ConfessionScalarRelationFilter, Prisma.ConfessionWhereInput>
+  confession?: Prisma.XOR<Prisma.ConfessionNullableScalarRelationFilter, Prisma.ConfessionWhereInput> | null
 }
 
 export type PaymentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  confessionId?: Prisma.SortOrder
+  confessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   reference?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundStatus?: Prisma.SortOrder
+  refundReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   confession?: Prisma.ConfessionOrderByWithRelationInput
 }
@@ -252,21 +279,27 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   OR?: Prisma.PaymentWhereInput[]
   NOT?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
-  confessionId?: Prisma.UuidFilter<"Payment"> | string
+  confessionId?: Prisma.UuidNullableFilter<"Payment"> | string | null
   currency?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.IntFilter<"Payment"> | number
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFilter<"Payment"> | $Enums.RefundStatus
+  refundReason?: Prisma.StringNullableFilter<"Payment"> | string | null
+  refundedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
-  confession?: Prisma.XOR<Prisma.ConfessionScalarRelationFilter, Prisma.ConfessionWhereInput>
+  confession?: Prisma.XOR<Prisma.ConfessionNullableScalarRelationFilter, Prisma.ConfessionWhereInput> | null
 }, "id" | "reference">
 
 export type PaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  confessionId?: Prisma.SortOrder
+  confessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   reference?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundStatus?: Prisma.SortOrder
+  refundReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PaymentCountOrderByAggregateInput
   _avg?: Prisma.PaymentAvgOrderByAggregateInput
@@ -280,11 +313,14 @@ export type PaymentScalarWhereWithAggregatesInput = {
   OR?: Prisma.PaymentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PaymentScalarWhereWithAggregatesInput | Prisma.PaymentScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Payment"> | string
-  confessionId?: Prisma.UuidWithAggregatesFilter<"Payment"> | string
+  confessionId?: Prisma.UuidNullableWithAggregatesFilter<"Payment"> | string | null
   reference?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   currency?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   amount?: Prisma.IntWithAggregatesFilter<"Payment"> | number
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusWithAggregatesFilter<"Payment"> | $Enums.RefundStatus
+  refundReason?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  refundedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
 }
 
@@ -294,17 +330,23 @@ export type PaymentCreateInput = {
   currency: string
   amount: number
   paidAt?: Date | string | null
+  refundStatus?: $Enums.RefundStatus
+  refundReason?: string | null
+  refundedAt?: Date | string | null
   createdAt?: Date | string
-  confession: Prisma.ConfessionCreateNestedOneWithoutPaymentsInput
+  confession?: Prisma.ConfessionCreateNestedOneWithoutPaymentsInput
 }
 
 export type PaymentUncheckedCreateInput = {
   id?: string
-  confessionId: string
+  confessionId?: string | null
   reference: string
   currency: string
   amount: number
   paidAt?: Date | string | null
+  refundStatus?: $Enums.RefundStatus
+  refundReason?: string | null
+  refundedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -314,27 +356,36 @@ export type PaymentUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  confession?: Prisma.ConfessionUpdateOneRequiredWithoutPaymentsNestedInput
+  confession?: Prisma.ConfessionUpdateOneWithoutPaymentsNestedInput
 }
 
 export type PaymentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  confessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  confessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PaymentCreateManyInput = {
   id?: string
-  confessionId: string
+  confessionId?: string | null
   reference: string
   currency: string
   amount: number
   paidAt?: Date | string | null
+  refundStatus?: $Enums.RefundStatus
+  refundReason?: string | null
+  refundedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -344,16 +395,22 @@ export type PaymentUpdateManyMutationInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PaymentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  confessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  confessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -374,6 +431,9 @@ export type PaymentCountOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  refundStatus?: Prisma.SortOrder
+  refundReason?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -388,6 +448,9 @@ export type PaymentMaxOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  refundStatus?: Prisma.SortOrder
+  refundReason?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -398,6 +461,9 @@ export type PaymentMinOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  refundStatus?: Prisma.SortOrder
+  refundReason?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -447,12 +513,19 @@ export type PaymentUncheckedUpdateManyWithoutConfessionNestedInput = {
   deleteMany?: Prisma.PaymentScalarWhereInput | Prisma.PaymentScalarWhereInput[]
 }
 
+export type EnumRefundStatusFieldUpdateOperationsInput = {
+  set?: $Enums.RefundStatus
+}
+
 export type PaymentCreateWithoutConfessionInput = {
   id?: string
   reference: string
   currency: string
   amount: number
   paidAt?: Date | string | null
+  refundStatus?: $Enums.RefundStatus
+  refundReason?: string | null
+  refundedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -462,6 +535,9 @@ export type PaymentUncheckedCreateWithoutConfessionInput = {
   currency: string
   amount: number
   paidAt?: Date | string | null
+  refundStatus?: $Enums.RefundStatus
+  refundReason?: string | null
+  refundedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -496,11 +572,14 @@ export type PaymentScalarWhereInput = {
   OR?: Prisma.PaymentScalarWhereInput[]
   NOT?: Prisma.PaymentScalarWhereInput | Prisma.PaymentScalarWhereInput[]
   id?: Prisma.UuidFilter<"Payment"> | string
-  confessionId?: Prisma.UuidFilter<"Payment"> | string
+  confessionId?: Prisma.UuidNullableFilter<"Payment"> | string | null
   reference?: Prisma.StringFilter<"Payment"> | string
   currency?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.IntFilter<"Payment"> | number
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFilter<"Payment"> | $Enums.RefundStatus
+  refundReason?: Prisma.StringNullableFilter<"Payment"> | string | null
+  refundedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
 }
 
@@ -510,6 +589,9 @@ export type PaymentCreateManyConfessionInput = {
   currency: string
   amount: number
   paidAt?: Date | string | null
+  refundStatus?: $Enums.RefundStatus
+  refundReason?: string | null
+  refundedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -519,6 +601,9 @@ export type PaymentUpdateWithoutConfessionInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -528,6 +613,9 @@ export type PaymentUncheckedUpdateWithoutConfessionInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -537,6 +625,9 @@ export type PaymentUncheckedUpdateManyWithoutConfessionInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundStatus?: Prisma.EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -549,8 +640,11 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   currency?: boolean
   amount?: boolean
   paidAt?: boolean
+  refundStatus?: boolean
+  refundReason?: boolean
+  refundedAt?: boolean
   createdAt?: boolean
-  confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
+  confession?: boolean | Prisma.Payment$confessionArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
 export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -560,8 +654,11 @@ export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   currency?: boolean
   amount?: boolean
   paidAt?: boolean
+  refundStatus?: boolean
+  refundReason?: boolean
+  refundedAt?: boolean
   createdAt?: boolean
-  confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
+  confession?: boolean | Prisma.Payment$confessionArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
 export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -571,8 +668,11 @@ export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   currency?: boolean
   amount?: boolean
   paidAt?: boolean
+  refundStatus?: boolean
+  refundReason?: boolean
+  refundedAt?: boolean
   createdAt?: boolean
-  confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
+  confession?: boolean | Prisma.Payment$confessionArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
 export type PaymentSelectScalar = {
@@ -582,32 +682,38 @@ export type PaymentSelectScalar = {
   currency?: boolean
   amount?: boolean
   paidAt?: boolean
+  refundStatus?: boolean
+  refundReason?: boolean
+  refundedAt?: boolean
   createdAt?: boolean
 }
 
-export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "confessionId" | "reference" | "currency" | "amount" | "paidAt" | "createdAt", ExtArgs["result"]["payment"]>
+export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "confessionId" | "reference" | "currency" | "amount" | "paidAt" | "refundStatus" | "refundReason" | "refundedAt" | "createdAt", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
+  confession?: boolean | Prisma.Payment$confessionArgs<ExtArgs>
 }
 export type PaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
+  confession?: boolean | Prisma.Payment$confessionArgs<ExtArgs>
 }
 export type PaymentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  confession?: boolean | Prisma.ConfessionDefaultArgs<ExtArgs>
+  confession?: boolean | Prisma.Payment$confessionArgs<ExtArgs>
 }
 
 export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Payment"
   objects: {
-    confession: Prisma.$ConfessionPayload<ExtArgs>
+    confession: Prisma.$ConfessionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    confessionId: string
+    confessionId: string | null
     reference: string
     currency: string
     amount: number
     paidAt: Date | null
+    refundStatus: $Enums.RefundStatus
+    refundReason: string | null
+    refundedAt: Date | null
     createdAt: Date
   }, ExtArgs["result"]["payment"]>
   composites: {}
@@ -1003,7 +1109,7 @@ readonly fields: PaymentFieldRefs;
  */
 export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  confession<T extends Prisma.ConfessionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConfessionDefaultArgs<ExtArgs>>): Prisma.Prisma__ConfessionClient<runtime.Types.Result.GetResult<Prisma.$ConfessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  confession<T extends Prisma.Payment$confessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$confessionArgs<ExtArgs>>): Prisma.Prisma__ConfessionClient<runtime.Types.Result.GetResult<Prisma.$ConfessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1039,6 +1145,9 @@ export interface PaymentFieldRefs {
   readonly currency: Prisma.FieldRef<"Payment", 'String'>
   readonly amount: Prisma.FieldRef<"Payment", 'Int'>
   readonly paidAt: Prisma.FieldRef<"Payment", 'DateTime'>
+  readonly refundStatus: Prisma.FieldRef<"Payment", 'RefundStatus'>
+  readonly refundReason: Prisma.FieldRef<"Payment", 'String'>
+  readonly refundedAt: Prisma.FieldRef<"Payment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Payment", 'DateTime'>
 }
     
@@ -1438,6 +1547,25 @@ export type PaymentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Payments to delete.
    */
   limit?: number
+}
+
+/**
+ * Payment.confession
+ */
+export type Payment$confessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Confession
+   */
+  select?: Prisma.ConfessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Confession
+   */
+  omit?: Prisma.ConfessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConfessionInclude<ExtArgs> | null
+  where?: Prisma.ConfessionWhereInput
 }
 
 /**

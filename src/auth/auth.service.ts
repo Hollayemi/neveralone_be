@@ -2,6 +2,7 @@ import { ConflictException, ForbiddenException, Injectable, UnauthorizedExceptio
 import { JwtService } from '@nestjs/jwt';
 import argon2 from 'argon2';
 import { createHash, randomBytes, randomInt } from 'node:crypto';
+import { age } from '../common/time.js';
 import { Prisma, type Role, type User } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { ChangePasswordDto, LoginDto, RecoverDto, RegisterDto } from './dto/auth.dto.js';
@@ -13,6 +14,10 @@ const LOCK_MS = 15 * 60 * 1000;
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 const hashRecovery = (code: string) => sha256(code.replace(/[^0-9a-f]/gi, '').toUpperCase());
 const invalid = () => new UnauthorizedException('Invalid credentials');
+export const CONSENT_VERSION = '2026-12';
+export const underAge = () =>
+  new ForbiddenException('Never Alone is for adults aged 18 and over. Please talk to a parent, pastor or another adult you trust. In danger, call emergency services.');
+export const consented = () => ({ adultConfirmedAt: new Date(), consentAt: new Date(), consentVersion: CONSENT_VERSION });
 const isLocked = (user: User) => !!user.lockedUntil && user.lockedUntil > new Date();
 
 function newRecoveryCode() {
@@ -30,13 +35,14 @@ export class AuthService {
     private readonly jwt: JwtService,
   ) {}
 
-  async register({ password, loginName }: RegisterDto) {
-    const { user, recoveryCode } = await this.createAccount(password, 'USER', loginName);
+  async register({ password, loginName, birthDate }: RegisterDto) {
+    if (!(age(birthDate) >= 18)) throw underAge();
+    const { user, recoveryCode } = await this.createAccount(password, 'USER', loginName, consented());
     return { ...(await this.createSession(user)), recoveryCode };
   }
 
   // Also used by admins to create consultant accounts, without signing them in.
-  async createAccount(password: string, role: Role = 'USER', loginName?: string) {
+  async createAccount(password: string, role: Role = 'USER', loginName?: string, confirmed?: ReturnType<typeof consented>) {
     const passwordHash = await argon2.hash(password);
     const recovery = newRecoveryCode();
 
@@ -46,7 +52,7 @@ export class AuthService {
       }
       try {
         const publicId = `Hope-${randomInt(100_000, 1_000_000)}`;
-        const user = await this.prisma.user.create({ data: { publicId, loginName, passwordHash, recoveryHash: recovery.hash, role } });
+        const user = await this.prisma.user.create({ data: { publicId, loginName, passwordHash, recoveryHash: recovery.hash, role, ...confirmed } });
         return { user, recoveryCode: recovery.code };
       } catch (error) {
         const duplicate = error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';

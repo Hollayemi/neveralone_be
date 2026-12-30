@@ -3,7 +3,7 @@ import { Throttle } from '@nestjs/throttler';
 import type { CookieOptions, Request, Response } from 'express';
 import { env } from '../config/env.js';
 import { AuthService } from './auth.service.js';
-import { CurrentUser, Public, type AuthUser } from './decorators.js';
+import { AllowUnconfirmed, CurrentUser, Public, type AuthUser } from './decorators.js';
 import { ChangePasswordDto, LoginDto, RecoverDto, RegisterDto } from './dto/auth.dto.js';
 import { OriginGuard } from './guards/origin.guard.js';
 
@@ -49,6 +49,7 @@ export class AuthController {
     return this.auth.recover(dto);
   }
 
+  @AllowUnconfirmed()
   @HttpCode(204)
   @Post('logout')
   async logout(@CurrentUser() user: AuthUser, @Res({ passthrough: true }) res: Response) {
@@ -56,6 +57,7 @@ export class AuthController {
     res.clearCookie(COOKIE, cookie);
   }
 
+  @AllowUnconfirmed()
   @HttpCode(204)
   @Post('logout-all')
   async logoutAll(@CurrentUser() user: AuthUser, @Res({ passthrough: true }) res: Response) {
@@ -71,9 +73,10 @@ export class AuthController {
     res.clearCookie(COOKIE, cookie);
   }
 
+  @AllowUnconfirmed()
   @Get('me')
-  me(@CurrentUser() { publicId, role }: AuthUser) {
-    return { publicId, role };
+  me(@CurrentUser() { publicId, role, safeguarding, confirmed }: AuthUser) {
+    return { publicId, role, safeguarding, needsConsent: !confirmed };
   }
 
   private setCookie(res: Response, { refreshToken, expiresAt, ...body }: Session) {

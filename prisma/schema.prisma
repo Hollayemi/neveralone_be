@@ -34,6 +34,32 @@ model User {
   sessions     Session[]
   consultant   Consultant?
   confessions  Confession[]
+
+  // Self-declared. The birth date itself is never stored.
+  adultConfirmedAt DateTime?
+  consentAt        DateTime?
+  consentVersion   String?
+  // Shown in groups, testimonies and celebrations, so consultants cannot link them to the anonymous ID.
+  alias            String?   @unique
+  isSafeguarding   Boolean   @default(false)
+  timezone         String    @default("Africa/Lagos")
+  reminderHour     Int?
+  lastRemindedOn   String?
+  notifyMessages   Boolean   @default(true)
+  notifyReminders  Boolean   @default(true)
+  notifyCommunity  Boolean   @default(true)
+
+  journeys          Journey[]
+  reflections       Reflection[]
+  celebrations      Celebration[]
+  cheers            Cheer[]
+  testimonies       Testimony[]
+  amens             Amen[]
+  memberships       GroupMember[]
+  groupMessages     GroupMessage[]
+  helpRequests      HelpRequest[]
+  pushSubscriptions PushSubscription[]
+  notifications     Notification[]
 }
 
 model Session {
@@ -67,6 +93,7 @@ enum AssignmentStatus {
   ACTIVE
   DECLINED
   ENDED
+  EXPIRED
 }
 
 enum CheckInResponse {
@@ -91,6 +118,18 @@ model Consultant {
   createdAt   DateTime         @default(now())
   user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   assignments Assignment[]
+
+  replyHours        Int       @default(12)
+  conductAcceptedAt DateTime?
+  // Encrypted. Used only to alert the consultant through Brevo.
+  notifyEmail       String?
+  notifyPhone       String?
+  emailAlerts       Boolean   @default(true)
+  smsAlerts         Boolean   @default(false)
+  onCall            Boolean   @default(false)
+  // Hours of the week (0 = Monday 00:00, site time) the consultant has committed to.
+  shifts            Int[]     @default([])
+  helpSessions      HelpRequest[]
 }
 
 model Confession {
@@ -104,6 +143,12 @@ model Confession {
   assignments Assignment[]
   plans       Plan[]
   payments    Payment[]
+
+  // Set when a consultant first accepts, then extended by renewals. Null means not started.
+  coveredUntil     DateTime?
+  expiryNoticeAt   DateTime?
+  // Set once admins have been told that nobody is left to offer the case to.
+  stuckNoticeAt    DateTime?
 
   @@index([userId])
 }
@@ -145,6 +190,7 @@ model Plan {
   createdAt    DateTime   @default(now())
   confession   Confession @relation(fields: [confessionId], references: [id], onDelete: Cascade)
   checkIns     CheckIn[]
+  remindedAt   DateTime?
 }
 
 model CheckIn {
@@ -157,11 +203,16 @@ model CheckIn {
 }
 
 model Report {
-  id           String   @id @default(uuid()) @db.Uuid
-  reporterId   String   @db.Uuid
-  assignmentId String   @db.Uuid
-  reason       String
-  createdAt    DateTime @default(now())
+  id             String    @id @default(uuid()) @db.Uuid
+  reporterId     String    @db.Uuid
+  assignmentId   String?   @db.Uuid
+  groupMessageId String?   @db.Uuid
+  helpId         String?   @db.Uuid
+  reason         String
+  resolvedAt     DateTime?
+  resolvedById   String?   @db.Uuid
+  resolution     String?
+  createdAt      DateTime  @default(now())
 }
 
 model AuditLog {
@@ -177,13 +228,243 @@ model Price {
   amount   Int
 }
 
+enum RefundStatus {
+  NONE
+  NEEDED
+  REQUESTED
+  REFUNDED
+  FAILED
+}
+
+// Financial records outlive the case and the account, with the link removed.
 model Payment {
-  id           String     @id @default(uuid()) @db.Uuid
-  confessionId String     @db.Uuid
-  reference    String     @unique
+  id           String       @id @default(uuid()) @db.Uuid
+  confessionId String?      @db.Uuid
+  reference    String       @unique
   currency     String
   amount       Int
   paidAt       DateTime?
-  createdAt    DateTime   @default(now())
-  confession   Confession @relation(fields: [confessionId], references: [id], onDelete: Cascade)
+  refundStatus RefundStatus @default(NONE)
+  refundReason String?
+  refundedAt   DateTime?
+  createdAt    DateTime     @default(now())
+  confession   Confession?  @relation(fields: [confessionId], references: [id], onDelete: SetNull)
+
+  @@index([confessionId])
+}
+
+model Donation {
+  id        String    @id @default(uuid()) @db.Uuid
+  reference String    @unique
+  currency  String
+  amount    Int
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model SiteSetting {
+  key   String @id
+  value String
+}
+
+enum DayStatus {
+  CLEAN
+  TEMPTED
+  RELAPSED
+}
+
+model Journey {
+  id                  String       @id @default(uuid()) @db.Uuid
+  userId              String       @db.Uuid
+  title               String
+  shareWithConsultant Boolean      @default(false)
+  createdAt           DateTime     @default(now())
+  user                User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  days                JourneyDay[]
+
+  @@index([userId])
+}
+
+model JourneyDay {
+  journeyId String    @db.Uuid
+  // A calendar date in the user's own time zone, YYYY-MM-DD.
+  day       String
+  status    DayStatus
+  note      String?
+  updatedAt DateTime  @updatedAt
+  journey   Journey   @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+
+  @@id([journeyId, day])
+}
+
+model Reflection {
+  userId    String   @db.Uuid
+  weekStart String
+  hard      String
+  helped    String
+  goal      String
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, weekStart])
+}
+
+model Celebration {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  days        Int
+  // Journey and first day of the streak, so one streak is celebrated once per milestone.
+  streakKey   String
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cheers      Cheer[]
+
+  @@unique([streakKey, days])
+  @@index([createdAt])
+}
+
+model Cheer {
+  celebrationId String      @db.Uuid
+  userId        String      @db.Uuid
+  celebration   Celebration @relation(fields: [celebrationId], references: [id], onDelete: Cascade)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([celebrationId, userId])
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Testimony {
+  id        String       @id @default(uuid()) @db.Uuid
+  userId    String       @db.Uuid
+  body      String
+  rating    Int?
+  status    ReviewStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amens     Amen[]
+}
+
+model Amen {
+  testimonyId String    @db.Uuid
+  userId      String    @db.Uuid
+  testimony   Testimony @relation(fields: [testimonyId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([testimonyId, userId])
+}
+
+enum GroupKind {
+  PRAYER
+  DEVOTION
+  DISCUSSION
+}
+
+model Group {
+  id          String         @id @default(uuid()) @db.Uuid
+  name        String         @unique
+  description String
+  kind        GroupKind
+  pinned      String?
+  createdById String         @db.Uuid
+  archivedAt  DateTime?
+  createdAt   DateTime       @default(now())
+  members     GroupMember[]
+  messages    GroupMessage[]
+}
+
+model GroupMember {
+  groupId    String    @db.Uuid
+  userId     String    @db.Uuid
+  moderator  Boolean   @default(false)
+  removedAt  DateTime?
+  lastReadAt DateTime  @default(now())
+  group      Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+}
+
+model GroupMessage {
+  id           String    @id @default(uuid()) @db.Uuid
+  groupId      String    @db.Uuid
+  senderId     String    @db.Uuid
+  body         String?
+  // Voice note, encrypted like text.
+  audio        Bytes?
+  audioType    String?
+  audioSeconds Int?
+  deletedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  group        Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  sender       User      @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([groupId, createdAt])
+}
+
+enum HelpKind {
+  TALK
+  PRAY
+}
+
+enum HelpStatus {
+  WAITING
+  ACTIVE
+  CLOSED
+}
+
+model HelpRequest {
+  id           String        @id @default(uuid()) @db.Uuid
+  userId       String        @db.Uuid
+  kind         HelpKind
+  status       HelpStatus    @default(WAITING)
+  consultantId String?       @db.Uuid
+  createdAt    DateTime      @default(now())
+  acceptedAt   DateTime?
+  closedAt     DateTime?
+  escalatedAt  DateTime?
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consultant   Consultant?   @relation(fields: [consultantId], references: [id], onDelete: SetNull)
+  messages     HelpMessage[]
+
+  @@index([status])
+}
+
+model HelpMessage {
+  id        String      @id @default(uuid()) @db.Uuid
+  helpId    String      @db.Uuid
+  senderId  String      @db.Uuid
+  body      String
+  createdAt DateTime    @default(now())
+  help      HelpRequest @relation(fields: [helpId], references: [id], onDelete: Cascade)
+
+  @@index([helpId, createdAt])
+}
+
+model PushSubscription {
+  endpoint  String   @id
+  userId    String   @db.Uuid
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// The in-app inbox. Titles are deliberately neutral.
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  title     String
+  url       String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }

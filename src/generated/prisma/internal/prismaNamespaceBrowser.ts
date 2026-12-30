@@ -62,7 +62,23 @@ export const ModelName = {
   Report: 'Report',
   AuditLog: 'AuditLog',
   Price: 'Price',
-  Payment: 'Payment'
+  Payment: 'Payment',
+  Donation: 'Donation',
+  SiteSetting: 'SiteSetting',
+  Journey: 'Journey',
+  JourneyDay: 'JourneyDay',
+  Reflection: 'Reflection',
+  Celebration: 'Celebration',
+  Cheer: 'Cheer',
+  Testimony: 'Testimony',
+  Amen: 'Amen',
+  Group: 'Group',
+  GroupMember: 'GroupMember',
+  GroupMessage: 'GroupMessage',
+  HelpRequest: 'HelpRequest',
+  HelpMessage: 'HelpMessage',
+  PushSubscription: 'PushSubscription',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -92,7 +108,18 @@ export const UserScalarFieldEnum = {
   failedLogins: 'failedLogins',
   lockedUntil: 'lockedUntil',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  adultConfirmedAt: 'adultConfirmedAt',
+  consentAt: 'consentAt',
+  consentVersion: 'consentVersion',
+  alias: 'alias',
+  isSafeguarding: 'isSafeguarding',
+  timezone: 'timezone',
+  reminderHour: 'reminderHour',
+  lastRemindedOn: 'lastRemindedOn',
+  notifyMessages: 'notifyMessages',
+  notifyReminders: 'notifyReminders',
+  notifyCommunity: 'notifyCommunity'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -119,7 +146,15 @@ export const ConsultantScalarFieldEnum = {
   status: 'status',
   available: 'available',
   maxCases: 'maxCases',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  replyHours: 'replyHours',
+  conductAcceptedAt: 'conductAcceptedAt',
+  notifyEmail: 'notifyEmail',
+  notifyPhone: 'notifyPhone',
+  emailAlerts: 'emailAlerts',
+  smsAlerts: 'smsAlerts',
+  onCall: 'onCall',
+  shifts: 'shifts'
 } as const
 
 export type ConsultantScalarFieldEnum = (typeof ConsultantScalarFieldEnum)[keyof typeof ConsultantScalarFieldEnum]
@@ -131,7 +166,10 @@ export const ConfessionScalarFieldEnum = {
   categories: 'categories',
   body: 'body',
   status: 'status',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  coveredUntil: 'coveredUntil',
+  expiryNoticeAt: 'expiryNoticeAt',
+  stuckNoticeAt: 'stuckNoticeAt'
 } as const
 
 export type ConfessionScalarFieldEnum = (typeof ConfessionScalarFieldEnum)[keyof typeof ConfessionScalarFieldEnum]
@@ -168,7 +206,8 @@ export const PlanScalarFieldEnum = {
   goal: 'goal',
   everyDays: 'everyDays',
   active: 'active',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  remindedAt: 'remindedAt'
 } as const
 
 export type PlanScalarFieldEnum = (typeof PlanScalarFieldEnum)[keyof typeof PlanScalarFieldEnum]
@@ -189,7 +228,12 @@ export const ReportScalarFieldEnum = {
   id: 'id',
   reporterId: 'reporterId',
   assignmentId: 'assignmentId',
+  groupMessageId: 'groupMessageId',
+  helpId: 'helpId',
   reason: 'reason',
+  resolvedAt: 'resolvedAt',
+  resolvedById: 'resolvedById',
+  resolution: 'resolution',
   createdAt: 'createdAt'
 } as const
 
@@ -222,10 +266,195 @@ export const PaymentScalarFieldEnum = {
   currency: 'currency',
   amount: 'amount',
   paidAt: 'paidAt',
+  refundStatus: 'refundStatus',
+  refundReason: 'refundReason',
+  refundedAt: 'refundedAt',
   createdAt: 'createdAt'
 } as const
 
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const DonationScalarFieldEnum = {
+  id: 'id',
+  reference: 'reference',
+  currency: 'currency',
+  amount: 'amount',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt'
+} as const
+
+export type DonationScalarFieldEnum = (typeof DonationScalarFieldEnum)[keyof typeof DonationScalarFieldEnum]
+
+
+export const SiteSettingScalarFieldEnum = {
+  key: 'key',
+  value: 'value'
+} as const
+
+export type SiteSettingScalarFieldEnum = (typeof SiteSettingScalarFieldEnum)[keyof typeof SiteSettingScalarFieldEnum]
+
+
+export const JourneyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  shareWithConsultant: 'shareWithConsultant',
+  createdAt: 'createdAt'
+} as const
+
+export type JourneyScalarFieldEnum = (typeof JourneyScalarFieldEnum)[keyof typeof JourneyScalarFieldEnum]
+
+
+export const JourneyDayScalarFieldEnum = {
+  journeyId: 'journeyId',
+  day: 'day',
+  status: 'status',
+  note: 'note',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JourneyDayScalarFieldEnum = (typeof JourneyDayScalarFieldEnum)[keyof typeof JourneyDayScalarFieldEnum]
+
+
+export const ReflectionScalarFieldEnum = {
+  userId: 'userId',
+  weekStart: 'weekStart',
+  hard: 'hard',
+  helped: 'helped',
+  goal: 'goal',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReflectionScalarFieldEnum = (typeof ReflectionScalarFieldEnum)[keyof typeof ReflectionScalarFieldEnum]
+
+
+export const CelebrationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  days: 'days',
+  streakKey: 'streakKey',
+  createdAt: 'createdAt'
+} as const
+
+export type CelebrationScalarFieldEnum = (typeof CelebrationScalarFieldEnum)[keyof typeof CelebrationScalarFieldEnum]
+
+
+export const CheerScalarFieldEnum = {
+  celebrationId: 'celebrationId',
+  userId: 'userId'
+} as const
+
+export type CheerScalarFieldEnum = (typeof CheerScalarFieldEnum)[keyof typeof CheerScalarFieldEnum]
+
+
+export const TestimonyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  body: 'body',
+  rating: 'rating',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type TestimonyScalarFieldEnum = (typeof TestimonyScalarFieldEnum)[keyof typeof TestimonyScalarFieldEnum]
+
+
+export const AmenScalarFieldEnum = {
+  testimonyId: 'testimonyId',
+  userId: 'userId'
+} as const
+
+export type AmenScalarFieldEnum = (typeof AmenScalarFieldEnum)[keyof typeof AmenScalarFieldEnum]
+
+
+export const GroupScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  kind: 'kind',
+  pinned: 'pinned',
+  createdById: 'createdById',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type GroupScalarFieldEnum = (typeof GroupScalarFieldEnum)[keyof typeof GroupScalarFieldEnum]
+
+
+export const GroupMemberScalarFieldEnum = {
+  groupId: 'groupId',
+  userId: 'userId',
+  moderator: 'moderator',
+  removedAt: 'removedAt',
+  lastReadAt: 'lastReadAt'
+} as const
+
+export type GroupMemberScalarFieldEnum = (typeof GroupMemberScalarFieldEnum)[keyof typeof GroupMemberScalarFieldEnum]
+
+
+export const GroupMessageScalarFieldEnum = {
+  id: 'id',
+  groupId: 'groupId',
+  senderId: 'senderId',
+  body: 'body',
+  audio: 'audio',
+  audioType: 'audioType',
+  audioSeconds: 'audioSeconds',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type GroupMessageScalarFieldEnum = (typeof GroupMessageScalarFieldEnum)[keyof typeof GroupMessageScalarFieldEnum]
+
+
+export const HelpRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  status: 'status',
+  consultantId: 'consultantId',
+  createdAt: 'createdAt',
+  acceptedAt: 'acceptedAt',
+  closedAt: 'closedAt',
+  escalatedAt: 'escalatedAt'
+} as const
+
+export type HelpRequestScalarFieldEnum = (typeof HelpRequestScalarFieldEnum)[keyof typeof HelpRequestScalarFieldEnum]
+
+
+export const HelpMessageScalarFieldEnum = {
+  id: 'id',
+  helpId: 'helpId',
+  senderId: 'senderId',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type HelpMessageScalarFieldEnum = (typeof HelpMessageScalarFieldEnum)[keyof typeof HelpMessageScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  endpoint: 'endpoint',
+  userId: 'userId',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  createdAt: 'createdAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  url: 'url',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {

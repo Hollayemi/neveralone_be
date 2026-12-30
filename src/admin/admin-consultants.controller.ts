@@ -2,6 +2,8 @@ import { Body, Controller, Get, Header, Param, ParseUUIDPipe, Patch, Post } from
 import { randomBytes } from 'node:crypto';
 import { AuthService } from '../auth/auth.service.js';
 import { CurrentUser, Roles, type AuthUser } from '../auth/decorators.js';
+import { ConfessionsService } from '../confessions/confessions.service.js';
+import { endConsultantWork } from '../consultants/end-work.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateConsultantDto, UpdateConsultantDto } from './admin-consultants.dto.js';
 
@@ -11,12 +13,14 @@ export class AdminConsultantsController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly auth: AuthService,
+    private readonly confessions: ConfessionsService,
   ) {}
 
   @Get()
   list() {
     return this.prisma.consultant.findMany({
       orderBy: { createdAt: 'desc' },
+      omit: { notifyEmail: true, notifyPhone: true },
       include: {
         user: { select: { publicId: true } },
         _count: { select: { assignments: { where: { status: 'ACTIVE' } } } },
@@ -43,24 +47,17 @@ export class AdminConsultantsController {
   @Patch(':id')
   async update(@CurrentUser() admin: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateConsultantDto) {
     await this.prisma.$transaction(async (tx) => {
-      const suspend = dto.status === 'SUSPENDED';
-      const consultant = await tx.consultant.update({ where: { id }, data: { ...dto, ...(suspend && { available: false }) } });
+      const consultant = await tx.consultant.update({ where: { id }, data: dto });
       if (dto.status === 'APPROVED') {
         // An admin keeps the admin role even if they also consult.
         await tx.user.updateMany({ where: { id: consultant.userId, role: 'USER' }, data: { role: 'CONSULTANT' } });
       }
-      if (suspend) {
-        // Return open cases to their owners so they can choose someone else.
-        const live = { consultantId: id, status: { in: ['OFFERED' as const, 'ACTIVE' as const] } };
-        await tx.confession.updateMany({
-          where: { assignments: { some: live }, status: { in: ['OFFERED', 'ASSIGNED'] } },
-          data: { status: 'AWAITING_ASSIGNMENT' },
-        });
-        await tx.assignment.updateMany({ where: live, data: { status: 'ENDED' } });
-      }
+      if (dto.status === 'SUSPENDED') await endConsultantWork(tx, id);
       const action = dto.status ? `consultant.${dto.status.toLowerCase()}` : 'consultant.updated';
       await tx.auditLog.create({ data: { actorId: admin.id, action, targetId: id } });
     });
+    // Waiting cases are offered at once, whether someone joined or left.
+    await this.confessions.matchWaiting();
     return { id };
   }
 

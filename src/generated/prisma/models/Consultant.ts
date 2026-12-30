@@ -28,10 +28,14 @@ export type AggregateConsultant = {
 
 export type ConsultantAvgAggregateOutputType = {
   maxCases: number | null
+  replyHours: number | null
+  shifts: number | null
 }
 
 export type ConsultantSumAggregateOutputType = {
   maxCases: number | null
+  replyHours: number | null
+  shifts: number[]
 }
 
 export type ConsultantMinAggregateOutputType = {
@@ -43,6 +47,13 @@ export type ConsultantMinAggregateOutputType = {
   available: boolean | null
   maxCases: number | null
   createdAt: Date | null
+  replyHours: number | null
+  conductAcceptedAt: Date | null
+  notifyEmail: string | null
+  notifyPhone: string | null
+  emailAlerts: boolean | null
+  smsAlerts: boolean | null
+  onCall: boolean | null
 }
 
 export type ConsultantMaxAggregateOutputType = {
@@ -54,6 +65,13 @@ export type ConsultantMaxAggregateOutputType = {
   available: boolean | null
   maxCases: number | null
   createdAt: Date | null
+  replyHours: number | null
+  conductAcceptedAt: Date | null
+  notifyEmail: string | null
+  notifyPhone: string | null
+  emailAlerts: boolean | null
+  smsAlerts: boolean | null
+  onCall: boolean | null
 }
 
 export type ConsultantCountAggregateOutputType = {
@@ -67,16 +85,28 @@ export type ConsultantCountAggregateOutputType = {
   available: number
   maxCases: number
   createdAt: number
+  replyHours: number
+  conductAcceptedAt: number
+  notifyEmail: number
+  notifyPhone: number
+  emailAlerts: number
+  smsAlerts: number
+  onCall: number
+  shifts: number
   _all: number
 }
 
 
 export type ConsultantAvgAggregateInputType = {
   maxCases?: true
+  replyHours?: true
+  shifts?: true
 }
 
 export type ConsultantSumAggregateInputType = {
   maxCases?: true
+  replyHours?: true
+  shifts?: true
 }
 
 export type ConsultantMinAggregateInputType = {
@@ -88,6 +118,13 @@ export type ConsultantMinAggregateInputType = {
   available?: true
   maxCases?: true
   createdAt?: true
+  replyHours?: true
+  conductAcceptedAt?: true
+  notifyEmail?: true
+  notifyPhone?: true
+  emailAlerts?: true
+  smsAlerts?: true
+  onCall?: true
 }
 
 export type ConsultantMaxAggregateInputType = {
@@ -99,6 +136,13 @@ export type ConsultantMaxAggregateInputType = {
   available?: true
   maxCases?: true
   createdAt?: true
+  replyHours?: true
+  conductAcceptedAt?: true
+  notifyEmail?: true
+  notifyPhone?: true
+  emailAlerts?: true
+  smsAlerts?: true
+  onCall?: true
 }
 
 export type ConsultantCountAggregateInputType = {
@@ -112,6 +156,14 @@ export type ConsultantCountAggregateInputType = {
   available?: true
   maxCases?: true
   createdAt?: true
+  replyHours?: true
+  conductAcceptedAt?: true
+  notifyEmail?: true
+  notifyPhone?: true
+  emailAlerts?: true
+  smsAlerts?: true
+  onCall?: true
+  shifts?: true
   _all?: true
 }
 
@@ -212,6 +264,14 @@ export type ConsultantGroupByOutputType = {
   available: boolean
   maxCases: number
   createdAt: Date
+  replyHours: number
+  conductAcceptedAt: Date | null
+  notifyEmail: string | null
+  notifyPhone: string | null
+  emailAlerts: boolean
+  smsAlerts: boolean
+  onCall: boolean
+  shifts: number[]
   _count: ConsultantCountAggregateOutputType | null
   _avg: ConsultantAvgAggregateOutputType | null
   _sum: ConsultantSumAggregateOutputType | null
@@ -248,8 +308,17 @@ export type ConsultantWhereInput = {
   available?: Prisma.BoolFilter<"Consultant"> | boolean
   maxCases?: Prisma.IntFilter<"Consultant"> | number
   createdAt?: Prisma.DateTimeFilter<"Consultant"> | Date | string
+  replyHours?: Prisma.IntFilter<"Consultant"> | number
+  conductAcceptedAt?: Prisma.DateTimeNullableFilter<"Consultant"> | Date | string | null
+  notifyEmail?: Prisma.StringNullableFilter<"Consultant"> | string | null
+  notifyPhone?: Prisma.StringNullableFilter<"Consultant"> | string | null
+  emailAlerts?: Prisma.BoolFilter<"Consultant"> | boolean
+  smsAlerts?: Prisma.BoolFilter<"Consultant"> | boolean
+  onCall?: Prisma.BoolFilter<"Consultant"> | boolean
+  shifts?: Prisma.IntNullableListFilter<"Consultant">
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignments?: Prisma.AssignmentListRelationFilter
+  helpSessions?: Prisma.HelpRequestListRelationFilter
 }
 
 export type ConsultantOrderByWithRelationInput = {
@@ -263,8 +332,17 @@ export type ConsultantOrderByWithRelationInput = {
   available?: Prisma.SortOrder
   maxCases?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  replyHours?: Prisma.SortOrder
+  conductAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notifyEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  notifyPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailAlerts?: Prisma.SortOrder
+  smsAlerts?: Prisma.SortOrder
+  onCall?: Prisma.SortOrder
+  shifts?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   assignments?: Prisma.AssignmentOrderByRelationAggregateInput
+  helpSessions?: Prisma.HelpRequestOrderByRelationAggregateInput
 }
 
 export type ConsultantWhereUniqueInput = Prisma.AtLeast<{
@@ -281,8 +359,17 @@ export type ConsultantWhereUniqueInput = Prisma.AtLeast<{
   available?: Prisma.BoolFilter<"Consultant"> | boolean
   maxCases?: Prisma.IntFilter<"Consultant"> | number
   createdAt?: Prisma.DateTimeFilter<"Consultant"> | Date | string
+  replyHours?: Prisma.IntFilter<"Consultant"> | number
+  conductAcceptedAt?: Prisma.DateTimeNullableFilter<"Consultant"> | Date | string | null
+  notifyEmail?: Prisma.StringNullableFilter<"Consultant"> | string | null
+  notifyPhone?: Prisma.StringNullableFilter<"Consultant"> | string | null
+  emailAlerts?: Prisma.BoolFilter<"Consultant"> | boolean
+  smsAlerts?: Prisma.BoolFilter<"Consultant"> | boolean
+  onCall?: Prisma.BoolFilter<"Consultant"> | boolean
+  shifts?: Prisma.IntNullableListFilter<"Consultant">
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignments?: Prisma.AssignmentListRelationFilter
+  helpSessions?: Prisma.HelpRequestListRelationFilter
 }, "id" | "userId">
 
 export type ConsultantOrderByWithAggregationInput = {
@@ -296,6 +383,14 @@ export type ConsultantOrderByWithAggregationInput = {
   available?: Prisma.SortOrder
   maxCases?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  replyHours?: Prisma.SortOrder
+  conductAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notifyEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  notifyPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailAlerts?: Prisma.SortOrder
+  smsAlerts?: Prisma.SortOrder
+  onCall?: Prisma.SortOrder
+  shifts?: Prisma.SortOrder
   _count?: Prisma.ConsultantCountOrderByAggregateInput
   _avg?: Prisma.ConsultantAvgOrderByAggregateInput
   _max?: Prisma.ConsultantMaxOrderByAggregateInput
@@ -317,6 +412,14 @@ export type ConsultantScalarWhereWithAggregatesInput = {
   available?: Prisma.BoolWithAggregatesFilter<"Consultant"> | boolean
   maxCases?: Prisma.IntWithAggregatesFilter<"Consultant"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Consultant"> | Date | string
+  replyHours?: Prisma.IntWithAggregatesFilter<"Consultant"> | number
+  conductAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Consultant"> | Date | string | null
+  notifyEmail?: Prisma.StringNullableWithAggregatesFilter<"Consultant"> | string | null
+  notifyPhone?: Prisma.StringNullableWithAggregatesFilter<"Consultant"> | string | null
+  emailAlerts?: Prisma.BoolWithAggregatesFilter<"Consultant"> | boolean
+  smsAlerts?: Prisma.BoolWithAggregatesFilter<"Consultant"> | boolean
+  onCall?: Prisma.BoolWithAggregatesFilter<"Consultant"> | boolean
+  shifts?: Prisma.IntNullableListFilter<"Consultant">
 }
 
 export type ConsultantCreateInput = {
@@ -329,8 +432,17 @@ export type ConsultantCreateInput = {
   available?: boolean
   maxCases?: number
   createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
   user: Prisma.UserCreateNestedOneWithoutConsultantInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConsultantInput
+  helpSessions?: Prisma.HelpRequestCreateNestedManyWithoutConsultantInput
 }
 
 export type ConsultantUncheckedCreateInput = {
@@ -344,7 +456,16 @@ export type ConsultantUncheckedCreateInput = {
   available?: boolean
   maxCases?: number
   createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConsultantInput
+  helpSessions?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutConsultantInput
 }
 
 export type ConsultantUpdateInput = {
@@ -357,8 +478,17 @@ export type ConsultantUpdateInput = {
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maxCases?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
   user?: Prisma.UserUpdateOneRequiredWithoutConsultantNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutConsultantNestedInput
+  helpSessions?: Prisma.HelpRequestUpdateManyWithoutConsultantNestedInput
 }
 
 export type ConsultantUncheckedUpdateInput = {
@@ -372,7 +502,16 @@ export type ConsultantUncheckedUpdateInput = {
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maxCases?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConsultantNestedInput
+  helpSessions?: Prisma.HelpRequestUncheckedUpdateManyWithoutConsultantNestedInput
 }
 
 export type ConsultantCreateManyInput = {
@@ -386,6 +525,14 @@ export type ConsultantCreateManyInput = {
   available?: boolean
   maxCases?: number
   createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
 }
 
 export type ConsultantUpdateManyMutationInput = {
@@ -398,6 +545,14 @@ export type ConsultantUpdateManyMutationInput = {
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maxCases?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
 }
 
 export type ConsultantUncheckedUpdateManyInput = {
@@ -411,6 +566,14 @@ export type ConsultantUncheckedUpdateManyInput = {
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maxCases?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
 }
 
 export type ConsultantNullableScalarRelationFilter = {
@@ -426,6 +589,14 @@ export type StringNullableListFilter<$PrismaModel = never> = {
   isEmpty?: boolean
 }
 
+export type IntNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type ConsultantCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -437,10 +608,20 @@ export type ConsultantCountOrderByAggregateInput = {
   available?: Prisma.SortOrder
   maxCases?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  replyHours?: Prisma.SortOrder
+  conductAcceptedAt?: Prisma.SortOrder
+  notifyEmail?: Prisma.SortOrder
+  notifyPhone?: Prisma.SortOrder
+  emailAlerts?: Prisma.SortOrder
+  smsAlerts?: Prisma.SortOrder
+  onCall?: Prisma.SortOrder
+  shifts?: Prisma.SortOrder
 }
 
 export type ConsultantAvgOrderByAggregateInput = {
   maxCases?: Prisma.SortOrder
+  replyHours?: Prisma.SortOrder
+  shifts?: Prisma.SortOrder
 }
 
 export type ConsultantMaxOrderByAggregateInput = {
@@ -452,6 +633,13 @@ export type ConsultantMaxOrderByAggregateInput = {
   available?: Prisma.SortOrder
   maxCases?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  replyHours?: Prisma.SortOrder
+  conductAcceptedAt?: Prisma.SortOrder
+  notifyEmail?: Prisma.SortOrder
+  notifyPhone?: Prisma.SortOrder
+  emailAlerts?: Prisma.SortOrder
+  smsAlerts?: Prisma.SortOrder
+  onCall?: Prisma.SortOrder
 }
 
 export type ConsultantMinOrderByAggregateInput = {
@@ -463,10 +651,19 @@ export type ConsultantMinOrderByAggregateInput = {
   available?: Prisma.SortOrder
   maxCases?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  replyHours?: Prisma.SortOrder
+  conductAcceptedAt?: Prisma.SortOrder
+  notifyEmail?: Prisma.SortOrder
+  notifyPhone?: Prisma.SortOrder
+  emailAlerts?: Prisma.SortOrder
+  smsAlerts?: Prisma.SortOrder
+  onCall?: Prisma.SortOrder
 }
 
 export type ConsultantSumOrderByAggregateInput = {
   maxCases?: Prisma.SortOrder
+  replyHours?: Prisma.SortOrder
+  shifts?: Prisma.SortOrder
 }
 
 export type ConsultantScalarRelationFilter = {
@@ -514,6 +711,10 @@ export type ConsultantCreatelanguagesInput = {
   set: string[]
 }
 
+export type ConsultantCreateshiftsInput = {
+  set: number[]
+}
+
 export type ConsultantUpdateexpertiseInput = {
   set?: string[]
   push?: string | string[]
@@ -528,8 +729,9 @@ export type EnumConsultantStatusFieldUpdateOperationsInput = {
   set?: $Enums.ConsultantStatus
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type ConsultantUpdateshiftsInput = {
+  set?: number[]
+  push?: number | number[]
 }
 
 export type ConsultantCreateNestedOneWithoutAssignmentsInput = {
@@ -546,6 +748,22 @@ export type ConsultantUpdateOneRequiredWithoutAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultantUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.ConsultantUpdateWithoutAssignmentsInput>, Prisma.ConsultantUncheckedUpdateWithoutAssignmentsInput>
 }
 
+export type ConsultantCreateNestedOneWithoutHelpSessionsInput = {
+  create?: Prisma.XOR<Prisma.ConsultantCreateWithoutHelpSessionsInput, Prisma.ConsultantUncheckedCreateWithoutHelpSessionsInput>
+  connectOrCreate?: Prisma.ConsultantCreateOrConnectWithoutHelpSessionsInput
+  connect?: Prisma.ConsultantWhereUniqueInput
+}
+
+export type ConsultantUpdateOneWithoutHelpSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsultantCreateWithoutHelpSessionsInput, Prisma.ConsultantUncheckedCreateWithoutHelpSessionsInput>
+  connectOrCreate?: Prisma.ConsultantCreateOrConnectWithoutHelpSessionsInput
+  upsert?: Prisma.ConsultantUpsertWithoutHelpSessionsInput
+  disconnect?: Prisma.ConsultantWhereInput | boolean
+  delete?: Prisma.ConsultantWhereInput | boolean
+  connect?: Prisma.ConsultantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsultantUpdateToOneWithWhereWithoutHelpSessionsInput, Prisma.ConsultantUpdateWithoutHelpSessionsInput>, Prisma.ConsultantUncheckedUpdateWithoutHelpSessionsInput>
+}
+
 export type ConsultantCreateWithoutUserInput = {
   id?: string
   displayName: string
@@ -556,7 +774,16 @@ export type ConsultantCreateWithoutUserInput = {
   available?: boolean
   maxCases?: number
   createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
   assignments?: Prisma.AssignmentCreateNestedManyWithoutConsultantInput
+  helpSessions?: Prisma.HelpRequestCreateNestedManyWithoutConsultantInput
 }
 
 export type ConsultantUncheckedCreateWithoutUserInput = {
@@ -569,7 +796,16 @@ export type ConsultantUncheckedCreateWithoutUserInput = {
   available?: boolean
   maxCases?: number
   createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConsultantInput
+  helpSessions?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutConsultantInput
 }
 
 export type ConsultantCreateOrConnectWithoutUserInput = {
@@ -598,7 +834,16 @@ export type ConsultantUpdateWithoutUserInput = {
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maxCases?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
   assignments?: Prisma.AssignmentUpdateManyWithoutConsultantNestedInput
+  helpSessions?: Prisma.HelpRequestUpdateManyWithoutConsultantNestedInput
 }
 
 export type ConsultantUncheckedUpdateWithoutUserInput = {
@@ -611,7 +856,16 @@ export type ConsultantUncheckedUpdateWithoutUserInput = {
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maxCases?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConsultantNestedInput
+  helpSessions?: Prisma.HelpRequestUncheckedUpdateManyWithoutConsultantNestedInput
 }
 
 export type ConsultantCreateWithoutAssignmentsInput = {
@@ -624,7 +878,16 @@ export type ConsultantCreateWithoutAssignmentsInput = {
   available?: boolean
   maxCases?: number
   createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
   user: Prisma.UserCreateNestedOneWithoutConsultantInput
+  helpSessions?: Prisma.HelpRequestCreateNestedManyWithoutConsultantInput
 }
 
 export type ConsultantUncheckedCreateWithoutAssignmentsInput = {
@@ -638,6 +901,15 @@ export type ConsultantUncheckedCreateWithoutAssignmentsInput = {
   available?: boolean
   maxCases?: number
   createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
+  helpSessions?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutConsultantInput
 }
 
 export type ConsultantCreateOrConnectWithoutAssignmentsInput = {
@@ -666,7 +938,16 @@ export type ConsultantUpdateWithoutAssignmentsInput = {
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maxCases?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
   user?: Prisma.UserUpdateOneRequiredWithoutConsultantNestedInput
+  helpSessions?: Prisma.HelpRequestUpdateManyWithoutConsultantNestedInput
 }
 
 export type ConsultantUncheckedUpdateWithoutAssignmentsInput = {
@@ -680,6 +961,119 @@ export type ConsultantUncheckedUpdateWithoutAssignmentsInput = {
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maxCases?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
+  helpSessions?: Prisma.HelpRequestUncheckedUpdateManyWithoutConsultantNestedInput
+}
+
+export type ConsultantCreateWithoutHelpSessionsInput = {
+  id?: string
+  displayName: string
+  bio: string
+  expertise?: Prisma.ConsultantCreateexpertiseInput | string[]
+  languages?: Prisma.ConsultantCreatelanguagesInput | string[]
+  status?: $Enums.ConsultantStatus
+  available?: boolean
+  maxCases?: number
+  createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
+  user: Prisma.UserCreateNestedOneWithoutConsultantInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutConsultantInput
+}
+
+export type ConsultantUncheckedCreateWithoutHelpSessionsInput = {
+  id?: string
+  userId: string
+  displayName: string
+  bio: string
+  expertise?: Prisma.ConsultantCreateexpertiseInput | string[]
+  languages?: Prisma.ConsultantCreatelanguagesInput | string[]
+  status?: $Enums.ConsultantStatus
+  available?: boolean
+  maxCases?: number
+  createdAt?: Date | string
+  replyHours?: number
+  conductAcceptedAt?: Date | string | null
+  notifyEmail?: string | null
+  notifyPhone?: string | null
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: Prisma.ConsultantCreateshiftsInput | number[]
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutConsultantInput
+}
+
+export type ConsultantCreateOrConnectWithoutHelpSessionsInput = {
+  where: Prisma.ConsultantWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConsultantCreateWithoutHelpSessionsInput, Prisma.ConsultantUncheckedCreateWithoutHelpSessionsInput>
+}
+
+export type ConsultantUpsertWithoutHelpSessionsInput = {
+  update: Prisma.XOR<Prisma.ConsultantUpdateWithoutHelpSessionsInput, Prisma.ConsultantUncheckedUpdateWithoutHelpSessionsInput>
+  create: Prisma.XOR<Prisma.ConsultantCreateWithoutHelpSessionsInput, Prisma.ConsultantUncheckedCreateWithoutHelpSessionsInput>
+  where?: Prisma.ConsultantWhereInput
+}
+
+export type ConsultantUpdateToOneWithWhereWithoutHelpSessionsInput = {
+  where?: Prisma.ConsultantWhereInput
+  data: Prisma.XOR<Prisma.ConsultantUpdateWithoutHelpSessionsInput, Prisma.ConsultantUncheckedUpdateWithoutHelpSessionsInput>
+}
+
+export type ConsultantUpdateWithoutHelpSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  expertise?: Prisma.ConsultantUpdateexpertiseInput | string[]
+  languages?: Prisma.ConsultantUpdatelanguagesInput | string[]
+  status?: Prisma.EnumConsultantStatusFieldUpdateOperationsInput | $Enums.ConsultantStatus
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxCases?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
+  user?: Prisma.UserUpdateOneRequiredWithoutConsultantNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutConsultantNestedInput
+}
+
+export type ConsultantUncheckedUpdateWithoutHelpSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  expertise?: Prisma.ConsultantUpdateexpertiseInput | string[]
+  languages?: Prisma.ConsultantUpdatelanguagesInput | string[]
+  status?: Prisma.EnumConsultantStatusFieldUpdateOperationsInput | $Enums.ConsultantStatus
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxCases?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replyHours?: Prisma.IntFieldUpdateOperationsInput | number
+  conductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  smsAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onCall?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shifts?: Prisma.ConsultantUpdateshiftsInput | number[]
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutConsultantNestedInput
 }
 
 
@@ -689,10 +1083,12 @@ export type ConsultantUncheckedUpdateWithoutAssignmentsInput = {
 
 export type ConsultantCountOutputType = {
   assignments: number
+  helpSessions: number
 }
 
 export type ConsultantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | ConsultantCountOutputTypeCountAssignmentsArgs
+  helpSessions?: boolean | ConsultantCountOutputTypeCountHelpSessionsArgs
 }
 
 /**
@@ -712,6 +1108,13 @@ export type ConsultantCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtim
   where?: Prisma.AssignmentWhereInput
 }
 
+/**
+ * ConsultantCountOutputType without action
+ */
+export type ConsultantCountOutputTypeCountHelpSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HelpRequestWhereInput
+}
+
 
 export type ConsultantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -724,8 +1127,17 @@ export type ConsultantSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   available?: boolean
   maxCases?: boolean
   createdAt?: boolean
+  replyHours?: boolean
+  conductAcceptedAt?: boolean
+  notifyEmail?: boolean
+  notifyPhone?: boolean
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.Consultant$assignmentsArgs<ExtArgs>
+  helpSessions?: boolean | Prisma.Consultant$helpSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.ConsultantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["consultant"]>
 
@@ -740,6 +1152,14 @@ export type ConsultantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   available?: boolean
   maxCases?: boolean
   createdAt?: boolean
+  replyHours?: boolean
+  conductAcceptedAt?: boolean
+  notifyEmail?: boolean
+  notifyPhone?: boolean
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["consultant"]>
 
@@ -754,6 +1174,14 @@ export type ConsultantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   available?: boolean
   maxCases?: boolean
   createdAt?: boolean
+  replyHours?: boolean
+  conductAcceptedAt?: boolean
+  notifyEmail?: boolean
+  notifyPhone?: boolean
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["consultant"]>
 
@@ -768,12 +1196,21 @@ export type ConsultantSelectScalar = {
   available?: boolean
   maxCases?: boolean
   createdAt?: boolean
+  replyHours?: boolean
+  conductAcceptedAt?: boolean
+  notifyEmail?: boolean
+  notifyPhone?: boolean
+  emailAlerts?: boolean
+  smsAlerts?: boolean
+  onCall?: boolean
+  shifts?: boolean
 }
 
-export type ConsultantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "displayName" | "bio" | "expertise" | "languages" | "status" | "available" | "maxCases" | "createdAt", ExtArgs["result"]["consultant"]>
+export type ConsultantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "displayName" | "bio" | "expertise" | "languages" | "status" | "available" | "maxCases" | "createdAt" | "replyHours" | "conductAcceptedAt" | "notifyEmail" | "notifyPhone" | "emailAlerts" | "smsAlerts" | "onCall" | "shifts", ExtArgs["result"]["consultant"]>
 export type ConsultantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.Consultant$assignmentsArgs<ExtArgs>
+  helpSessions?: boolean | Prisma.Consultant$helpSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.ConsultantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ConsultantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -788,6 +1225,7 @@ export type $ConsultantPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     assignments: Prisma.$AssignmentPayload<ExtArgs>[]
+    helpSessions: Prisma.$HelpRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -800,6 +1238,14 @@ export type $ConsultantPayload<ExtArgs extends runtime.Types.Extensions.Internal
     available: boolean
     maxCases: number
     createdAt: Date
+    replyHours: number
+    conductAcceptedAt: Date | null
+    notifyEmail: string | null
+    notifyPhone: string | null
+    emailAlerts: boolean
+    smsAlerts: boolean
+    onCall: boolean
+    shifts: number[]
   }, ExtArgs["result"]["consultant"]>
   composites: {}
 }
@@ -1196,6 +1642,7 @@ export interface Prisma__ConsultantClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignments<T extends Prisma.Consultant$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultant$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  helpSessions<T extends Prisma.Consultant$helpSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consultant$helpSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HelpRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1235,6 +1682,14 @@ export interface ConsultantFieldRefs {
   readonly available: Prisma.FieldRef<"Consultant", 'Boolean'>
   readonly maxCases: Prisma.FieldRef<"Consultant", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Consultant", 'DateTime'>
+  readonly replyHours: Prisma.FieldRef<"Consultant", 'Int'>
+  readonly conductAcceptedAt: Prisma.FieldRef<"Consultant", 'DateTime'>
+  readonly notifyEmail: Prisma.FieldRef<"Consultant", 'String'>
+  readonly notifyPhone: Prisma.FieldRef<"Consultant", 'String'>
+  readonly emailAlerts: Prisma.FieldRef<"Consultant", 'Boolean'>
+  readonly smsAlerts: Prisma.FieldRef<"Consultant", 'Boolean'>
+  readonly onCall: Prisma.FieldRef<"Consultant", 'Boolean'>
+  readonly shifts: Prisma.FieldRef<"Consultant", 'Int[]'>
 }
     
 
@@ -1657,6 +2112,30 @@ export type Consultant$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
+}
+
+/**
+ * Consultant.helpSessions
+ */
+export type Consultant$helpSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HelpRequest
+   */
+  select?: Prisma.HelpRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HelpRequest
+   */
+  omit?: Prisma.HelpRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HelpRequestInclude<ExtArgs> | null
+  where?: Prisma.HelpRequestWhereInput
+  orderBy?: Prisma.HelpRequestOrderByWithRelationInput | Prisma.HelpRequestOrderByWithRelationInput[]
+  cursor?: Prisma.HelpRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HelpRequestScalarFieldEnum | Prisma.HelpRequestScalarFieldEnum[]
 }
 
 /**
