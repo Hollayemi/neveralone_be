@@ -363,6 +363,7 @@ export type UserWhereInput = {
   reflections?: Prisma.ReflectionListRelationFilter
   celebrations?: Prisma.CelebrationListRelationFilter
   cheers?: Prisma.CheerListRelationFilter
+  celebrationComments?: Prisma.CelebrationCommentListRelationFilter
   testimonies?: Prisma.TestimonyListRelationFilter
   amens?: Prisma.AmenListRelationFilter
   memberships?: Prisma.GroupMemberListRelationFilter
@@ -402,6 +403,7 @@ export type UserOrderByWithRelationInput = {
   reflections?: Prisma.ReflectionOrderByRelationAggregateInput
   celebrations?: Prisma.CelebrationOrderByRelationAggregateInput
   cheers?: Prisma.CheerOrderByRelationAggregateInput
+  celebrationComments?: Prisma.CelebrationCommentOrderByRelationAggregateInput
   testimonies?: Prisma.TestimonyOrderByRelationAggregateInput
   amens?: Prisma.AmenOrderByRelationAggregateInput
   memberships?: Prisma.GroupMemberOrderByRelationAggregateInput
@@ -444,6 +446,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   reflections?: Prisma.ReflectionListRelationFilter
   celebrations?: Prisma.CelebrationListRelationFilter
   cheers?: Prisma.CheerListRelationFilter
+  celebrationComments?: Prisma.CelebrationCommentListRelationFilter
   testimonies?: Prisma.TestimonyListRelationFilter
   amens?: Prisma.AmenListRelationFilter
   memberships?: Prisma.GroupMemberListRelationFilter
@@ -541,6 +544,7 @@ export type UserCreateInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -580,6 +584,7 @@ export type UserUncheckedCreateInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -619,6 +624,7 @@ export type UserUpdateInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -658,6 +664,7 @@ export type UserUncheckedUpdateInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -974,6 +981,20 @@ export type UserUpdateOneRequiredWithoutCheersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCheersInput, Prisma.UserUpdateWithoutCheersInput>, Prisma.UserUncheckedUpdateWithoutCheersInput>
 }
 
+export type UserCreateNestedOneWithoutCelebrationCommentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCelebrationCommentsInput, Prisma.UserUncheckedCreateWithoutCelebrationCommentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCelebrationCommentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCelebrationCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCelebrationCommentsInput, Prisma.UserUncheckedCreateWithoutCelebrationCommentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCelebrationCommentsInput
+  upsert?: Prisma.UserUpsertWithoutCelebrationCommentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCelebrationCommentsInput, Prisma.UserUpdateWithoutCelebrationCommentsInput>, Prisma.UserUncheckedUpdateWithoutCelebrationCommentsInput>
+}
+
 export type UserCreateNestedOneWithoutTestimoniesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTestimoniesInput, Prisma.UserUncheckedCreateWithoutTestimoniesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTestimoniesInput
@@ -1101,6 +1122,7 @@ export type UserCreateWithoutSessionsInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -1139,6 +1161,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1193,6 +1216,7 @@ export type UserUpdateWithoutSessionsInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -1231,6 +1255,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1269,6 +1294,7 @@ export type UserCreateWithoutConsultantInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -1307,6 +1333,7 @@ export type UserUncheckedCreateWithoutConsultantInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1361,6 +1388,7 @@ export type UserUpdateWithoutConsultantInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -1399,6 +1427,7 @@ export type UserUncheckedUpdateWithoutConsultantInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1437,6 +1466,7 @@ export type UserCreateWithoutConfessionsInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -1475,6 +1505,7 @@ export type UserUncheckedCreateWithoutConfessionsInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1529,6 +1560,7 @@ export type UserUpdateWithoutConfessionsInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -1567,6 +1599,7 @@ export type UserUncheckedUpdateWithoutConfessionsInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1605,6 +1638,7 @@ export type UserCreateWithoutJourneysInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -1643,6 +1677,7 @@ export type UserUncheckedCreateWithoutJourneysInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1697,6 +1732,7 @@ export type UserUpdateWithoutJourneysInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -1735,6 +1771,7 @@ export type UserUncheckedUpdateWithoutJourneysInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1773,6 +1810,7 @@ export type UserCreateWithoutReflectionsInput = {
   journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -1811,6 +1849,7 @@ export type UserUncheckedCreateWithoutReflectionsInput = {
   journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1865,6 +1904,7 @@ export type UserUpdateWithoutReflectionsInput = {
   journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -1903,6 +1943,7 @@ export type UserUncheckedUpdateWithoutReflectionsInput = {
   journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1941,6 +1982,7 @@ export type UserCreateWithoutCelebrationsInput = {
   journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -1979,6 +2021,7 @@ export type UserUncheckedCreateWithoutCelebrationsInput = {
   journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -2033,6 +2076,7 @@ export type UserUpdateWithoutCelebrationsInput = {
   journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -2071,6 +2115,7 @@ export type UserUncheckedUpdateWithoutCelebrationsInput = {
   journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -2109,6 +2154,7 @@ export type UserCreateWithoutCheersInput = {
   journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -2147,6 +2193,7 @@ export type UserUncheckedCreateWithoutCheersInput = {
   journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -2201,6 +2248,7 @@ export type UserUpdateWithoutCheersInput = {
   journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -2239,6 +2287,179 @@ export type UserUncheckedUpdateWithoutCheersInput = {
   journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCelebrationCommentsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCelebrationCommentsInput = {
+  id?: string
+  publicId: string
+  loginName?: string | null
+  passwordHash: string
+  recoveryHash: string
+  role?: $Enums.Role
+  status?: $Enums.AccountStatus
+  failedLogins?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adultConfirmedAt?: Date | string | null
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  alias?: string | null
+  isSafeguarding?: boolean
+  timezone?: string
+  reminderHour?: number | null
+  lastRemindedOn?: string | null
+  notifyMessages?: boolean
+  notifyReminders?: boolean
+  notifyCommunity?: boolean
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  consultant?: Prisma.ConsultantUncheckedCreateNestedOneWithoutUserInput
+  confessions?: Prisma.ConfessionUncheckedCreateNestedManyWithoutUserInput
+  journeys?: Prisma.JourneyUncheckedCreateNestedManyWithoutUserInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
+  celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
+  amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  helpRequests?: Prisma.HelpRequestUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCelebrationCommentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCelebrationCommentsInput, Prisma.UserUncheckedCreateWithoutCelebrationCommentsInput>
+}
+
+export type UserUpsertWithoutCelebrationCommentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCelebrationCommentsInput, Prisma.UserUncheckedUpdateWithoutCelebrationCommentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCelebrationCommentsInput, Prisma.UserUncheckedCreateWithoutCelebrationCommentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCelebrationCommentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCelebrationCommentsInput, Prisma.UserUncheckedUpdateWithoutCelebrationCommentsInput>
+}
+
+export type UserUpdateWithoutCelebrationCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
+  amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  helpRequests?: Prisma.HelpRequestUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCelebrationCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  loginName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  recoveryHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adultConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSafeguarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastRemindedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyMessages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyCommunity?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  consultant?: Prisma.ConsultantUncheckedUpdateOneWithoutUserNestedInput
+  confessions?: Prisma.ConfessionUncheckedUpdateManyWithoutUserNestedInput
+  journeys?: Prisma.JourneyUncheckedUpdateManyWithoutUserNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
+  celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -2278,6 +2499,7 @@ export type UserCreateWithoutTestimoniesInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
   groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
@@ -2316,6 +2538,7 @@ export type UserUncheckedCreateWithoutTestimoniesInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
   groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2370,6 +2593,7 @@ export type UserUpdateWithoutTestimoniesInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
   groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
@@ -2408,6 +2632,7 @@ export type UserUncheckedUpdateWithoutTestimoniesInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
   groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2446,6 +2671,7 @@ export type UserCreateWithoutAmensInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
   groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
@@ -2484,6 +2710,7 @@ export type UserUncheckedCreateWithoutAmensInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
   groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2538,6 +2765,7 @@ export type UserUpdateWithoutAmensInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
   groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
@@ -2576,6 +2804,7 @@ export type UserUncheckedUpdateWithoutAmensInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
   groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2614,6 +2843,7 @@ export type UserCreateWithoutMembershipsInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
@@ -2652,6 +2882,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2706,6 +2937,7 @@ export type UserUpdateWithoutMembershipsInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
@@ -2744,6 +2976,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2782,6 +3015,7 @@ export type UserCreateWithoutGroupMessagesInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -2820,6 +3054,7 @@ export type UserUncheckedCreateWithoutGroupMessagesInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -2874,6 +3109,7 @@ export type UserUpdateWithoutGroupMessagesInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -2912,6 +3148,7 @@ export type UserUncheckedUpdateWithoutGroupMessagesInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -2950,6 +3187,7 @@ export type UserCreateWithoutHelpRequestsInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -2988,6 +3226,7 @@ export type UserUncheckedCreateWithoutHelpRequestsInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -3042,6 +3281,7 @@ export type UserUpdateWithoutHelpRequestsInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -3080,6 +3320,7 @@ export type UserUncheckedUpdateWithoutHelpRequestsInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -3118,6 +3359,7 @@ export type UserCreateWithoutPushSubscriptionsInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -3156,6 +3398,7 @@ export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -3210,6 +3453,7 @@ export type UserUpdateWithoutPushSubscriptionsInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -3248,6 +3492,7 @@ export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -3286,6 +3531,7 @@ export type UserCreateWithoutNotificationsInput = {
   reflections?: Prisma.ReflectionCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
@@ -3324,6 +3570,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutUserInput
   celebrations?: Prisma.CelebrationUncheckedCreateNestedManyWithoutUserInput
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutUserInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutUserInput
   testimonies?: Prisma.TestimonyUncheckedCreateNestedManyWithoutUserInput
   amens?: Prisma.AmenUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -3378,6 +3625,7 @@ export type UserUpdateWithoutNotificationsInput = {
   reflections?: Prisma.ReflectionUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
@@ -3416,6 +3664,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutUserNestedInput
   celebrations?: Prisma.CelebrationUncheckedUpdateManyWithoutUserNestedInput
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutUserNestedInput
+  celebrationComments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutUserNestedInput
   testimonies?: Prisma.TestimonyUncheckedUpdateManyWithoutUserNestedInput
   amens?: Prisma.AmenUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -3436,6 +3685,7 @@ export type UserCountOutputType = {
   reflections: number
   celebrations: number
   cheers: number
+  celebrationComments: number
   testimonies: number
   amens: number
   memberships: number
@@ -3452,6 +3702,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   reflections?: boolean | UserCountOutputTypeCountReflectionsArgs
   celebrations?: boolean | UserCountOutputTypeCountCelebrationsArgs
   cheers?: boolean | UserCountOutputTypeCountCheersArgs
+  celebrationComments?: boolean | UserCountOutputTypeCountCelebrationCommentsArgs
   testimonies?: boolean | UserCountOutputTypeCountTestimoniesArgs
   amens?: boolean | UserCountOutputTypeCountAmensArgs
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
@@ -3511,6 +3762,13 @@ export type UserCountOutputTypeCountCelebrationsArgs<ExtArgs extends runtime.Typ
  */
 export type UserCountOutputTypeCountCheersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CheerWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCelebrationCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CelebrationCommentWhereInput
 }
 
 /**
@@ -3593,6 +3851,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   reflections?: boolean | Prisma.User$reflectionsArgs<ExtArgs>
   celebrations?: boolean | Prisma.User$celebrationsArgs<ExtArgs>
   cheers?: boolean | Prisma.User$cheersArgs<ExtArgs>
+  celebrationComments?: boolean | Prisma.User$celebrationCommentsArgs<ExtArgs>
   testimonies?: boolean | Prisma.User$testimoniesArgs<ExtArgs>
   amens?: boolean | Prisma.User$amensArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
@@ -3687,6 +3946,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reflections?: boolean | Prisma.User$reflectionsArgs<ExtArgs>
   celebrations?: boolean | Prisma.User$celebrationsArgs<ExtArgs>
   cheers?: boolean | Prisma.User$cheersArgs<ExtArgs>
+  celebrationComments?: boolean | Prisma.User$celebrationCommentsArgs<ExtArgs>
   testimonies?: boolean | Prisma.User$testimoniesArgs<ExtArgs>
   amens?: boolean | Prisma.User$amensArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
@@ -3709,6 +3969,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reflections: Prisma.$ReflectionPayload<ExtArgs>[]
     celebrations: Prisma.$CelebrationPayload<ExtArgs>[]
     cheers: Prisma.$CheerPayload<ExtArgs>[]
+    celebrationComments: Prisma.$CelebrationCommentPayload<ExtArgs>[]
     testimonies: Prisma.$TestimonyPayload<ExtArgs>[]
     amens: Prisma.$AmenPayload<ExtArgs>[]
     memberships: Prisma.$GroupMemberPayload<ExtArgs>[]
@@ -4141,6 +4402,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   reflections<T extends Prisma.User$reflectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reflectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReflectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   celebrations<T extends Prisma.User$celebrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$celebrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CelebrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cheers<T extends Prisma.User$cheersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cheersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  celebrationComments<T extends Prisma.User$celebrationCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$celebrationCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CelebrationCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   testimonies<T extends Prisma.User$testimoniesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$testimoniesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TestimonyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   amens<T extends Prisma.User$amensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$amensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AmenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4752,6 +5014,30 @@ export type User$cheersArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.CheerScalarFieldEnum | Prisma.CheerScalarFieldEnum[]
+}
+
+/**
+ * User.celebrationComments
+ */
+export type User$celebrationCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CelebrationComment
+   */
+  select?: Prisma.CelebrationCommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CelebrationComment
+   */
+  omit?: Prisma.CelebrationCommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CelebrationCommentInclude<ExtArgs> | null
+  where?: Prisma.CelebrationCommentWhereInput
+  orderBy?: Prisma.CelebrationCommentOrderByWithRelationInput | Prisma.CelebrationCommentOrderByWithRelationInput[]
+  cursor?: Prisma.CelebrationCommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CelebrationCommentScalarFieldEnum | Prisma.CelebrationCommentScalarFieldEnum[]
 }
 
 /**

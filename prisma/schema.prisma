@@ -53,6 +53,7 @@ model User {
   reflections       Reflection[]
   celebrations      Celebration[]
   cheers            Cheer[]
+  celebrationComments CelebrationComment[]
   testimonies       Testimony[]
   amens             Amen[]
   memberships       GroupMember[]
@@ -208,6 +209,7 @@ model Report {
   assignmentId   String?   @db.Uuid
   groupMessageId String?   @db.Uuid
   helpId         String?   @db.Uuid
+  commentId      String?   @db.Uuid
   reason         String
   resolvedAt     DateTime?
   resolvedById   String?   @db.Uuid
@@ -318,6 +320,7 @@ model Celebration {
   createdAt   DateTime @default(now())
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   cheers      Cheer[]
+  comments    CelebrationComment[]
 
   @@unique([streakKey, days])
   @@index([createdAt])
@@ -330,6 +333,18 @@ model Cheer {
   user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([celebrationId, userId])
+}
+
+model CelebrationComment {
+  id            String      @id @default(uuid()) @db.Uuid
+  celebrationId String      @db.Uuid
+  userId        String      @db.Uuid
+  body          String
+  createdAt     DateTime    @default(now())
+  celebration   Celebration @relation(fields: [celebrationId], references: [id], onDelete: Cascade)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([celebrationId, createdAt])
 }
 
 enum ReviewStatus {
@@ -438,7 +453,11 @@ model HelpMessage {
   id        String      @id @default(uuid()) @db.Uuid
   helpId    String      @db.Uuid
   senderId  String      @db.Uuid
-  body      String
+  body      String?
+  // Voice note, encrypted like text.
+  audio        Bytes?
+  audioType    String?
+  audioSeconds Int?
   createdAt DateTime    @default(now())
   help      HelpRequest @relation(fields: [helpId], references: [id], onDelete: Cascade)
 

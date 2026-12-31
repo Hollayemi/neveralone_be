@@ -113,6 +113,11 @@ export type Celebration = Prisma.CelebrationModel
  */
 export type Cheer = Prisma.CheerModel
 /**
+ * Model CelebrationComment
+ * 
+ */
+export type CelebrationComment = Prisma.CelebrationCommentModel
+/**
  * Model Testimony
  * 
  */

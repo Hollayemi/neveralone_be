@@ -4,6 +4,7 @@ import { createServer, type Server } from 'node:http';
 import { io } from 'socket.io-client';
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
+import { env } from '../src/config/env.js';
 import { configure } from '../src/configure.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import { SchedulerService } from '../src/scheduler/scheduler.service.js';
@@ -65,6 +66,12 @@ async function pay(actor: Actor, confessionId: string) {
 
 const verify = (actor: Actor, reference: string) => api(actor, 'post', '/payments/verify', { reference }).expect(200);
 const offers = async (actor: Actor) => (await api(actor, 'get', '/consultant/assignments').expect(200)).body as any[];
+
+const bytes = (res: any, done: (error: Error | null, body: Buffer) => void) => {
+  const chunks: Buffer[] = [];
+  res.on('data', (c: Buffer) => chunks.push(c));
+  res.on('end', () => done(null, Buffer.concat(chunks)));
+};
 
 beforeAll(async () => {
   brevo = createServer((req, res) => {
@@ -157,22 +164,67 @@ describe('matching and payment', () => {
     await api(ada, 'post', `/conversations/${assignmentId}/messages`, { body: 'hello' }).expect(403);
     await api(ada, 'get', `/conversations/${assignmentId}/messages`).expect(200);
 
+    // Payments are not refundable, so paying twice buys two periods.
     const first = await pay(ada, confessionId);
     const second = await pay(ada, confessionId);
-    expect((await verify(ada, first)).body).toEqual({ paid: true, refunding: false });
-    expect((await verify(ada, second)).body).toEqual({ paid: true, refunding: true });
-    expect((await db.payment.findUniqueOrThrow({ where: { reference: second } })).refundStatus).toBe('REFUNDED');
+    expect((await verify(ada, first)).body).toEqual({ paid: true });
+    expect((await verify(ada, second)).body).toEqual({ paid: true });
+    await verify(ada, second);
+    const renewed = await db.confession.findUniqueOrThrow({ where: { id: confessionId } });
+    const left = (renewed.coveredUntil!.getTime() - Date.now()) / (24 * HOUR);
+    expect(left).toBeGreaterThan(115);
+    expect(left).toBeLessThan(126);
     await api(ada, 'post', `/conversations/${assignmentId}/messages`, { body: 'hello again' }).expect(201);
   });
 
-  it('refunds a payment that lands after the case was withdrawn', async () => {
+  it('opens the case again when a payment lands after it was withdrawn', async () => {
     const id = await confess(bola);
     const late = await pay(bola, id);
     await api(bola, 'post', `/confessions/${id}/withdraw`).expect(204);
-    expect((await verify(bola, late)).body).toEqual({ paid: true, refunding: true });
-    expect(await db.payment.findUniqueOrThrow({ where: { reference: late } })).toMatchObject({ refundStatus: 'REFUNDED', refundReason: 'Case was already closed' });
+    expect((await verify(bola, late)).body).toEqual({ paid: true });
+    expect((await db.confession.findUniqueOrThrow({ where: { id } })).status).not.toBe('WITHDRAWN');
     await api(bola, 'get', '/admin/payments').expect(403);
     expect((await api(admin, 'get', '/admin/payments').expect(200)).body.length).toBeGreaterThan(0);
+    await api(admin, 'post', `/admin/payments/${late}/refund`, { reason: 'anything' }).expect(404);
+    await api(bola, 'post', `/confessions/${id}/withdraw`).expect(204);
+  });
+
+  it('counts every payment made before anyone accepts', async () => {
+    const gbenga = await account('early-payer');
+    const id = await confess(gbenga);
+    const one = await pay(gbenga, id);
+    const two = await pay(gbenga, id);
+    await verify(gbenga, one);
+    await verify(gbenga, two);
+    const offer = await db.assignment.findFirstOrThrow({ where: { confessionId: id, status: 'OFFERED' } });
+    const who = offer.consultantId === benId ? ben : chi;
+    await api(who, 'post', `/consultant/assignments/${offer.id}/accept`).expect(204);
+    const found = await db.confession.findUniqueOrThrow({ where: { id } });
+    expect((found.coveredUntil!.getTime() - Date.now()) / (24 * HOUR)).toBeGreaterThan(115);
+    await api(gbenga, 'post', `/conversations/${offer.id}/close`).expect(204);
+  });
+
+  it('tells the admin why payments are failing', async () => {
+    const check = async () => (await api(admin, 'get', '/admin/payments/check').expect(200)).body;
+    await api(ada, 'get', '/admin/payments/check').expect(403);
+    expect(await check()).toMatchObject({ mode: 'simulated', ok: true });
+
+    const paystack = createServer((_req, res) => res.writeHead(401).end(JSON.stringify({ status: false, message: 'Invalid key' }))).listen(5598);
+    const before = { key: env.paystackKey, url: env.paystackUrl };
+    try {
+      Object.assign(env, { paystackKey: 'pk_test_wrong_slot', paystackUrl: 'http://127.0.0.1:5598' });
+      expect((await check()).message).toContain('public key');
+      Object.assign(env, { paystackKey: 'sk_test_not_real' });
+      expect(await check()).toMatchObject({ mode: 'test', ok: false, message: 'Paystack refused the request (401): Invalid key' });
+      const res = await api(null, 'post', '/donations', { currency: 'NGN', amount: 500_000 }).expect(503);
+      expect(res.body.message).toContain('Invalid key');
+      Object.assign(env, { paystackUrl: 'http://127.0.0.1:1' });
+      expect((await check()).message).toContain('Could not reach Paystack');
+    } finally {
+      Object.assign(env, { paystackKey: before.key, paystackUrl: before.url });
+      paystack.close();
+      await db.donation.deleteMany();
+    }
   });
 
   it('moves an unanswered offer on after it expires', async () => {
@@ -228,6 +280,21 @@ describe('help at the moment of need', () => {
     const seen = (await api(dayo, 'get', `/help/${first.id}/messages`).expect(200)).body;
     expect(seen).toMatchObject([{ mine: false, body: 'I am here. Let us pray.' }]);
     await api(chi, 'get', `/help/${first.id}/messages`).expect(404);
+    const clip = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc(5_000, 9)]);
+    const sent = await request(app.getHttpServer()).post(`/api/v1/help/${first.id}/voice?seconds=6`)
+      .set('authorization', `Bearer ${dayo.token}`).set('content-type', 'audio/webm').send(clip).expect(201);
+    expect((await api(ben, 'get', `/help/${first.id}/messages`)).body.at(-1)).toMatchObject({ voiceSeconds: 6, body: null, mine: false });
+    const played = await request(app.getHttpServer()).get(`/api/v1/help/${first.id}/messages/${sent.body.id}/audio`)
+      .set('authorization', `Bearer ${ben.token}`).buffer(true).parse(bytes).expect(200);
+    expect((played.body as Buffer).equals(clip)).toBe(true);
+    await api(chi, 'get', `/help/${first.id}/messages/${sent.body.id}/audio`).expect(404);
+
+    // Only a safeguarding officer may hear it, and only through a report.
+    await api(ben, 'post', `/help/${first.id}/report`, { reason: 'Worried about this' }).expect(204);
+    const report = (await api(admin, 'get', '/safety/reports')).body.find((r: any) => r.reason === 'Worried about this');
+    await api(admin, 'get', `/safety/reports/${report.id}/audio/${sent.body.id}`).expect(403);
+    await api(officer, 'get', `/safety/reports/${report.id}/audio/${sent.body.id}`).expect(200);
+    expect((await api(officer, 'get', `/safety/reports/${report.id}/context`)).body.at(-1).voice).toEqual({ id: sent.body.id, seconds: 6 });
     await api(dayo, 'post', `/help/${first.id}/close`).expect(204);
   });
 
@@ -266,6 +333,30 @@ describe('journey calendar and celebration', () => {
     expect(after).toMatchObject({ current: 0, best: 2, shownUp: 3 });
     const month = (await api(ada, 'get', `/journeys/${body.id}/days?month=${journey.today.slice(0, 7)}`).expect(200)).body;
     expect(month.at(-1)).toMatchObject({ status: 'RELAPSED', note: 'Tired' });
+  });
+
+  it('lets people congratulate with comments, which can be reported and removed', async () => {
+    const [party] = (await api(bola, 'get', '/celebrations')).body;
+    const path = `/celebrations/${party.id}/comments`;
+    await api(bola, 'post', path, { body: 'So proud of you. Keep going!' }).expect(204);
+    await api(bola, 'post', path, { body: 'message me on 0801 234 5678' }).expect(400);
+    await api(bola, 'post', path, { body: '   ' }).expect(400);
+    const [comment] = (await api(ada, 'get', path).expect(200)).body;
+    expect(comment).toMatchObject({ body: 'So proud of you. Keep going!', mine: false, removable: true });
+    expect((await db.celebrationComment.findUniqueOrThrow({ where: { id: comment.id } })).body).not.toContain('proud');
+    expect((await api(ada, 'get', '/celebrations')).body[0].comments).toBe(1);
+
+    const stranger = await account('passing-cloud');
+    await api(stranger, 'delete', `${path}/${comment.id}`).expect(403);
+    await api(ada, 'post', `${path}/${comment.id}/report`, { reason: 'Not kind' }).expect(204);
+    await api(ada, 'delete', `${path}/${comment.id}`).expect(400);
+    const report = (await api(admin, 'get', '/safety/reports')).body.find((r: any) => r.kind === 'comment');
+    expect((await api(officer, 'get', `/safety/reports/${report.id}/context`)).body[0].body).toContain('proud');
+    await api(admin, 'post', `/safety/reports/${report.id}/resolve`, { resolution: 'Removed', action: 'SUSPEND' }).expect(204);
+    expect((await api(ada, 'get', path)).body).toHaveLength(0);
+    await db.user.update({ where: { publicId: bola.publicId }, data: { status: 'ACTIVE' } });
+    const session = await app.get((await import('../src/auth/auth.service.js')).AuthService).login({ loginName: bola.name, password });
+    bola.token = session.accessToken;
   });
 
   it('saves a weekly reflection', async () => {

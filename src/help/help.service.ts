@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { decrypt, encrypt } from '../common/crypto.js';
 import { RealtimeService } from '../common/realtime.service.js';
+import { openVoice, sealVoice } from '../common/voice.js';
 import { local } from '../common/time.js';
 import { Prisma, type HelpKind, type HelpMessage, type HelpRequest } from '../generated/prisma/client.js';
 import { NotifyService } from '../notify/notify.service.js';
@@ -84,14 +85,29 @@ export class HelpService {
 
   async messages(userId: string, id: string) {
     await this.access(userId, id);
-    const rows = await this.prisma.helpMessage.findMany({ where: { helpId: id }, orderBy: { createdAt: 'asc' }, take: 200 });
+    const rows = await this.prisma.helpMessage.findMany({ where: { helpId: id }, orderBy: { createdAt: 'asc' }, take: 200, omit: { audio: true } });
     return rows.map((m) => this.view(m, userId));
   }
 
   async send(userId: string, id: string, body: string) {
+    return this.post(userId, id, { body: encrypt(body) });
+  }
+
+  async voice(userId: string, id: string, data: Buffer, seconds: number) {
+    return this.post(userId, id, sealVoice(data, seconds));
+  }
+
+  async audio(userId: string, id: string, messageId: string) {
+    await this.access(userId, id);
+    const found = await this.prisma.helpMessage.findFirst({ where: { id: messageId, helpId: id } });
+    if (!found?.audio || !found.audioType) throw new NotFoundException();
+    return { type: found.audioType, data: openVoice(found.audio) };
+  }
+
+  private async post(userId: string, id: string, data: { body?: string; audio?: Buffer<ArrayBuffer>; audioType?: string; audioSeconds?: number }) {
     const { help, other } = await this.access(userId, id);
     if (help.status === 'CLOSED') throw new ConflictException('This conversation has ended');
-    const saved = await this.prisma.helpMessage.create({ data: { helpId: id, senderId: userId, body: encrypt(body) } });
+    const saved = await this.prisma.helpMessage.create({ data: { ...data, helpId: id, senderId: userId }, omit: { audio: true } });
     if (other) {
       this.realtime.emit([other], 'help:message', { helpId: id, ...this.view(saved, other) });
       void this.notify.send([other], { category: 'urgent', title: 'You have a new message', url: other === help.userId ? '/me/help' : `/me/help?id=${id}` });
@@ -151,7 +167,7 @@ export class HelpService {
     return { help, other };
   }
 
-  private view(m: HelpMessage, userId: string) {
-    return { id: m.id, mine: m.senderId === userId, body: decrypt(m.body), createdAt: m.createdAt };
+  private view(m: Omit<HelpMessage, 'audio'>, userId: string) {
+    return { id: m.id, mine: m.senderId === userId, body: m.body && decrypt(m.body), voiceSeconds: m.audioSeconds, createdAt: m.createdAt };
   }
 }

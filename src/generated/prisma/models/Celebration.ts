@@ -218,6 +218,7 @@ export type CelebrationWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Celebration"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   cheers?: Prisma.CheerListRelationFilter
+  comments?: Prisma.CelebrationCommentListRelationFilter
 }
 
 export type CelebrationOrderByWithRelationInput = {
@@ -228,6 +229,7 @@ export type CelebrationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   cheers?: Prisma.CheerOrderByRelationAggregateInput
+  comments?: Prisma.CelebrationCommentOrderByRelationAggregateInput
 }
 
 export type CelebrationWhereUniqueInput = Prisma.AtLeast<{
@@ -242,6 +244,7 @@ export type CelebrationWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Celebration"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   cheers?: Prisma.CheerListRelationFilter
+  comments?: Prisma.CelebrationCommentListRelationFilter
 }, "id" | "streakKey_days">
 
 export type CelebrationOrderByWithAggregationInput = {
@@ -275,6 +278,7 @@ export type CelebrationCreateInput = {
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCelebrationsInput
   cheers?: Prisma.CheerCreateNestedManyWithoutCelebrationInput
+  comments?: Prisma.CelebrationCommentCreateNestedManyWithoutCelebrationInput
 }
 
 export type CelebrationUncheckedCreateInput = {
@@ -284,6 +288,7 @@ export type CelebrationUncheckedCreateInput = {
   streakKey: string
   createdAt?: Date | string
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutCelebrationInput
+  comments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutCelebrationInput
 }
 
 export type CelebrationUpdateInput = {
@@ -293,6 +298,7 @@ export type CelebrationUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCelebrationsNestedInput
   cheers?: Prisma.CheerUpdateManyWithoutCelebrationNestedInput
+  comments?: Prisma.CelebrationCommentUpdateManyWithoutCelebrationNestedInput
 }
 
 export type CelebrationUncheckedUpdateInput = {
@@ -302,6 +308,7 @@ export type CelebrationUncheckedUpdateInput = {
   streakKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutCelebrationNestedInput
+  comments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutCelebrationNestedInput
 }
 
 export type CelebrationCreateManyInput = {
@@ -435,12 +442,27 @@ export type CelebrationUpdateOneRequiredWithoutCheersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CelebrationUpdateToOneWithWhereWithoutCheersInput, Prisma.CelebrationUpdateWithoutCheersInput>, Prisma.CelebrationUncheckedUpdateWithoutCheersInput>
 }
 
+export type CelebrationCreateNestedOneWithoutCommentsInput = {
+  create?: Prisma.XOR<Prisma.CelebrationCreateWithoutCommentsInput, Prisma.CelebrationUncheckedCreateWithoutCommentsInput>
+  connectOrCreate?: Prisma.CelebrationCreateOrConnectWithoutCommentsInput
+  connect?: Prisma.CelebrationWhereUniqueInput
+}
+
+export type CelebrationUpdateOneRequiredWithoutCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.CelebrationCreateWithoutCommentsInput, Prisma.CelebrationUncheckedCreateWithoutCommentsInput>
+  connectOrCreate?: Prisma.CelebrationCreateOrConnectWithoutCommentsInput
+  upsert?: Prisma.CelebrationUpsertWithoutCommentsInput
+  connect?: Prisma.CelebrationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CelebrationUpdateToOneWithWhereWithoutCommentsInput, Prisma.CelebrationUpdateWithoutCommentsInput>, Prisma.CelebrationUncheckedUpdateWithoutCommentsInput>
+}
+
 export type CelebrationCreateWithoutUserInput = {
   id?: string
   days: number
   streakKey: string
   createdAt?: Date | string
   cheers?: Prisma.CheerCreateNestedManyWithoutCelebrationInput
+  comments?: Prisma.CelebrationCommentCreateNestedManyWithoutCelebrationInput
 }
 
 export type CelebrationUncheckedCreateWithoutUserInput = {
@@ -449,6 +471,7 @@ export type CelebrationUncheckedCreateWithoutUserInput = {
   streakKey: string
   createdAt?: Date | string
   cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutCelebrationInput
+  comments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutCelebrationInput
 }
 
 export type CelebrationCreateOrConnectWithoutUserInput = {
@@ -494,6 +517,7 @@ export type CelebrationCreateWithoutCheersInput = {
   streakKey: string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCelebrationsInput
+  comments?: Prisma.CelebrationCommentCreateNestedManyWithoutCelebrationInput
 }
 
 export type CelebrationUncheckedCreateWithoutCheersInput = {
@@ -502,6 +526,7 @@ export type CelebrationUncheckedCreateWithoutCheersInput = {
   days: number
   streakKey: string
   createdAt?: Date | string
+  comments?: Prisma.CelebrationCommentUncheckedCreateNestedManyWithoutCelebrationInput
 }
 
 export type CelebrationCreateOrConnectWithoutCheersInput = {
@@ -526,6 +551,7 @@ export type CelebrationUpdateWithoutCheersInput = {
   streakKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCelebrationsNestedInput
+  comments?: Prisma.CelebrationCommentUpdateManyWithoutCelebrationNestedInput
 }
 
 export type CelebrationUncheckedUpdateWithoutCheersInput = {
@@ -534,6 +560,59 @@ export type CelebrationUncheckedUpdateWithoutCheersInput = {
   days?: Prisma.IntFieldUpdateOperationsInput | number
   streakKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutCelebrationNestedInput
+}
+
+export type CelebrationCreateWithoutCommentsInput = {
+  id?: string
+  days: number
+  streakKey: string
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCelebrationsInput
+  cheers?: Prisma.CheerCreateNestedManyWithoutCelebrationInput
+}
+
+export type CelebrationUncheckedCreateWithoutCommentsInput = {
+  id?: string
+  userId: string
+  days: number
+  streakKey: string
+  createdAt?: Date | string
+  cheers?: Prisma.CheerUncheckedCreateNestedManyWithoutCelebrationInput
+}
+
+export type CelebrationCreateOrConnectWithoutCommentsInput = {
+  where: Prisma.CelebrationWhereUniqueInput
+  create: Prisma.XOR<Prisma.CelebrationCreateWithoutCommentsInput, Prisma.CelebrationUncheckedCreateWithoutCommentsInput>
+}
+
+export type CelebrationUpsertWithoutCommentsInput = {
+  update: Prisma.XOR<Prisma.CelebrationUpdateWithoutCommentsInput, Prisma.CelebrationUncheckedUpdateWithoutCommentsInput>
+  create: Prisma.XOR<Prisma.CelebrationCreateWithoutCommentsInput, Prisma.CelebrationUncheckedCreateWithoutCommentsInput>
+  where?: Prisma.CelebrationWhereInput
+}
+
+export type CelebrationUpdateToOneWithWhereWithoutCommentsInput = {
+  where?: Prisma.CelebrationWhereInput
+  data: Prisma.XOR<Prisma.CelebrationUpdateWithoutCommentsInput, Prisma.CelebrationUncheckedUpdateWithoutCommentsInput>
+}
+
+export type CelebrationUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  days?: Prisma.IntFieldUpdateOperationsInput | number
+  streakKey?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCelebrationsNestedInput
+  cheers?: Prisma.CheerUpdateManyWithoutCelebrationNestedInput
+}
+
+export type CelebrationUncheckedUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  days?: Prisma.IntFieldUpdateOperationsInput | number
+  streakKey?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cheers?: Prisma.CheerUncheckedUpdateManyWithoutCelebrationNestedInput
 }
 
 export type CelebrationCreateManyUserInput = {
@@ -549,6 +628,7 @@ export type CelebrationUpdateWithoutUserInput = {
   streakKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cheers?: Prisma.CheerUpdateManyWithoutCelebrationNestedInput
+  comments?: Prisma.CelebrationCommentUpdateManyWithoutCelebrationNestedInput
 }
 
 export type CelebrationUncheckedUpdateWithoutUserInput = {
@@ -557,6 +637,7 @@ export type CelebrationUncheckedUpdateWithoutUserInput = {
   streakKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cheers?: Prisma.CheerUncheckedUpdateManyWithoutCelebrationNestedInput
+  comments?: Prisma.CelebrationCommentUncheckedUpdateManyWithoutCelebrationNestedInput
 }
 
 export type CelebrationUncheckedUpdateManyWithoutUserInput = {
@@ -573,10 +654,12 @@ export type CelebrationUncheckedUpdateManyWithoutUserInput = {
 
 export type CelebrationCountOutputType = {
   cheers: number
+  comments: number
 }
 
 export type CelebrationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cheers?: boolean | CelebrationCountOutputTypeCountCheersArgs
+  comments?: boolean | CelebrationCountOutputTypeCountCommentsArgs
 }
 
 /**
@@ -596,6 +679,13 @@ export type CelebrationCountOutputTypeCountCheersArgs<ExtArgs extends runtime.Ty
   where?: Prisma.CheerWhereInput
 }
 
+/**
+ * CelebrationCountOutputType without action
+ */
+export type CelebrationCountOutputTypeCountCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CelebrationCommentWhereInput
+}
+
 
 export type CelebrationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -605,6 +695,7 @@ export type CelebrationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cheers?: boolean | Prisma.Celebration$cheersArgs<ExtArgs>
+  comments?: boolean | Prisma.Celebration$commentsArgs<ExtArgs>
   _count?: boolean | Prisma.CelebrationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["celebration"]>
 
@@ -638,6 +729,7 @@ export type CelebrationOmit<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type CelebrationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cheers?: boolean | Prisma.Celebration$cheersArgs<ExtArgs>
+  comments?: boolean | Prisma.Celebration$commentsArgs<ExtArgs>
   _count?: boolean | Prisma.CelebrationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CelebrationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -652,6 +744,7 @@ export type $CelebrationPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     cheers: Prisma.$CheerPayload<ExtArgs>[]
+    comments: Prisma.$CelebrationCommentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1055,6 +1148,7 @@ export interface Prisma__CelebrationClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   cheers<T extends Prisma.Celebration$cheersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Celebration$cheersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  comments<T extends Prisma.Celebration$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Celebration$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CelebrationCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1511,6 +1605,30 @@ export type Celebration$cheersArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.CheerScalarFieldEnum | Prisma.CheerScalarFieldEnum[]
+}
+
+/**
+ * Celebration.comments
+ */
+export type Celebration$commentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CelebrationComment
+   */
+  select?: Prisma.CelebrationCommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CelebrationComment
+   */
+  omit?: Prisma.CelebrationCommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CelebrationCommentInclude<ExtArgs> | null
+  where?: Prisma.CelebrationCommentWhereInput
+  orderBy?: Prisma.CelebrationCommentOrderByWithRelationInput | Prisma.CelebrationCommentOrderByWithRelationInput[]
+  cursor?: Prisma.CelebrationCommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CelebrationCommentScalarFieldEnum | Prisma.CelebrationCommentScalarFieldEnum[]
 }
 
 /**

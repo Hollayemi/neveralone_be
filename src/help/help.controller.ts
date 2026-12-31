@@ -1,6 +1,7 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, Req, Res } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { IsIn, IsString, Length } from 'class-validator';
+import type { Request, Response } from 'express';
 import { CurrentUser, Roles, type AuthUser } from '../auth/decorators.js';
 import { ReportDto } from '../conversations/conversations.dto.js';
 import { HelpKind } from '../generated/prisma/client.js';
@@ -51,6 +52,19 @@ export class HelpController {
   @Post('help/:id/messages')
   send(@CurrentUser() u: AuthUser, @Id() id: string, @Body() { body }: HelpMessageDto) {
     return this.help.send(u.id, id, body);
+  }
+
+  // The recording is the whole request body, with an audio content type.
+  @Throttle({ default: { limit: 12, ttl: 60_000 } })
+  @Post('help/:id/voice')
+  voice(@CurrentUser() u: AuthUser, @Id() id: string, @Req() req: Request, @Query('seconds') seconds: string) {
+    return this.help.voice(u.id, id, req.body as Buffer, Number(seconds));
+  }
+
+  @Get('help/:id/messages/:messageId/audio')
+  async audio(@CurrentUser() u: AuthUser, @Id() id: string, @Param('messageId', ParseUUIDPipe) messageId: string, @Res() res: Response) {
+    const { type, data } = await this.help.audio(u.id, id, messageId);
+    res.set({ 'content-type': type, 'cache-control': 'private, no-store' }).send(data);
   }
 
   @HttpCode(204)

@@ -30,6 +30,7 @@ export type ReportMinAggregateOutputType = {
   assignmentId: string | null
   groupMessageId: string | null
   helpId: string | null
+  commentId: string | null
   reason: string | null
   resolvedAt: Date | null
   resolvedById: string | null
@@ -43,6 +44,7 @@ export type ReportMaxAggregateOutputType = {
   assignmentId: string | null
   groupMessageId: string | null
   helpId: string | null
+  commentId: string | null
   reason: string | null
   resolvedAt: Date | null
   resolvedById: string | null
@@ -56,6 +58,7 @@ export type ReportCountAggregateOutputType = {
   assignmentId: number
   groupMessageId: number
   helpId: number
+  commentId: number
   reason: number
   resolvedAt: number
   resolvedById: number
@@ -71,6 +74,7 @@ export type ReportMinAggregateInputType = {
   assignmentId?: true
   groupMessageId?: true
   helpId?: true
+  commentId?: true
   reason?: true
   resolvedAt?: true
   resolvedById?: true
@@ -84,6 +88,7 @@ export type ReportMaxAggregateInputType = {
   assignmentId?: true
   groupMessageId?: true
   helpId?: true
+  commentId?: true
   reason?: true
   resolvedAt?: true
   resolvedById?: true
@@ -97,6 +102,7 @@ export type ReportCountAggregateInputType = {
   assignmentId?: true
   groupMessageId?: true
   helpId?: true
+  commentId?: true
   reason?: true
   resolvedAt?: true
   resolvedById?: true
@@ -183,6 +189,7 @@ export type ReportGroupByOutputType = {
   assignmentId: string | null
   groupMessageId: string | null
   helpId: string | null
+  commentId: string | null
   reason: string
   resolvedAt: Date | null
   resolvedById: string | null
@@ -217,6 +224,7 @@ export type ReportWhereInput = {
   assignmentId?: Prisma.UuidNullableFilter<"Report"> | string | null
   groupMessageId?: Prisma.UuidNullableFilter<"Report"> | string | null
   helpId?: Prisma.UuidNullableFilter<"Report"> | string | null
+  commentId?: Prisma.UuidNullableFilter<"Report"> | string | null
   reason?: Prisma.StringFilter<"Report"> | string
   resolvedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
   resolvedById?: Prisma.UuidNullableFilter<"Report"> | string | null
@@ -230,6 +238,7 @@ export type ReportOrderByWithRelationInput = {
   assignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   groupMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   helpId?: Prisma.SortOrderInput | Prisma.SortOrder
+  commentId?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   resolvedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -246,6 +255,7 @@ export type ReportWhereUniqueInput = Prisma.AtLeast<{
   assignmentId?: Prisma.UuidNullableFilter<"Report"> | string | null
   groupMessageId?: Prisma.UuidNullableFilter<"Report"> | string | null
   helpId?: Prisma.UuidNullableFilter<"Report"> | string | null
+  commentId?: Prisma.UuidNullableFilter<"Report"> | string | null
   reason?: Prisma.StringFilter<"Report"> | string
   resolvedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
   resolvedById?: Prisma.UuidNullableFilter<"Report"> | string | null
@@ -259,6 +269,7 @@ export type ReportOrderByWithAggregationInput = {
   assignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   groupMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   helpId?: Prisma.SortOrderInput | Prisma.SortOrder
+  commentId?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   resolvedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -278,6 +289,7 @@ export type ReportScalarWhereWithAggregatesInput = {
   assignmentId?: Prisma.UuidNullableWithAggregatesFilter<"Report"> | string | null
   groupMessageId?: Prisma.UuidNullableWithAggregatesFilter<"Report"> | string | null
   helpId?: Prisma.UuidNullableWithAggregatesFilter<"Report"> | string | null
+  commentId?: Prisma.UuidNullableWithAggregatesFilter<"Report"> | string | null
   reason?: Prisma.StringWithAggregatesFilter<"Report"> | string
   resolvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Report"> | Date | string | null
   resolvedById?: Prisma.UuidNullableWithAggregatesFilter<"Report"> | string | null
@@ -291,6 +303,7 @@ export type ReportCreateInput = {
   assignmentId?: string | null
   groupMessageId?: string | null
   helpId?: string | null
+  commentId?: string | null
   reason: string
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -304,6 +317,7 @@ export type ReportUncheckedCreateInput = {
   assignmentId?: string | null
   groupMessageId?: string | null
   helpId?: string | null
+  commentId?: string | null
   reason: string
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -317,6 +331,7 @@ export type ReportUpdateInput = {
   assignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   helpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -330,6 +345,7 @@ export type ReportUncheckedUpdateInput = {
   assignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   helpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -343,6 +359,7 @@ export type ReportCreateManyInput = {
   assignmentId?: string | null
   groupMessageId?: string | null
   helpId?: string | null
+  commentId?: string | null
   reason: string
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -356,6 +373,7 @@ export type ReportUpdateManyMutationInput = {
   assignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   helpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -369,6 +387,7 @@ export type ReportUncheckedUpdateManyInput = {
   assignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   helpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -382,6 +401,7 @@ export type ReportCountOrderByAggregateInput = {
   assignmentId?: Prisma.SortOrder
   groupMessageId?: Prisma.SortOrder
   helpId?: Prisma.SortOrder
+  commentId?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
   resolvedById?: Prisma.SortOrder
@@ -395,6 +415,7 @@ export type ReportMaxOrderByAggregateInput = {
   assignmentId?: Prisma.SortOrder
   groupMessageId?: Prisma.SortOrder
   helpId?: Prisma.SortOrder
+  commentId?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
   resolvedById?: Prisma.SortOrder
@@ -408,6 +429,7 @@ export type ReportMinOrderByAggregateInput = {
   assignmentId?: Prisma.SortOrder
   groupMessageId?: Prisma.SortOrder
   helpId?: Prisma.SortOrder
+  commentId?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
   resolvedById?: Prisma.SortOrder
@@ -423,6 +445,7 @@ export type ReportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   assignmentId?: boolean
   groupMessageId?: boolean
   helpId?: boolean
+  commentId?: boolean
   reason?: boolean
   resolvedAt?: boolean
   resolvedById?: boolean
@@ -436,6 +459,7 @@ export type ReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   assignmentId?: boolean
   groupMessageId?: boolean
   helpId?: boolean
+  commentId?: boolean
   reason?: boolean
   resolvedAt?: boolean
   resolvedById?: boolean
@@ -449,6 +473,7 @@ export type ReportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   assignmentId?: boolean
   groupMessageId?: boolean
   helpId?: boolean
+  commentId?: boolean
   reason?: boolean
   resolvedAt?: boolean
   resolvedById?: boolean
@@ -462,6 +487,7 @@ export type ReportSelectScalar = {
   assignmentId?: boolean
   groupMessageId?: boolean
   helpId?: boolean
+  commentId?: boolean
   reason?: boolean
   resolvedAt?: boolean
   resolvedById?: boolean
@@ -469,7 +495,7 @@ export type ReportSelectScalar = {
   createdAt?: boolean
 }
 
-export type ReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reporterId" | "assignmentId" | "groupMessageId" | "helpId" | "reason" | "resolvedAt" | "resolvedById" | "resolution" | "createdAt", ExtArgs["result"]["report"]>
+export type ReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reporterId" | "assignmentId" | "groupMessageId" | "helpId" | "commentId" | "reason" | "resolvedAt" | "resolvedById" | "resolution" | "createdAt", ExtArgs["result"]["report"]>
 
 export type $ReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Report"
@@ -480,6 +506,7 @@ export type $ReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     assignmentId: string | null
     groupMessageId: string | null
     helpId: string | null
+    commentId: string | null
     reason: string
     resolvedAt: Date | null
     resolvedById: string | null
@@ -913,6 +940,7 @@ export interface ReportFieldRefs {
   readonly assignmentId: Prisma.FieldRef<"Report", 'String'>
   readonly groupMessageId: Prisma.FieldRef<"Report", 'String'>
   readonly helpId: Prisma.FieldRef<"Report", 'String'>
+  readonly commentId: Prisma.FieldRef<"Report", 'String'>
   readonly reason: Prisma.FieldRef<"Report", 'String'>
   readonly resolvedAt: Prisma.FieldRef<"Report", 'DateTime'>
   readonly resolvedById: Prisma.FieldRef<"Report", 'String'>

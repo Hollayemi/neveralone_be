@@ -43,7 +43,9 @@ TEST_DATABASE_URL=postgresql://postgres@localhost:5432/neveralone_test npm test
 - Accounts that existed before this version are asked to confirm their age at next sign-in.
   Existing consultants must accept the code of conduct before new offers reach them.
 - Age is self-declared. It is not verified.
-- Refunds are automatic for a duplicate payment or a payment on a closed case. Others are made by an
-  administrator.
+- Payments are not refundable. A second payment adds another period, and a payment that arrives after
+  a case was closed opens it again.
+- If payments fail, sign in as administrator and use `/admin` > Settings > Test connection. Only the
+  secret key (`sk_...`) is needed; the public key is not used.
 - Donations are recorded and totalled. Paying consultants is done outside the app.
 - Voice notes are stored encrypted in the database. Move them to object storage as use grows.
